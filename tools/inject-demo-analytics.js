@@ -50,7 +50,7 @@ const SNIPPET = [
   "    if (location.hostname !== '" + DEMO_HOST + "') return;",
   "    var gc = document.createElement('script');",
   '    gc.async = true;',
-  "    gc.src = '//gc.zgo.at/count.js';",
+  "    gc.src = '/js/count.js';",
   "    gc.setAttribute('data-goatcounter', '" + GC_ENDPOINT + "');",
   '    document.body.appendChild(gc);',
   '    // Count clicks on any "Download for your own data" link — the top',

@@ -2282,7 +2282,7 @@
     banner.setAttribute('role', 'status');
     banner.innerHTML =
       '<strong>🧪 ' + t('demo.banner.label') + '</strong> ' +
-      '<span>' + t('demo.banner.body', { profile: label }) + '</span>' +
+      '<span>' + TB.utils.escapeHtml(t('demo.banner.body', { profile: label })) + '</span>' +
       '<button type="button" class="tb-demo-banner__exit" ' +
         'aria-label="' + t('demo.banner.exit') + '">' +
         t('demo.banner.exit') + ' ✕</button>';
