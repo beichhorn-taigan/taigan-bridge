@@ -3,7 +3,7 @@
 **Financial, tax, estate, and health planning for Americans on the
 opposite shore.**
 
-[![Version](https://img.shields.io/badge/version-1.0.3-0E2A4F)](https://github.com/beichhorn-taigan/taigan-bridge/releases)
+[![Version](https://img.shields.io/badge/version-1.0.5-0E2A4F)](https://github.com/beichhorn-taigan/taigan-bridge/releases)
 [![License](https://img.shields.io/badge/license-Personal%20Use-B7472A)](LICENSE.md)
 [![Built for](https://img.shields.io/badge/built%20for-Americans%20in%20Japan-D86948)](#)
 [![Bilingual](https://img.shields.io/badge/bilingual-EN%20%2F%20JP-2F6F4E)](#)
@@ -173,9 +173,8 @@ your situation:
 ## Privacy
 
 - **Local-only.** Every record lives in your browser's
-  `localStorage`. The downloaded app has no analytics, no telemetry, no
-  tracking pixels, and no fonts loaded from a CDN — search the file and
-  there is nothing to find.
+  `localStorage`. The downloaded app has no analytics, no telemetry and no
+  tracking pixels — search the file and there is nothing to find.
 - **Hosted demo is the one exception.** The public preview at
   `taiganjp.com/tools/taigan-bridge/` loads GoatCounter — a privacy-friendly,
   cookieless analytics service — to count aggregate page views and clicks
@@ -184,12 +183,14 @@ your situation:
   tracking; any ad-blocker blocks it entirely. The snippet is injected
   only into the hosted copy at deploy time and is **never** present in
   the file you download.
-- **Zero outbound traffic at boot.** No "phone home" on startup.
-- **Optional outbound calls** happen only on user action — opening a
-  module or clicking a button, never at boot: opening the FBAR module
-  auto-fetches the official Treasury year-end exchange rates (no PII);
-  the live USD/JPY rate fetch and the Treasury quarterly rate fetch
-  (no PII); and Claude API calls — using your key, your prompts, going
+- **What it fetches when it opens.** The app's font from Google Fonts,
+  and today's USD/JPY rate from public rate services (jsDelivr,
+  Cloudflare Pages or open.er-api.com). These requests carry nothing you
+  have entered. Like any web request, they do show those services your
+  IP address. The app still works without a connection.
+- **What it fetches only when you ask.** Opening the FBAR module gets the
+  official Treasury year-end exchange rates (no PII); the update check,
+  if you turn it on; and Claude API calls — using your key, your prompts, going
   directly from your browser to Anthropic.
 - **No account.** No login. No email collection. No "sign up to
   continue." Open the file, start using it.
