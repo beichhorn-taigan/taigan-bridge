@@ -36,10 +36,10 @@
     'decum.genSsDecisionApproaching.title': 'SS claiming decision: {{years}}y to next milestone',
     'decum.genSsDecisionApproaching.body':  'Major SS claiming milestones are 62 (earliest), 67 (FRA), 70 (max). With WEP/GPO repealed in late 2024, JP-pension recipients no longer face automatic SS reductions. Open Decumulation → SS claiming to model the trade-offs.',
 
-    'decum.genRmdApproaching.title': 'RMD age 73 in {{years}}y{{activeSuffix}}',
+    'decum.genRmdApproaching.title': 'RMD age {{rmdAge}} in {{years}}y{{activeSuffix}}',
     'decum.genRmdApproaching.activeSuffix': ' (active now)',
-    'decum.genRmdApproaching.body.convert':    'Required Minimum Distributions begin the year you turn 73. Pre-RMD years are the LAST window for tax-efficient Roth conversions before required income kicks in. You\'ve flagged pre-RMD conversion as a strategy — model it in Projections.',
-    'decum.genRmdApproaching.body.noConvert':  'Required Minimum Distributions begin the year you turn 73. Pre-RMD years are the LAST window for tax-efficient Roth conversions before required income kicks in. Consider pre-RMD Roth conversions to manage future bracket. Penalty for missing an RMD is 25% (was 50% pre-SECURE 2.0).',
+    'decum.genRmdApproaching.body.convert':    'Required Minimum Distributions begin the year you turn 73, or 75 if you were born in 1960 or later. Pre-RMD years are the LAST window for tax-efficient Roth conversions before required income kicks in. You\'ve flagged pre-RMD conversion as a strategy — model it in Projections.',
+    'decum.genRmdApproaching.body.noConvert':  'Required Minimum Distributions begin the year you turn 73, or 75 if you were born in 1960 or later. Pre-RMD years are the LAST window for tax-efficient Roth conversions before required income kicks in. Consider pre-RMD Roth conversions to manage future bracket. Penalty for missing an RMD is 25% (was 50% pre-SECURE 2.0).',
 
     'decum.genJpPensionGap.title': 'JP pension: {{years}}y short of eligibility',
     'decum.genJpPensionGap.body':  'Need 10y total contributions for any JP pension benefit. You have {{total}}y. Voluntary 国民年金 contributions can fill gaps; lump-sum back-pay also possible for missed years (up to 10y back).',
@@ -49,10 +49,10 @@
     'decum.genSsDecisionApproaching.title': 'SS受給開始の判断: 次の節目まであと{{years}}年',
     'decum.genSsDecisionApproaching.body':  '主なSS受給開始の節目は62歳（最速）、67歳（FRA）、70歳（最大）です。2024年末のWEP/GPO廃止により、日本の年金受給者はSSの自動減額を受けなくなりました。Decumulation → SS claimingを開いてトレードオフをシミュレーションしてください。',
 
-    'decum.genRmdApproaching.title': 'RMD開始年齢73歳まであと{{years}}年{{activeSuffix}}',
+    'decum.genRmdApproaching.title': 'RMD開始年齢{{rmdAge}}歳まであと{{years}}年{{activeSuffix}}',
     'decum.genRmdApproaching.activeSuffix': '（現在対象中）',
-    'decum.genRmdApproaching.body.convert':    'RMD（必要最低分配金）は73歳になる年から開始します。RMD開始前の年は、必要な所得が発生する前に税効率の良いRoth変換を行える最後の期間です。あなたはRMD開始前のRoth変換を戦略として設定済みです — Projectionsでモデル化してください。',
-    'decum.genRmdApproaching.body.noConvert':  'RMD（必要最低分配金）は73歳になる年から開始します。RMD開始前の年は、必要な所得が発生する前に税効率の良いRoth変換を行える最後の期間です。将来の税率区分を管理するため、RMD開始前のRoth変換を検討してください。RMDを怠った場合のペナルティは25%です（SECURE 2.0以前は50%でした）。',
+    'decum.genRmdApproaching.body.convert':    'RMD（必要最低分配金）は73歳（1960年以降生まれは75歳）になる年から開始します。RMD開始前の年は、必要な所得が発生する前に税効率の良いRoth変換を行える最後の期間です。あなたはRMD開始前のRoth変換を戦略として設定済みです — Projectionsでモデル化してください。',
+    'decum.genRmdApproaching.body.noConvert':  'RMD（必要最低分配金）は73歳（1960年以降生まれは75歳）になる年から開始します。RMD開始前の年は、必要な所得が発生する前に税効率の良いRoth変換を行える最後の期間です。将来の税率区分を管理するため、RMD開始前のRoth変換を検討してください。RMDを怠った場合のペナルティは25%です（SECURE 2.0以前は50%でした）。',
 
     'decum.genJpPensionGap.title': '日本の年金: 受給資格まであと{{years}}年不足',
     'decum.genJpPensionGap.body':  'いずれかの日本の年金給付を受けるには通算10年の納付が必要です。現在{{total}}年です。任意の国民年金保険料の納付で不足分を補うことができ、未納期間についても遡って（最大10年分）追納できる場合があります。',
@@ -246,7 +246,7 @@
   function isJpResident() {
     const a = TB.state.get('onboarding.answers') || {};
     const tracks = TB.state.get('tracks') || [];
-    return a.juminhyou === 'yes' ||
+    return a.juminhyo === 'yes' ||
       a.years_in_japan === '5_to_10' || a.years_in_japan === 'over_10' ||
       tracks.indexOf('resident') !== -1;
   }
@@ -315,10 +315,10 @@
     },
     {
       id: 'rmd',
-      label_en: 'RMD planning (age 73)',
-      label_jp: 'RMD 計画(73 歳)',
+      label_en: 'RMD planning (age 73 or 75)',
+      label_jp: 'RMD 計画(73 歳または 75 歳)',
       description_en: 'Required Minimum Distributions begin at 73. Pre-RMD Roth conversion + QCD strategies.',
-      description_jp: '必要最低分配額は 73 歳から。RMD 前の Roth 転換と QCD 戦略。',
+      description_jp: '必要最低分配額は 73 歳(1960 年以降生まれは 75 歳)から。RMD 前の Roth 転換と QCD 戦略。',
       auto_show: () => {
         const a = selfAge();
         return a == null || a >= 60;
@@ -441,13 +441,14 @@
 
     // RMD time horizon
     if (age != null) {
-      const yearsToRmd = 73 - age;
+      const rmdAge = TB.taxRules.rmdStartAge(age);
+      const yearsToRmd = rmdAge - age;
       if (yearsToRmd > 0 && yearsToRmd < 25) {
         tiles.appendChild(tile(
           t('decum.overview.years_to_rmd'),
           yearsToRmd + 'y',
           yearsToRmd <= 5 ? 'var(--tb-warn)' : 'var(--tb-track-retire)',
-          t('decum.overview.rmd_age_73'),
+          t('decum.overview.rmd_age', { age: rmdAge }),
         ));
       }
     }
@@ -1165,7 +1166,8 @@
     const t = TB.i18n.t;
     const r = getRmdPlanning();
     const age = selfAge();
-    const yearsToRmd = age != null ? 73 - age : null;
+    const rmdAge = TB.taxRules.rmdStartAge(age);
+    const yearsToRmd = age != null ? rmdAge - age : null;
 
     const card = el('div', { class: 'tb-card', 'data-track': 'retire' });
     card.appendChild(el('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' } },
@@ -1178,7 +1180,7 @@
     // Age-based banner
     if (age != null) {
       let bannerColor, bannerLabel;
-      if (age >= 73) {
+      if (age >= rmdAge) {
         bannerColor = 'var(--tb-error)'; bannerLabel = '⚠ ' + t('decum.rmd.active', { age });
       } else if (yearsToRmd <= 5) {
         bannerColor = 'var(--tb-warn)'; bannerLabel = t('decum.rmd.approaching', { years: yearsToRmd });
@@ -1366,15 +1368,16 @@
     const t = TB.i18n.t;
     const age = selfAge();
     if (age == null) return [];
-    if (age < 68 || age > 73) return [];
+    const rmdAge = TB.taxRules.rmdStartAge(age);
+    if (age < rmdAge - 5 || age > rmdAge) return [];
     const r = getRmdPlanning();
-    const activeSuffix = age >= 73 ? t('decum.genRmdApproaching.activeSuffix') : '';
+    const activeSuffix = age >= rmdAge ? t('decum.genRmdApproaching.activeSuffix') : '';
     return [{
       id: 'decum_rmd_approaching',
       group: 'retire',
-      urgency: age >= 72 ? 'high' : 'medium',
+      urgency: age >= rmdAge - 1 ? 'high' : 'medium',
       icon: '⏰',
-      title: t('decum.genRmdApproaching.title', { years: Math.max(0, 73 - age), activeSuffix }),
+      title: t('decum.genRmdApproaching.title', { rmdAge, years: Math.max(0, rmdAge - age), activeSuffix }),
       body: r.convert_pre_rmd
         ? t('decum.genRmdApproaching.body.convert')
         : t('decum.genRmdApproaching.body.noConvert'),

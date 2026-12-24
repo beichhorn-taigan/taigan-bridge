@@ -141,7 +141,7 @@
     },
     {
       id: 'schwab_us',
-      name: 'Schwab International (wire from US)',
+      name: 'Schwab (wire from your US account)',
       type: 'us_brokerage',
       direction: 'usd_to_jpy',
       typical_spread_bps: 100,               // ~1% on cash transfer
@@ -536,7 +536,7 @@
   function isJpResident() {
     const a = TB.state.get('onboarding.answers') || {};
     const tracks = TB.state.get('tracks') || [];
-    return a.juminhyou === 'yes' ||
+    return a.juminhyo === 'yes' ||
       a.years_in_japan === '5_to_10' || a.years_in_japan === 'over_10' ||
       tracks.indexOf('resident') !== -1;
   }
@@ -1589,7 +1589,7 @@
 
     const scenarios = [
       { key: 'small_recurring',  default_rec: 'Wise (multi-currency Wise account auto-transfers each month)' },
-      { key: 'large_lump',       default_rec: 'Schwab International wire (best for $50K+ at one time)' },
+      { key: 'large_lump',       default_rec: 'Wire from an existing Schwab account (best for $50K+ at one time)' },
       { key: 'jp_employer_payroll', default_rec: 'JP megabank required (employer typically only pays into MUFG/Mizuho/SMBC)' },
       { key: 'ss_pension',       default_rec: 'Schwab US receiving + Wise transfer to JP (or direct deposit to Wise USD account)' },
       { key: 'cash_out_in_jp',   default_rec: 'Schwab debit card (worldwide ATM fee refunds, mid-market FX)' },

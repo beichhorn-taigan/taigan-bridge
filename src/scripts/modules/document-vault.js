@@ -194,7 +194,7 @@
         '所得税関連書類 (gensen choshu hyo / kakutei shinkoku copy)',
         '住民税納税証明書 (resident-tax payment certificate)',
         'Photo (4×3 cm, taken within 3 months)',
-        '手数料 ¥4,000 (収入印紙 paid on grant)',
+        '手数料 — ¥6,000 counter / ¥5,500 online for applications received through Sept 30, 2026. From Oct 1, 2026: ¥10,000–¥75,000 counter (¥10,000–¥65,000 online) by the period of stay granted. The fee is fixed by the date the application is RECEIVED, not decided.',
       ],
       needs_jp: [
         '在留期間更新許可申請書(ビザカテゴリーにより異なる:就労・配偶者・永住等)',
@@ -205,7 +205,7 @@
         '所得税関連書類(源泉徴収票・確定申告書の写し)',
         '住民税納税証明書',
         '写真(4×3cm・3 ヶ月以内撮影)',
-        '手数料 ¥4,000(許可時に収入印紙で納付)',
+        '手数料 — 2026年9月30日までの受付分は窓口6,000円・オンライン5,500円。2026年10月1日以降は許可される在留期間に応じ窓口10,000〜75,000円(オンライン10,000〜65,000円)。手数料は申請の受付日で決まり、許可日では決まりません。',
       ],
       lead_time_en: '2 weeks – 3 months processing',
       lead_time_jp: '審査期間 2 週間〜3 ヶ月',

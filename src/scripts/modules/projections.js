@@ -3,8 +3,8 @@
  * Financial Projections (v0.7.x — Phase 1)
  *
  * Year-by-year wealth projection engine. Reads starting balances and
- * allocation from assets.accounts (no double entry), reads 住民票 date
- * and tax assumptions from sofa.profile / sofa.tax_assumptions, and
+ * allocation from assets.accounts (no double entry), reads the start of
+ * Japan tax from tax-rules.js and rates from sofa.tax_assumptions, and
  * produces a per-year row stream of balances, contributions,
  * withdrawals, taxes, Social Security, and net monthly income.
  *
@@ -14,12 +14,12 @@
  *   • Tax Strategy — SOFA-aware Roth window, RMD reminder, bracket fill
  *
  * Tax model (Phase 1 — intentionally simplified, deepens in later phases):
- *   • Pre-住民票 — U.S. tax only. Trad IRA/401k → ordinary income at
+ *   • Before Japan can tax the user — U.S. tax only. Trad IRA/401k → ordinary income at
  *     us_marginal_pct. Taxable brokerage assumed 50% gain at us_ltcg_pct.
  *     Treasuries assumed 40% interest at ordinary income.
  *     Roth/HSA/banking principal → 0.
- *   • Post-住民票 — Japan ALSO taxes everything as ordinary income or
- *     LTCG (Roth not recognized). Layered on top of U.S. tax.
+ *   • After that — Japan ALSO taxes everything as ordinary income or
+ *     LTCG (no rule treats a Roth as tax-free). Layered on top of U.S. tax.
  *
  * Chart: vanilla SVG, no CDN. Stacked bars for accumulation,
  * line overlay for distribution, dual y-axis (portfolio left,
@@ -179,7 +179,7 @@
   // Traditional wrapper (traditional_401k_tsp first, then traditional_ira)
   // to the largest Roth wrapper (roth_401k first, then roth_ira). The
   // converted amount is added to the year's ordinary income and taxed
-  // at the user's US marginal rate (and JP marginal rate post-住民票,
+  // at the user's US marginal rate (and JP marginal rate once Japan can tax it,
   // which is exactly the trap the SOFA Roth Planner exists to surface).
   //
   // Returns { converted, us_tax, jp_tax } so the caller can record
@@ -210,7 +210,7 @@
     return null;
   }
 
-  function processRothConversion(accountState, requested, isPostJuminhyou, taxAssump) {
+  function processRothConversion(accountState, requested, jpTaxed, taxAssump) {
     if (!requested || requested <= 0) return { converted: 0, us_tax: 0, jp_tax: 0 };
     const trad = pickTradAccount(accountState);
     if (!trad) return { converted: 0, us_tax: 0, jp_tax: 0, no_trad: true };
@@ -220,14 +220,16 @@
     trad.balance_usd -= actual;
     if (trad.balance_usd <= 0.01) { trad.balance_usd = 0; trad.closed = true; }
     roth.balance_usd += actual;
-    // Tax: ordinary-income treatment in both jurisdictions when
-    // post-住民票. Pre-住民票 = US only.
+    // Tax: US always; Japan as well once it can tax the user (tax-rules.js).
+    // Japan is applied to the whole amount because the app doesn't track what
+    // was contributed. Japanese tax firms usually take that off first, so the
+    // real figure can be lower. The Tax Strategy tab says so.
     const usOrd = (taxAssump.us_marginal_pct || 22) / 100;
     const jpOrd = (taxAssump.jp_marginal_pct || 25) / 100;
     return {
       converted: actual,
       us_tax: actual * usOrd,
-      jp_tax: isPostJuminhyou ? actual * jpOrd : 0,
+      jp_tax: jpTaxed ? actual * jpOrd : 0,
     };
   }
 
@@ -377,9 +379,8 @@
     return tax;
   }
 
-  // Japan tax stacked on top of U.S. tax once 住民票 is registered.
-  // Roth wrappers are NOT recognized — JP taxes their distributions
-  // as ordinary income.
+  // Japan tax stacked on top of U.S. tax once Japan can tax the user.
+  // No Japanese rule treats a Roth as tax-free, so Roth withdrawals count.
   function computeJpTax(byWrapper, taxAssump) {
     const ord = (taxAssump.jp_marginal_pct || 25) / 100;
     const ltcg = (taxAssump.jp_ltcg_pct || 20.315) / 100;
@@ -402,81 +403,73 @@
   // ====================================================================
   //
   // Computes the optimal annual Roth conversion ladder by filling the
-  // user's target US bracket each year between now and 住民票
-  // registration (after which JP also taxes the conversion as ordinary
-  // income, making it punitive).
+  // user's target US bracket each year until Japan can tax the user
+  // (tax-rules.js: normally the day SOFA status ends).
   //
   // Strategy:
-  //   For each pre-住民票 year, project base taxable income (salary +
+  //   For each year before that date, project base taxable income (salary +
   //   taxable SS + 4% withdrawal proxy if drawing) − standard deduction,
   //   then convert ENOUGH to fill the chosen bracket without spilling
   //   into the next. Cap at remaining Traditional balance.
   //
-  // Fact-check anchor: 2025 IRS brackets + standard deductions. Future
-  // years inflation-adjust at 2.5% (matching irs401kLimit + niitThreshold).
-  //
-  // US 2025 bracket tops (single):
-  //   10%   $11,925  /  12%   $48,475  /  22%  $103,350
-  //   24%  $197,300  /  32%  $250,525  /  35%  $626,350  /  37% >$626,350
-  // MFJ 2025:
-  //   10%   $23,850  /  12%   $96,950  /  22%  $206,700
-  //   24%  $394,600  /  32%  $501,050  /  35%  $751,600  /  37% >$751,600
-  // Standard deduction 2025:
-  //   single $15,000  /  mfj $30,000  /  mfs $15,000  /  hoh $22,500
+  // Fact-check anchor: 2027 IRS brackets + standard deductions, from
+  // Rev. Proc. 2026-35 (tables 1-4 and the standard-deduction table). Other
+  // years adjust at 2.5% (matching irs401kLimit + niitThreshold). Replace
+  // the whole table together each autumn when the IRS publishes the next one.
 
-  const US_BRACKETS_2025 = {
+  const US_BRACKETS_2027 = {
     single: [
-      { rate: 10, top: 11925 },
-      { rate: 12, top: 48475 },
-      { rate: 22, top: 103350 },
-      { rate: 24, top: 197300 },
-      { rate: 32, top: 250525 },
-      { rate: 35, top: 626350 },
+      { rate: 10, top: 12800 },
+      { rate: 12, top: 52025 },
+      { rate: 22, top: 109125 },
+      { rate: 24, top: 208325 },
+      { rate: 32, top: 264550 },
+      { rate: 35, top: 661375 },
       { rate: 37, top: Infinity },
     ],
     mfs: [
-      { rate: 10, top: 11925 },
-      { rate: 12, top: 48475 },
-      { rate: 22, top: 103350 },
-      { rate: 24, top: 197300 },
-      { rate: 32, top: 250525 },
-      { rate: 35, top: 375800 },
+      { rate: 10, top: 12800 },
+      { rate: 12, top: 52025 },
+      { rate: 22, top: 109125 },
+      { rate: 24, top: 208325 },
+      { rate: 32, top: 264550 },
+      { rate: 35, top: 396825 },
       { rate: 37, top: Infinity },
     ],
     mfj: [
-      { rate: 10, top: 23850 },
-      { rate: 12, top: 96950 },
-      { rate: 22, top: 206700 },
-      { rate: 24, top: 394600 },
-      { rate: 32, top: 501050 },
-      { rate: 35, top: 751600 },
+      { rate: 10, top: 25600 },
+      { rate: 12, top: 104050 },
+      { rate: 22, top: 218250 },
+      { rate: 24, top: 416650 },
+      { rate: 32, top: 529100 },
+      { rate: 35, top: 793650 },
       { rate: 37, top: Infinity },
     ],
     hoh: [
-      { rate: 10, top: 17000 },
-      { rate: 12, top: 64850 },
-      { rate: 22, top: 103350 },
-      { rate: 24, top: 197300 },
-      { rate: 32, top: 250500 },
-      { rate: 35, top: 626350 },
+      { rate: 10, top: 18250 },
+      { rate: 12, top: 69650 },
+      { rate: 22, top: 109100 },
+      { rate: 24, top: 208300 },
+      { rate: 32, top: 264550 },
+      { rate: 35, top: 661350 },
       { rate: 37, top: Infinity },
     ],
   };
-  const US_STD_DEDUCTION_2025 = { single: 15000, mfs: 15000, mfj: 30000, hoh: 22500 };
+  const US_STD_DEDUCTION_2027 = { single: 16600, mfs: 16600, mfj: 33200, hoh: 24925 };
 
   function bracketsForYear(filingStatus, year) {
-    const baseFs = (filingStatus && US_BRACKETS_2025[filingStatus]) ? filingStatus : 'mfj';
-    const inflation = Math.pow(1.025, year - 2025);
-    return US_BRACKETS_2025[baseFs].map((b) => ({
+    const baseFs = (filingStatus && US_BRACKETS_2027[filingStatus]) ? filingStatus : 'mfj';
+    const inflation = Math.pow(1.025, year - 2027);
+    return US_BRACKETS_2027[baseFs].map((b) => ({
       rate: b.rate,
       top: isFinite(b.top) ? b.top * inflation : Infinity,
     }));
   }
 
   function stdDeductionForYear(filingStatus, year) {
-    const base = US_STD_DEDUCTION_2025[filingStatus] != null
-      ? US_STD_DEDUCTION_2025[filingStatus] : US_STD_DEDUCTION_2025.mfj;
-    return base * Math.pow(1.025, year - 2025);
+    const base = US_STD_DEDUCTION_2027[filingStatus] != null
+      ? US_STD_DEDUCTION_2027[filingStatus] : US_STD_DEDUCTION_2027.mfj;
+    return base * Math.pow(1.025, year - 2027);
   }
 
   // "Top of bracket" lookup — for a given filing status + target rate
@@ -508,31 +501,32 @@
   // Optimizer entry point. Returns an array of { year, age, amount_usd,
   // base_taxable, headroom, target_top, capped_by } sorted by year.
   // capped_by ∈ 'bracket' (filled to top) | 'balance' (ran out of Trad)
-  // | 'window' (last year before 住民票).
+  // | 'window' (last year before Japan can tax the user).
   //
   // opts:
   //   target_rate    : 12 | 22 | 24 | 32 (default 22)
-  //   stop_at_juminhyou : default true — skip conversions in/after 住民票 year
+  //   stop_at_jp_tax : default true — no conversions after Japan can tax them
+  //   now            : Date, for tests
   //   include_post_retire_acceleration : default true — in pre-RMD post-retire
   //                    years with very low income, push to TOP of bracket
   //   max_per_year   : optional cap (e.g., user only wants $X/yr max)
   function optimizeRothLadder(inputs, accounts, sofaProfile, opts) {
     opts = opts || {};
     const targetRate = opts.target_rate || 22;
-    const stopAtJ = opts.stop_at_juminhyou !== false;
+    const stopAtJp = opts.stop_at_jp_tax !== false;
+    const now = opts.now || new Date();
     const accelerate = opts.include_post_retire_acceleration !== false;
     const maxPerYear = opts.max_per_year != null ? Number(opts.max_per_year) : null;
 
-    const startYear = new Date().getFullYear();
+    const startYear = now.getFullYear();
     const startAge = inputs.current_age;
     const filingStatus = inputs.filing_status || 'mfj';
 
-    // Determine 住民票 year (last optimal year is the one before it).
-    let juminhyouYear = null;
-    if (sofaProfile && sofaProfile.juminhyou_target_date) {
-      const m = String(sofaProfile.juminhyou_target_date).match(/^(\d{4})/);
-      if (m) juminhyouYear = parseInt(m[1], 10);
-    }
+    // When Japan can start taxing the user, and the calendar years that
+    // leaves for conversions. The year the status ends counts if there is
+    // time to finish before the date.
+    const jpStart = TB.taxRules.current(sofaProfile, now);
+    const years = TB.taxRules.conversionYears(jpStart, now);
 
     // Total Traditional balance available to convert. Optimizer won't
     // recommend more than this in aggregate.
@@ -544,16 +538,17 @@
     }
     if (tradBalance <= 0) return { rows: [], total_converted_usd: 0, reason: 'no_trad_balance' };
 
-    // Horizon — extend out to retirement + 5 (cap at 住民票 if set).
-    const endYear = juminhyouYear != null && stopAtJ
-      ? juminhyouYear - 1
+    // Horizon — extend out to retirement + 5, or to the last usable year
+    // before Japan can tax the conversion.
+    const endYear = years.last != null && stopAtJp
+      ? years.last
       : Math.max(startYear + (inputs.retire_age - inputs.current_age) + 5, startYear + 3);
-    if (endYear <= startYear) return { rows: [], total_converted_usd: 0, reason: 'window_closed' };
+    if (endYear < years.first) return { rows: [], total_converted_usd: 0, reason: 'window_closed' };
 
     const rows = [];
     let remainingBalance = tradBalance;
 
-    for (let year = startYear + 1; year <= endYear; year++) {
+    for (let year = years.first; year <= endYear; year++) {
       if (remainingBalance <= 0) break;
       const age = startAge + (year - startYear);
 
@@ -629,18 +624,24 @@
     }
 
     // Tag the last row's reason for stopping the ladder.
-    if (rows.length > 0 && stopAtJ && juminhyouYear != null && rows[rows.length - 1].year === juminhyouYear - 1) {
+    if (rows.length > 0 && stopAtJp && years.last != null && rows[rows.length - 1].year === years.last) {
       rows[rows.length - 1].capped_by = 'window';
     }
 
     const totalConverted = rows.reduce((s, r) => s + r.amount_usd, 0);
     const totalUsTax = rows.reduce((s, r) => s + r.approx_us_tax, 0);
+    // Someone Japan can already tax gets no closing window, so show the cost.
+    const jpRate = ((TB.state.get('sofa.tax_assumptions') || {}).jp_marginal_pct || 25) / 100;
+    const totalJpTax = rows.reduce((s, r) =>
+      s + (TB.taxRules.conversionTaxed(jpStart, r.year) ? r.amount_usd * jpRate : 0), 0);
     return {
       rows,
       total_converted_usd: totalConverted,
       total_us_tax_usd: totalUsTax,
       remaining_trad_balance_usd: remainingBalance,
-      juminhyou_year: juminhyouYear,
+      total_jp_tax_usd: totalJpTax,
+      jp_start: jpStart,
+      finish_by: TB.taxRules.finishBy(jpStart),
       target_rate: targetRate,
       effective_rate_pct: totalConverted > 0 ? (totalUsTax / totalConverted) * 100 : 0,
     };
@@ -691,9 +692,8 @@
     }
     for (const a of accountState) a.blended_growth = blendGrowthRate(a.allocation, inputs);
 
-    const juminhyouDate = sofaProfile && sofaProfile.juminhyou_target_date;
-    const juminhyouYear = juminhyouDate && /^\d{4}/.test(juminhyouDate)
-      ? parseInt(juminhyouDate.slice(0, 4), 10) : null;
+    const jpStart = TB.taxRules.current(sofaProfile);
+    const rmdAge = TB.taxRules.rmdStartAge(inputs.current_age);
     const taxAssump = sofaTaxAssump || {};
 
     const dampener = (inputs.retirement_growth_dampener_pct || 70) / 100;
@@ -705,7 +705,8 @@
     for (let age = startAge; age <= endAge; age++) {
       const year = startYear + (age - startAge);
       const isWorkingYear = age < inputs.retire_age;
-      const isPostJuminhyou = juminhyouYear != null && year >= juminhyouYear;
+      // Part of a year in the year Japan's tax starts, all of it after.
+      const jpShare = TB.taxRules.shareOfYear(jpStart, year);
 
       // 1. Salary
       const yearsWorked = age - startAge;
@@ -756,7 +757,8 @@
       let conversionWarnings = [];
       const yearConversions = (inputs.roth_conversions || []).filter((c) => c.year === year && c.amount_usd > 0);
       for (const c of yearConversions) {
-        const r = processRothConversion(accountState, c.amount_usd, isPostJuminhyou, taxAssump);
+        const r = processRothConversion(accountState, c.amount_usd,
+          TB.taxRules.conversionTaxed(jpStart, year), taxAssump);
         conversionAmount += r.converted;
         conversionUsTax  += r.us_tax;
         conversionJpTax  += r.jp_tax;
@@ -837,7 +839,7 @@
           : totalNow * (inputs.withdrawal_rate_pct || 0) / 100;
         drawResult = applyDrawdown(accountState, target, inputs.drawdown_order || []);
         usTax = computeUsTax(drawResult.by_wrapper, taxAssump);
-        jpTax = isPostJuminhyou ? computeJpTax(drawResult.by_wrapper, taxAssump) : 0;
+        jpTax = jpShare > 0 ? computeJpTax(drawResult.by_wrapper, taxAssump) * jpShare : 0;
         penalty = computePenalty(drawResult.by_wrapper, age, inputs.retire_age);
       }
 
@@ -898,8 +900,8 @@
       if (age === 55 && inputs.retire_age >= 55 && inputs.retire_age < 60) milestones.push('rule_of_55');
       if (Math.abs(age - 59.5) < 0.5) milestones.push('age_59_half');
       if (age === 65) milestones.push('medicare');
-      if (age === 73) milestones.push('rmd');
-      if (year === juminhyouYear) milestones.push('juminhyou');
+      if (age === rmdAge) milestones.push('rmd');
+      if (year === jpStart.year && jpStart.date) milestones.push('jp_tax_start');
       if (section603Active) milestones.push('section_603');
       if (section603RothMissing) milestones.push('section_603_no_roth');
       if (conversionAmount > 0) milestones.push('roth_conversion');
@@ -941,7 +943,8 @@
         irmaa,
         ss_annual: ssAnnual,
         net_monthly_usd: ((drawResult.actual - usTax - jpTax - penalty - conversionUsTax - conversionJpTax - niit - stateTax - irmaa) + ssAnnual) / 12,
-        is_post_juminhyou: isPostJuminhyou,
+        jp_taxed: jpShare > 0,
+        jp_tax_year: jpStart.year,
         milestones,
         events: yearEvents,
       });
@@ -965,7 +968,7 @@
       })(),
     };
 
-    return { rows, summary, juminhyou_year: juminhyouYear };
+    return { rows, summary, jp_start: jpStart };
   }
 
   // ====================================================================
@@ -1531,16 +1534,15 @@
     const t = TB.i18n.t;
     const inputs = getInputs();
 
-    // SOFA window countdown banner — only shown for SOFA-status users
-    // with a 住民票 target date. Conveys "this many years of tax-
+    // SOFA window countdown banner — only shown while a known date still
+    // lies ahead (the day SOFA status ends, normally). Conveys "this many years of tax-
     // advantaged conversion runway remain" and the cost-per-year of
     // inaction. Anchors the optimizer + bracket-fill buttons in the
     // Tax Strategy tab.
     const sofaProfile = TB.state.get('sofa.profile') || {};
-    if (sofaProfile.juminhyou_target_date) {
-      const today = new Date();
-      const target = new Date(sofaProfile.juminhyou_target_date + 'T00:00:00');
-      const days = Math.round((target - today) / (1000 * 60 * 60 * 24));
+    const jpStart = TB.taxRules.current(sofaProfile);
+    if (TB.taxRules.finishBy(jpStart)) {
+      const days = TB.taxRules.daysBetween(TB.taxRules.isoOf(new Date()), jpStart.date);
       const years = days / 365.25;
       if (days > 0) {
         // Estimated annual conversion runway at 22% target bracket
@@ -1559,10 +1561,14 @@
         });
         banner.appendChild(el('div', {
           style: { fontWeight: '600', color: 'var(--tb-warn)', marginBottom: '4px', fontSize: 'var(--tb-fs-16)' },
-        }, '⏳ ' + t('proj.inputs.window.title', {
+        }, '⏳ ' + t(jpStart.basis === 'registration' ? 'proj.inputs.window.title.registration' : 'proj.inputs.window.title', {
           years: years.toFixed(1),
-          date: sofaProfile.juminhyou_target_date,
+          date: jpStart.date,
         })));
+        if (jpStart.needs_sofa_end) {
+          banner.appendChild(el('p', { style: { margin: '0 0 var(--tb-sp-2)', fontWeight: '600' } },
+            t('sofa.needEndDate')));
+        }
         if (yearsOfRunway > 0 && totalConvertible > 0) {
           banner.appendChild(el('p', { style: { margin: '0 0 var(--tb-sp-2)' } },
             t('proj.inputs.window.body', {
@@ -2361,9 +2367,9 @@
           color: '#fff',
         },
       }, t('proj.phase.' + row.phase)),
-      row.is_post_juminhyou ? el('span', {
+      row.jp_taxed ? el('span', {
         style: { marginLeft: '6px', color: 'var(--tb-error)', fontSize: '10px', fontWeight: '600' },
-      }, '住民票↑') : null,
+      }, t('proj.tag.jp_tax')) : null,
     ));
 
     // Per-account list — group by tax_wrapper, sorted by balance desc.
@@ -2603,7 +2609,7 @@
       ]));
     });
 
-    // Vertical reference lines: retire, juminhyou
+    // Vertical reference lines: retirement, start of Japan tax
     const inputs = getInputs();
     const retireYear = rows.find((r) => r.age === inputs.retire_age);
     if (retireYear) {
@@ -2617,16 +2623,16 @@
         'font-size': '10', fill: 'var(--tb-warn)', 'font-weight': '600',
       }, t('proj.chart.retire')));
     }
-    if (result.juminhyou_year) {
-      const x = xFor(result.juminhyou_year);
+    if (result.jp_start.date && result.jp_start.year >= yearMin && result.jp_start.year <= yearMax) {
+      const x = xFor(result.jp_start.year);
       svg.appendChild(svgEl('line', {
         x1: x, y1: padT, x2: x, y2: padT + innerH,
         stroke: 'var(--tb-error)', 'stroke-dasharray': '4,4', 'stroke-width': '1.5',
       }));
       svg.appendChild(svgEl('text', {
-        x, y: padT - 4, 'text-anchor': 'middle',
+        x: x + 4, y: padT + 10, 'text-anchor': 'start',
         'font-size': '10', fill: 'var(--tb-error)', 'font-weight': '600',
-      }, '住民票'));
+      }, t('proj.tag.jp_tax')));
     }
 
     // X-axis: year ticks every ~5 years
@@ -2701,7 +2707,7 @@
   }
 
   // Concise chart legend. Top row: always-shown reference markers
-  // (total / income / retirement / 住民票). Bottom row: ONLY the
+  // (total / income / retirement / Japan tax). Bottom row: ONLY the
   // wrappers that actually have non-zero balance in the visible
   // year range — otherwise the legend bloats to 20 wrappers most
   // users don't have.
@@ -2742,7 +2748,7 @@
     refRow.appendChild(chip('var(--tb-success)', '▲ ' + t('proj.legend.roth_marker')));
     refRow.appendChild(chip('var(--tb-accent)', '◆ ' + t('proj.legend.event_marker')));
     refRow.appendChild(chip('var(--tb-warn)', t('proj.legend.retire')));
-    refRow.appendChild(chip('var(--tb-error)', '住民票'));
+    refRow.appendChild(chip('var(--tb-error)', t('proj.tag.jp_tax')));
 
     const wrapperRow = el('div', {
       style: {
@@ -2792,7 +2798,7 @@
 
     const tr = document.createElement('tr');
     tr.dataset.monthlyFor = String(row.year);
-    tr.style.background = row.is_post_juminhyou ? 'rgba(178, 58, 58, 0.04)' : 'var(--tb-bg)';
+    tr.style.background = row.jp_taxed ? 'rgba(178, 58, 58, 0.04)' : 'var(--tb-bg)';
 
     const td = document.createElement('td');
     td.colSpan = 13; // matches our header column count
@@ -2927,8 +2933,11 @@
       if (row.phase === 'dist' && (m === 3 || m === 5 || m === 8 || m === 0)) {
         events.push('🇺🇸 Q tax');
       }
-      // JP juminze installment marker (post-住民票 only)
-      if (row.is_post_juminhyou && (m === 5 || m === 7 || m === 9 || m === 0)) {
+      // 住民税 (local tax) installments. The first bill comes in June of the
+      // year after Japan can first tax the user, so its January installment
+      // is a year later still.
+      if (row.jp_taxed && ((row.year > row.jp_tax_year && (m === 5 || m === 7 || m === 9)) ||
+          (row.year > row.jp_tax_year + 1 && m === 0))) {
         events.push('🇯🇵 住民税');
       }
       // Medicare/IRMAA marker — first month of 65
@@ -2970,7 +2979,7 @@
       { key: 'year',                 label: 'Year' },
       { key: 'age',                  label: 'Age' },
       { key: 'phase',                label: 'Phase' },
-      { key: 'is_post_juminhyou',    label: 'Post 住民票' },
+      { key: 'jp_taxed',             label: 'Japan tax applies' },
       { key: 'salary',               label: 'Salary' },
       { key: 'emp_contrib',          label: 'Emp Contrib' },
       { key: 'catch_up_contrib',     label: 'Catch-up' },
@@ -3010,7 +3019,7 @@
           return '';
         }).filter(Boolean).join(' · ');
       }
-      if (key === 'is_post_juminhyou') return v ? 'YES' : '';
+      if (key === 'jp_taxed') return v ? 'YES' : '';
       if (typeof v === 'number') return v.toFixed(2);
       return v != null ? String(v) : '';
     }
@@ -3125,7 +3134,7 @@
       }
 
       const tr = el('tr', {
-        style: Object.assign({ cursor: 'pointer' }, r.is_post_juminhyou ? { background: 'rgba(178, 58, 58, 0.04)' } : {}),
+        style: Object.assign({ cursor: 'pointer' }, r.jp_taxed ? { background: 'rgba(178, 58, 58, 0.04)' } : {}),
         title: t('proj.table.row.expand'),
         onclick: (e) => {
           // Don't toggle if a child input/button was clicked.
@@ -3155,7 +3164,7 @@
         el('td', {
           style: Object.assign({}, tdR, (r.roth_conversion || 0) > 0 ? { color: 'var(--tb-success)', fontWeight: '600' } : {}),
           title: (r.roth_conversion_jp_tax || 0) > 0
-            ? 'Conversion taxed by JP at marginal rate (post-住民票) — costly!' : '',
+            ? t('proj.roth.row.postJ.tip') : '',
         }, pairCell(r.roth_conversion, r.year)),
         el('td', { style: tdR }, pairCell(r.us_tax, r.year)),
         el('td', { style: Object.assign({}, tdR, r.jp_tax > 0 ? { color: 'var(--tb-error)' } : {}) }, pairCell(r.jp_tax, r.year)),
@@ -3266,7 +3275,7 @@
   //
   // Per-year list of {year, amount_usd}. Adds/edits/deletes; live-
   // refreshes the projection on every change. Bracket-fill auto-
-  // suggest pre-fills conversions for every pre-住民票 year up to a
+  // suggest pre-fills conversions for every year before Japan tax up to a
   // configurable headroom (default $50K) so the user can see what a
   // standard ladder looks like, then tune from there.
 
@@ -3378,7 +3387,12 @@
       ));
 
       // Window-closing warning
-      if (result.juminhyou_year != null) {
+      const windowNote = result.finish_by
+        ? '⏳ ' + t('proj.optimize.windowNote', { date: result.finish_by })
+        : result.jp_start.basis === 'resident'
+          ? '⚠ ' + t('proj.optimize.residentNote', { jp: '$' + Math.round(result.total_jp_tax_usd).toLocaleString() })
+          : null;
+      if (windowNote) {
         modal.appendChild(el('div', {
           style: {
             padding: 'var(--tb-sp-2) var(--tb-sp-3)',
@@ -3388,7 +3402,7 @@
             marginBottom: 'var(--tb-sp-3)',
             fontSize: 'var(--tb-fs-12)',
           },
-        }, '⏳ ' + t('proj.optimize.windowNote', { year: result.juminhyou_year })));
+        }, windowNote, result.jp_start.needs_sofa_end ? ' ' + t('sofa.needEndDate') : ''));
       }
 
       // Per-year preview table
@@ -3423,7 +3437,7 @@
         ));
       }
       table.appendChild(tbody);
-      modal.appendChild(table);
+      modal.appendChild(el('div', { style: { overflowX: 'auto' } }, table));
 
       modal.appendChild(el('p', { class: 'tb-field-help', style: { marginTop: 'var(--tb-sp-3)' } },
         t('proj.optimize.disclaimer')));
@@ -3558,13 +3572,13 @@
       for (let i = 0; i < conversions.length; i++) {
         const c = conversions[i];
         const ageInYear = inputs.current_age + (c.year - startYear);
-        const juminhyouDate = sofaProfile.juminhyou_target_date;
-        const jYear = juminhyouDate && /^\d{4}/.test(juminhyouDate) ? parseInt(juminhyouDate.slice(0, 4), 10) : null;
-        const isPostJ = jYear != null && c.year >= jYear;
+        const jpStart = TB.taxRules.current(sofaProfile);
+        const isPostJ = TB.taxRules.conversionTaxed(jpStart, c.year);
+        const finishBy = c.year === jpStart.year ? TB.taxRules.finishBy(jpStart) : null;
 
         const row = el('div', {
           style: {
-            display: 'flex', alignItems: 'center', gap: 'var(--tb-sp-2)',
+            display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--tb-sp-2)',
             padding: '6px 8px',
             borderRadius: 'var(--tb-radius-1)',
             background: isPostJ ? 'rgba(178, 58, 58, 0.06)' : 'var(--tb-bg-elev)',
@@ -3589,7 +3603,7 @@
         // Amount input
         const amtInput = el('input', {
           type: 'number', class: 'tb-input',
-          style: { width: '140px', padding: '4px 8px', fontFamily: 'var(--tb-font-mono)' },
+          style: { width: '110px', padding: '4px 8px', fontFamily: 'var(--tb-font-mono)' },
           value: c.amount_usd, min: 0, step: 1000,
           onchange: (e) => {
             const v = parseFloat(e.target.value);
@@ -3604,13 +3618,16 @@
         row.appendChild(yearInput);
         row.appendChild(el('span', { style: { color: 'var(--tb-text-soft)', fontSize: 'var(--tb-fs-12)' } },
           t('proj.roth.row.age', { age: ageInYear })));
-        row.appendChild(el('span', { style: { color: 'var(--tb-text-soft)' } }, '$'));
-        row.appendChild(amtInput);
+        row.appendChild(el('span', { style: { display: 'inline-flex', alignItems: 'center', gap: '4px', color: 'var(--tb-text-soft)' } }, '$', amtInput));
         if (isPostJ) {
           row.appendChild(el('span', {
             style: { color: 'var(--tb-error)', fontSize: 'var(--tb-fs-12)', fontWeight: '600' },
             title: t('proj.roth.row.postJ.tip'),
-          }, '⚠ post-住民票'));
+          }, '⚠ ' + t('proj.tag.jp_tax')));
+        } else if (finishBy) {
+          row.appendChild(el('span', {
+            style: { color: 'var(--tb-warn)', fontSize: 'var(--tb-fs-12)', fontWeight: '600' },
+          }, '⏳ ' + t('proj.roth.row.finishBy', { date: finishBy })));
         }
         // Delete button
         row.appendChild(el('button', {
@@ -3648,26 +3665,25 @@
       },
     }, '+ ' + t('proj.roth.add')));
 
-    // Bracket-fill auto-suggest. Fills every year between now and
-    // 住民票 (or retire_age, whichever is sooner) with a default
+    // Bracket-fill auto-suggest. Fills every usable year until Japan can
+    // tax the user (or retire_age, whichever is sooner) with a default
     // headroom amount. Replaces existing entries; user can edit after.
     buttonsRow.appendChild(el('button', {
       class: 'tb-btn tb-btn--secondary', type: 'button',
       onclick: () => {
         const startYear = new Date().getFullYear();
-        const jDate = sofaProfile.juminhyou_target_date;
-        const jYear = jDate && /^\d{4}/.test(jDate) ? parseInt(jDate.slice(0, 4), 10) : (startYear + 5);
-        // Cap at retire year and 住民票, whichever comes first.
+        const usable = TB.taxRules.conversionYears(TB.taxRules.current(sofaProfile));
+        // Cap at the retirement year and the start of Japan tax.
         const retireYear = startYear + (inputs.retire_age - inputs.current_age);
-        const endYear = Math.min(jYear, retireYear) - 1;
-        if (endYear < startYear + 1) {
+        const endYear = Math.min(usable.last != null ? usable.last : startYear + 4, retireYear - 1);
+        if (endYear < usable.first) {
           alert(t('proj.roth.fill.tooSoon'));
           return;
         }
         const headroom = parseFloat(prompt(t('proj.roth.fill.prompt'), '50000'));
         if (!isFinite(headroom) || headroom <= 0) return;
         const arr = [];
-        for (let y = startYear + 1; y <= endYear; y++) {
+        for (let y = usable.first; y <= endYear; y++) {
           arr.push({ year: y, amount_usd: headroom });
         }
         setConversions(arr);
@@ -3737,25 +3753,21 @@
 
     const out = el('div');
 
-    // 住民票 conversion window
-    if (sofaProfile.juminhyou_target_date) {
-      const today = new Date();
-      const target = new Date(sofaProfile.juminhyou_target_date + 'T00:00:00');
-      const days = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      out.appendChild(callout(days > 0 ? 'warn' : 'info', 'proj.tax.juminhyou.title',
-        days > 0
-          ? t('proj.tax.juminhyou.future', { date: sofaProfile.juminhyou_target_date, days })
-          : t('proj.tax.juminhyou.past',   { date: sofaProfile.juminhyou_target_date })));
-    } else {
-      out.appendChild(callout('info', 'proj.tax.juminhyou.title', t('proj.tax.juminhyou.unset')));
-    }
+    // When Japan's tax starts. basis is one of the values in tax-rules.js.
+    const jpStart = TB.taxRules.current(sofaProfile);
+    const daysToJp = jpStart.date
+      ? TB.taxRules.daysBetween(TB.taxRules.isoOf(new Date()), jpStart.date) : null;
+    out.appendChild(callout(TB.taxRules.finishBy(jpStart) ? 'warn' : 'info', 'proj.tax.jpstart.title',
+      t('proj.tax.jpstart.' + jpStart.basis, { date: jpStart.date, days: daysToJp }) +
+      (jpStart.needs_sofa_end ? ' ' + t('sofa.needEndDate') : '')));
 
     // RMD reminder
-    const rmdYear = (new Date()).getFullYear() + (73 - inputs.current_age);
-    out.appendChild(callout(inputs.current_age >= 73 ? 'error' : 'info', 'proj.tax.rmd.title',
-      inputs.current_age >= 73
+    const rmdAge = TB.taxRules.rmdStartAge(inputs.current_age);
+    const rmdYear = (new Date()).getFullYear() + (rmdAge - inputs.current_age);
+    out.appendChild(callout(inputs.current_age >= rmdAge ? 'error' : 'info', 'proj.tax.rmd.title',
+      inputs.current_age >= rmdAge
         ? t('proj.tax.rmd.now')
-        : t('proj.tax.rmd.future', { year: rmdYear, age: 73 })));
+        : t('proj.tax.rmd.future', { year: rmdYear, age: rmdAge })));
 
     // Rule of 55 — applicable only when retiring 55-59 (employer plans only).
     if (inputs.retire_age >= 55 && inputs.retire_age < 60) {
@@ -3817,14 +3829,9 @@
       t('proj.tax.bracket.body', { pct: usMarg })));
 
     // Roth conversion window
-    if (sofaProfile.juminhyou_target_date) {
-      const target = new Date(sofaProfile.juminhyou_target_date + 'T00:00:00');
-      const today = new Date();
-      const days = Math.round((target - today) / (1000 * 60 * 60 * 24));
-      if (days > 0) {
-        out.appendChild(callout('warn', 'proj.tax.rothwindow.title',
-          t('proj.tax.rothwindow.body', { days, date: sofaProfile.juminhyou_target_date })));
-      }
+    if (TB.taxRules.finishBy(jpStart)) {
+      out.appendChild(callout('warn', 'proj.tax.rothwindow.title',
+        t('proj.tax.rothwindow.body', { days: daysToJp - 1, date: TB.taxRules.finishBy(jpStart) })));
     }
 
     // ─── Japan-resident strategies — applies whether or not the

@@ -193,8 +193,8 @@
       showIf: (a) => a.in_japan !== 'no' && a.visa !== 'sofa',
       question_en: 'Have you registered 住民票 (jūminhyō) in Japan?',
       question_jp: '日本で住民票を登録していますか?',
-      helpText_en: 'Critical for SOFA Roth sequencing — registering before a Roth distribution can change its tax treatment dramatically.',
-      helpText_jp: 'SOFA Roth シーケンスにおいて極めて重要 — Roth 分配の前に登録すると、税務上の取り扱いが大きく変わる可能性があります。',
+      helpText_en: 'Registering your address at city hall is one sign Japan uses to decide where you live. Income tax can start before you register.',
+      helpText_jp: '住民登録は、どこに住んでいるかを判断する資料の一つです。所得税は登録前から課税が始まることがあります。',
       options: [
         { value: 'yes',    label_en: 'Yes',           label_jp: '登録済み' },
         { value: 'no',     label_en: 'No, not yet',   label_jp: '未登録' },
@@ -210,8 +210,8 @@
       // an explicit status.
       question_en: 'What is your Japan tax filing status?',
       question_jp: '日本での納税ステータスは?',
-      helpText_en: 'SOFA holders (active military, DoD civ, DoD contractors) are exempt from Japanese income tax under SOFA Article 14 ¶7 and unregistered on 住民票 under Article 9 ¶2 — pick the SOFA option even after years on the ground.',
-      helpText_jp: 'SOFA 保持者(現役軍人・国防総省文官・契約職員)は SOFA 第14条第7項により所得税が免除され、第9条第2項により住民票への登録も対象外。長期居住でも該当する場合は SOFA を選択。',
+      helpText_en: 'If you are on SOFA status, pay from the US forces is exempt from Japanese income tax under Article XIII or XIV, and you don\'t register a 住民票 (address). Pick the SOFA option even after years here. If you are a Japanese citizen, or were settled here before SOFA, check with a tax professional first.',
+      helpText_jp: 'SOFA ステータスの方は、米軍からの給与は第13条または第14条により日本の所得税が免除され、住民票の登録もしません。長く住んでいても SOFA を選択してください。日本国籍がある方や、SOFA の前から日本に生活の本拠があった方は、先に税務の専門家に確認してください。',
       options: [
         { value: 'japan_resident', label_en: 'Japan tax resident — file in Japan',      label_jp: '日本の納税居住者' },
         { value: 'japan_filer',    label_en: 'File in Japan as non-permanent resident', label_jp: '非永住者として日本で申告' },
@@ -232,8 +232,8 @@
       showIf: (a) => a.tax_status === 'sofa_no_file',
       question_en: 'Do you have any non-SOFA JP-source income?',
       question_jp: 'SOFA 対象外の日本源泉所得はありますか?',
-      helpText_en: 'Examples: a Japanese rental property in your name, a JP brokerage outside SOFA, JP self-employment, a JP-side consulting contract. SOFA exempts US-Forces-source income only — non-SOFA JP income IS taxable in Japan and forces a 確定申告 even for SOFA contractors.',
-      helpText_jp: '例:ご自身名義の日本の賃貸不動産・SOFA 適用外の日本証券口座・日本側の自営業・日本企業との顧問契約等。SOFA は米軍関連の所得のみ免除 — それ以外の日本源泉所得は課税対象となり、SOFA 契約者でも確定申告が必要。',
+      helpText_en: 'Examples: a Japanese rental property in your name, a JP brokerage outside SOFA, JP self-employment, or a job with a Japanese company, even one that works for the US forces on base. SOFA exempts US-Forces-source income only — non-SOFA JP income IS taxable in Japan and forces a 確定申告 even for SOFA contractors.',
+      helpText_jp: '例:ご自身名義の日本の賃貸不動産・SOFA 適用外の日本証券口座・日本側の自営業・日本企業での勤務(基地内で米軍向けに働く場合も含む)等。SOFA は米軍関連の所得のみ免除 — それ以外の日本源泉所得は課税対象となり、SOFA 契約者でも確定申告が必要。',
       options: [
         { value: 'no',     label_en: 'No, all my income is SOFA-source',  label_jp: 'いいえ、全所得が SOFA 対象' },
         { value: 'yes',    label_en: 'Yes, I have non-SOFA JP income',    label_jp: 'はい、SOFA 対象外の日本所得あり' },

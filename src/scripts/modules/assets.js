@@ -61,7 +61,7 @@
   // Tax wrapper definitions — keep in sync with assets.wrapper.* i18n.
   // `cat` groups wrappers for the by-wrapper summary card. `basis`
   // means the form should expose a cost-basis field (drives U.S. LTCG
-  // and post-住民票 Japan-tax math).
+  // and Japan-tax math once the user is a resident).
   const WRAPPERS = [
     { id: 'traditional_ira',      country: 'US', cat: 'retirement_pretax', color: 'var(--tb-track-sofa)',     basis: false },
     { id: 'traditional_401k_tsp', country: 'US', cat: 'retirement_pretax', color: 'var(--tb-track-sofa)',     basis: false },
@@ -81,7 +81,7 @@
     // U.S. Treasury — federal-only interest income (state-exempt).
     // Savings bonds (I/EE) get tax-deferred treatment until redemption;
     // marketable Treasuries (bills/notes/bonds/TIPS) accrue annually.
-    // Both are taxed in Japan post-住民票 as ordinary income, so they
+    // Both are taxed in Japan as ordinary income once the user is a resident, so they
     // sit alongside CDs / savings rather than under taxable_brokerage.
     { id: 'us_savings_bond',      country: 'US', cat: 'treasury_us',       color: 'var(--tb-navy-soft)',      basis: false },
     { id: 'us_treasury',          country: 'US', cat: 'treasury_us',       color: 'var(--tb-navy-soft)',      basis: false },

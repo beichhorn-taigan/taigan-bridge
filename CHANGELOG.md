@@ -2,6 +2,55 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.0.5] — 2026-12-24 — One deadline: the day SOFA status ends
+
+### Fixed
+
+- **The Roth conversion deadline is the day SOFA status ends, everywhere.** The
+  SOFA Roth tab was corrected in September. Projections, the conversion ladder,
+  the Action Center, the glossary and the AI instructions still used the 住民票
+  (address registration) date, which is usually weeks later. They now share one
+  rule in `src/scripts/tax-rules.js`.
+- **Japanese tax was missing from two kinds of projection:** someone who had
+  entered only the date their SOFA status ends, and anyone already living here
+  as a resident. Both showed $0 of Japanese tax for life.
+- **The year status ends counts** when there is time to finish a conversion, and
+  each row shows a finish-by date. The planner used to drop that year.
+- **Registration status from setup was never read** (a misspelled key), and
+  neither was the visa type on the Long-Term Resident tab.
+- **Required withdrawals start at 75 if you were born in 1960 or later.** The app
+  said 73 for everyone.
+- **The conversion ladder uses the 2027 IRS brackets and standard deduction**
+  (Rev. Proc. 2026-35) in place of 2025 figures.
+
+### Accuracy
+
+- The TSP allows Roth conversions inside the plan since January 2026. The app
+  said it didn't, and suggested rolling to an IRA, which may give up the TSP's
+  tax-treaty treatment.
+- Schwab's international account is no longer suggested. Outside reviewers found
+  it closed to Japan residents in late 2026.
+- SOFA pay is exempt under Article XIII or XIV, not "Article 14 ¶7" for everyone.
+- Roth and 401(k) text now separates what is official from what Japanese tax
+  firms say, and says what the projection doesn't model.
+- New risks: whether SOFA is the only reason you're in Japan, and what the US
+  income exclusion may do to a contractor's Japanese exemption.
+- Residence-status application fees from October 1, 2026 (they were only in the
+  TaiganJP copy).
+- Foreign earned income exclusion: $132,900 for 2026.
+
+### Phones
+
+- The menu no longer overlaps the page, pop-ups open above the demo banners,
+  conversion rows fit the screen, and five screens stopped scrolling sideways.
+
+### Notes
+
+- `tools/test-tax-rules.js` runs the real engine and fails if any screen treats
+  address registration as the tax deadline.
+- `tools/inject-demo-analytics.js` now carries the privacy filter that had been
+  added to the TaiganJP copy by hand.
+
 ## [1.0.4] — 2026-08-24 — Two figures caught by a TaiganJP tool audit
 
 ### Accuracy

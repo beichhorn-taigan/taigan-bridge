@@ -64,16 +64,16 @@
       'ac.projQuarterlyTax.label.q3':              'Q3 estimated tax',
       'ac.projQuarterlyTax.label.q4':              'Q4 (prior year) estimated tax',
 
-      'ac.projRothWindowJuminhyou.title':          'Roth conversion window — {{days}} days until 住民票',
-      'ac.projRothWindowJuminhyou.body':           'You\'ve set 住民票 registration for {{date}}. Trad → Roth conversions BEFORE that date are US-taxed only. AFTER, Japan also taxes them as ordinary income at 20-45% national + 10% local. Plan your ladder in Projections → Tax Strategy.',
+      'ac.projRothWindowJuminhyou.title':          'Finish Roth conversions — {{days}} days left',
+      'ac.projRothWindowJuminhyou.body':           'Finish Trad → Roth conversions by {{date}}, the day before Japan can tax them. Until then they are generally taxed only by the US. Allow weeks, not days. Plan your ladder in Projections → Tax Strategy.',
 
       'ac.projSsClaimWindow.title':                'Social Security claim decision window (age {{ssAge}} planned)',
       'ac.projSsClaimWindow.body':                 'You\'re within 2 years of your planned SS start age. Compare scenarios at 62 (~70% benefit), 67 (FRA, 100%), and 70 (~124%) in Projections to confirm the optimal claim age for your situation.',
 
       'ac.projRmdYear.now.title':                  'RMD year — Required Minimum Distribution due',
-      'ac.projRmdYear.now.body':                    'Age 73+ requires annual RMDs from Traditional IRA / 401(k) / TSP. Failure = 25% federal excise tax. Confirm your custodian has calculated and set up the distribution.',
-      'ac.projRmdYear.approaching.title':           'RMD age 73 in {{years}} year(s)',
-      'ac.projRmdYear.approaching.body':            'Roth conversions in your low-income window before 73 reduce future RMDs (and the tax burden they create). Use the conversion ladder in Projections → Tax Strategy to plan.',
+      'ac.projRmdYear.now.body':                    'You have reached the age when the IRS requires annual RMDs from Traditional IRA / 401(k) / TSP. Failure = 25% federal excise tax. Confirm your custodian has calculated and set up the distribution.',
+      'ac.projRmdYear.approaching.title':           'RMD age {{rmdAge}} in {{years}} year(s)',
+      'ac.projRmdYear.approaching.body':            'Roth conversions in your low-income years before RMDs start reduce future RMDs (and the tax burden they create). Use the conversion ladder in Projections → Tax Strategy to plan.',
 
       'ac.projCatchupTransitions.at50.title':       'You qualify for 50+ catch-up contributions next year',
       'ac.projCatchupTransitions.at50.body':        'Standard catch-up adds $7,500/yr to 401(k)/403(b)/TSP and $1,000/yr to IRA. Adjust your payroll deferral % at the new year.',
@@ -84,7 +84,7 @@
 
       'ac.sofaPendingSteps.title.one':              '1 critical/high SOFA action still open',
       'ac.sofaPendingSteps.title.many':             '{{count}} critical/high SOFA actions still open',
-      'ac.sofaPendingSteps.body':                    'You have {{count}} high-severity sequencer steps marked pending or planned, with 住民票 in {{days}} days. Review and execute in SOFA → Sequence.',
+      'ac.sofaPendingSteps.body':                    'You have {{count}} high-severity steps still pending or planned, and {{days}} days to finish them before Japan can tax you. Review them in SOFA → Sequence.',
 
       'ac.profileNoName.title':                     'Set your name to personalize the dashboard',
       'ac.profileNoName.body':                       'Re-run onboarding (link at the bottom-right of the dashboard) to add your name — it shows up in the dashboard title.',
@@ -116,8 +116,8 @@
       'ac.ics.decum.ssFra.description':                 'No early-claim reduction. Each year of further delay adds ~8% to monthly benefit until age 70.',
       'ac.ics.decum.ss70.summary':                      'Maximum SS benefit age (70)',
       'ac.ics.decum.ss70.description':                  'No further increase past 70. Claim by this date or lose the additional credits.',
-      'ac.ics.decum.rmd73.summary':                     'RMD begins (73) — required minimum distributions',
-      'ac.ics.decum.rmd73.description':                 'Required Minimum Distributions from pre-tax accounts begin the year you turn 73. Penalty for missing: 25% of shortfall.',
+      'ac.ics.decum.rmd73.summary':                     'RMDs begin — required minimum distributions',
+      'ac.ics.decum.rmd73.description':                 'Required Minimum Distributions from pre-tax accounts begin the year you turn 73, or 75 if you were born in 1960 or later. Penalty for missing: 25% of shortfall.',
       'ac.ics.decum.description.approxSuffix':          ' (Approximate — based on current_age={{age}} from Projections inputs.)',
     });
     TB.i18n.extend('ja', {
@@ -156,16 +156,16 @@
       'ac.projQuarterlyTax.label.q3':              '第3四半期予定納税',
       'ac.projQuarterlyTax.label.q4':              '第4四半期(前年分)予定納税',
 
-      'ac.projRothWindowJuminhyou.title':          'Roth コンバージョンの猶予期間 — 住民票登録まであと{{days}}日',
-      'ac.projRothWindowJuminhyou.body':           '住民票の登録日を {{date}} に設定済みです。その日より前の Trad → Roth コンバージョンは米国課税のみで済みます。その日以降は日本でも総合課税(国税20-45%+住民税10%)の対象になります。Projections → Tax Strategy でコンバージョンの計画を立ててください。',
+      'ac.projRothWindowJuminhyou.title':          'Roth 転換の期限まであと{{days}}日',
+      'ac.projRothWindowJuminhyou.body':           '日本が課税できるようになる前日の {{date}} までに、Trad → Roth の転換を完了させてください。それまでは原則として米国だけが課税します。数日ではなく数週間の余裕を見てください。Projections → Tax Strategy で計画を立てられます。',
 
       'ac.projSsClaimWindow.title':                '社会保障(SS)受給開始の判断期間(想定受給開始年齢 {{ssAge}} 歳)',
       'ac.projSsClaimWindow.body':                 '想定している SS 受給開始年齢まで2年以内です。62歳(給付額の約70%)、67歳(FRA・満額100%)、70歳(約124%)のシナリオを Projections で比較し、最適な受給開始年齢を確認してください。',
 
       'ac.projRmdYear.now.title':                  'RMD 年 — 必要最低限度分配(RMD)が必要です',
-      'ac.projRmdYear.now.body':                    '73歳以上は Traditional IRA / 401(k) / TSP から毎年 RMD が必要です。未実施の場合は連邦消費税25%が課されます。金融機関側で分配額の計算と設定が済んでいるか確認してください。',
-      'ac.projRmdYear.approaching.title':           'RMD 開始年齢(73歳)まであと{{years}}年',
-      'ac.projRmdYear.approaching.body':            '73歳前の低所得の期間に Roth コンバージョンを行うと、将来の RMD(とそれに伴う税負担)を減らせます。Projections → Tax Strategy のコンバージョン・ラダーで計画してください。',
+      'ac.projRmdYear.now.body':                    '開始年齢に達したため、Traditional IRA / 401(k) / TSP から毎年 RMD が必要です。未実施の場合は連邦消費税25%が課されます。金融機関側で分配額の計算と設定が済んでいるか確認してください。',
+      'ac.projRmdYear.approaching.title':           'RMD 開始年齢({{rmdAge}}歳)まであと{{years}}年',
+      'ac.projRmdYear.approaching.body':            'RMD 開始前の低所得の期間に Roth コンバージョンを行うと、将来の RMD(とそれに伴う税負担)を減らせます。Projections → Tax Strategy のコンバージョン・ラダーで計画してください。',
 
       'ac.projCatchupTransitions.at50.title':       '来年から50歳以上のキャッチアップ拠出の対象になります',
       'ac.projCatchupTransitions.at50.body':        '通常のキャッチアップ拠出は 401(k)/403(b)/TSP に年$7,500、IRA に年$1,000 追加できます。年が変わるタイミングで給与天引き率を調整してください。',
@@ -176,7 +176,7 @@
 
       'ac.sofaPendingSteps.title.one':              '重要度の高い SOFA アクションが 1 件、未対応です',
       'ac.sofaPendingSteps.title.many':             '重要度の高い SOFA アクションが {{count}} 件、未対応です',
-      'ac.sofaPendingSteps.body':                    '重要度が高い(critical/high)シーケンサーのステップが「保留」または「予定」のまま {{count}} 件あり、住民票登録まであと{{days}}日です。SOFA → Sequence で確認・実行してください。',
+      'ac.sofaPendingSteps.body':                    '重要度の高い手順が {{count}} 件残っています。日本で課税されるようになるまであと{{days}}日です。SOFA → Sequence で確認してください。',
 
       'ac.profileNoName.title':                     'お名前を設定してダッシュボードをパーソナライズしましょう',
       'ac.profileNoName.body':                       'オンボーディングを再実行(ダッシュボード右下のリンク)してお名前を追加すると、ダッシュボードのタイトルに表示されます。',
@@ -208,8 +208,8 @@
       'ac.ics.decum.ssFra.description':                 '早期受給による減額はありません。70歳になるまで、繰り下げ1年ごとに月々の受給額が約8%増加します。',
       'ac.ics.decum.ss70.summary':                      'SS 受給額が最大になる年齢(70歳)',
       'ac.ics.decum.ss70.description':                  '70歳を超えるとそれ以上の増額はありません。この時点までに受給を開始しないと、繰り下げによる増額分を失います。',
-      'ac.ics.decum.rmd73.summary':                     'RMD 開始(73歳)— 必要最低限度分配',
-      'ac.ics.decum.rmd73.description':                 '税繰り延べ口座からの必要最低限度分配(RMD)は73歳になる年から始まります。未実施の場合、不足額の25%が罰則として課されます。',
+      'ac.ics.decum.rmd73.summary':                     'RMD 開始 — 必要最低限度分配',
+      'ac.ics.decum.rmd73.description':                 '税繰り延べ口座からの必要最低限度分配(RMD)は73歳(1960年以降生まれは75歳)になる年から始まります。未実施の場合、不足額の25%が罰則として課されます。',
       'ac.ics.decum.description.approxSuffix':          '(概算 — Projections の入力にある current_age={{age}} を基に算出)',
     });
   }
@@ -528,18 +528,19 @@
   function genProjRothWindowJuminhyou() {
     const t = TB.i18n.t;
     const out = [];
-    const sofaProfile = TB.state.get('sofa.profile') || {};
-    if (!sofaProfile.juminhyou_target_date) return out;
-    const days = daysUntil(sofaProfile.juminhyou_target_date);
-    if (days < 0) return out; // already past
+    const jpStart = TB.taxRules.current();
+    const finishBy = TB.taxRules.finishBy(jpStart);
+    if (!finishBy) return out; // no date, already started, or leaving Japan
+    const days = daysUntil(finishBy);
     if (days > 540) return out; // too far out, not actionable
     const urgency = days <= 90 ? 'critical' : days <= 180 ? 'high' : 'medium';
     out.push({
       id: 'sofa_juminhyou_window',
       group: 'sofa', urgency, icon: '🟢',
       title: t('ac.projRothWindowJuminhyou.title', { days }),
-      body: t('ac.projRothWindowJuminhyou.body', { date: sofaProfile.juminhyou_target_date }),
-      deadline: sofaProfile.juminhyou_target_date,
+      body: t('ac.projRothWindowJuminhyou.body', { date: finishBy }) +
+        (jpStart.needs_sofa_end ? ' ' + t('sofa.needEndDate') : ''),
+      deadline: finishBy,
       module: 'projections', snoozable: false,
     });
     return out;
@@ -569,8 +570,9 @@
     const out = [];
     const inputs = TB.state.get('projections.inputs') || {};
     const age = (inputs.current_age || 0) + yearsSinceOnboarding();
-    if (age < 70 || age > 73) return out;
-    if (age >= 73) {
+    const rmdAge = TB.taxRules.rmdStartAge(age);
+    if (age < rmdAge - 3 || age > rmdAge) return out;
+    if (age >= rmdAge) {
       out.push({
         id: 'proj_rmd_now',
         group: 'tax', urgency: 'critical', icon: '⏰',
@@ -582,7 +584,7 @@
       out.push({
         id: 'proj_rmd_approaching',
         group: 'tax', urgency: 'medium', icon: '⏰',
-        title: t('ac.projRmdYear.approaching.title', { years: (73 - age) }),
+        title: t('ac.projRmdYear.approaching.title', { rmdAge, years: (rmdAge - age) }),
         body: t('ac.projRmdYear.approaching.body'),
         module: 'projections', snoozable: true,
       });
@@ -629,9 +631,9 @@
     const t = TB.i18n.t;
     const out = [];
     const steps = TB.state.get('sofa.steps') || [];
-    const sofaProfile = TB.state.get('sofa.profile') || {};
-    if (!sofaProfile.juminhyou_target_date) return out;
-    const days = daysUntil(sofaProfile.juminhyou_target_date);
+    const finishBy = TB.taxRules.finishBy(TB.taxRules.current());
+    if (!finishBy) return out;
+    const days = daysUntil(finishBy);
     if (days < 0 || days > 365) return out;
     const open = steps.filter((s) =>
       s.status !== 'executed' && s.status !== 'dismissed' &&
@@ -1158,7 +1160,7 @@
           { target: 65, key: 'medicare65', summaryKey: 'ac.ics.decum.medicare65.summary', descKey: 'ac.ics.decum.medicare65.description' },
           { target: 67, key: 'ss_fra', summaryKey: 'ac.ics.decum.ssFra.summary', descKey: 'ac.ics.decum.ssFra.description' },
           { target: 70, key: 'ss70', summaryKey: 'ac.ics.decum.ss70.summary', descKey: 'ac.ics.decum.ss70.description' },
-          { target: 73, key: 'rmd73', summaryKey: 'ac.ics.decum.rmd73.summary', descKey: 'ac.ics.decum.rmd73.description' },
+          { target: TB.taxRules.rmdStartAge(age), key: 'rmd73', summaryKey: 'ac.ics.decum.rmd73.summary', descKey: 'ac.ics.decum.rmd73.description' },
         ].forEach((m) => {
           const yrsAway = yearsTo(m.target);
           if (yrsAway < 0 || yrsAway > 30) return;

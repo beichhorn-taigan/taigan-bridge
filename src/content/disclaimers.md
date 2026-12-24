@@ -32,8 +32,8 @@ professionals before acting on any output from this tool.
 ## SOFA Roth Sequencing Planner — triple-confirmation language
 
 **EN:**
-The order of these four steps — retirement / Roth distribution / 住民票
-registration / Japanese health insurance enrollment — has consequences
+The order of these four steps — retirement / Roth distribution / the end
+of SOFA status / Japanese health insurance enrollment — has consequences
 measured in years of household income. There is no version of this
 plan that should be executed without a qualified cross-border CPA in
 the loop. Your acknowledgment below is a record that you understand
@@ -49,7 +49,7 @@ are illustrative ranges, not predictions about my situation.
 a qualified cross-border CPA before acting.
 
 **JP:**
-本モジュールで扱う4つのステップ —— 退職・Roth 分配・住民票登録・国民
+本モジュールで扱う4つのステップ —— 退職・Roth 分配・SOFA 終了・国民
 健康保険加入 —— の順序は、家計の数年分の所得に相当する影響をもたらす
 可能性があります。クロスボーダーに精通した CPA / 税理士の関与なしに、
 この計画を実行すべきではありません。以下の確認は、本ツールが助言ツール

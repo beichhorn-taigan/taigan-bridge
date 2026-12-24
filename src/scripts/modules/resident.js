@@ -185,8 +185,8 @@
   // ── Onboarding-derived residency defaults ────────────────────────
   //
   // Onboarding captures coarse versions of three residency fields:
-  //   visa_status     →  residency.visa_status
-  //   juminhyou       →  residency.juminhyo_status (yes/no/unsure)
+  //   visa            →  residency.visa_status
+  //   juminhyo        →  residency.juminhyo_status (yes/no/unsure)
   //   years_in_japan  →  approximate "years ago" (no exact date)
   //
   // We don't write these to residency state — instead we merge them
@@ -210,11 +210,11 @@
       long_term:  'long_term',
       other:      'other',
     };
-    if (a.visa_status && visaMap[a.visa_status]) {
-      out.visa_status = visaMap[a.visa_status];
+    if (a.visa && visaMap[a.visa]) {
+      out.visa_status = visaMap[a.visa];
     }
-    if (a.visa_status === 'permanent') out.permanent_residency = true;
-    if (a.juminhyou) out.juminhyo_status = a.juminhyou;
+    if (a.visa === 'permanent') out.permanent_residency = true;
+    if (a.juminhyo) out.juminhyo_status = a.juminhyo;
     return out;
   }
 

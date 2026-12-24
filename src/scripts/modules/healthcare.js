@@ -154,7 +154,7 @@
     const a = TB.state.get('onboarding.answers') || {};
     const tracks = TB.state.get('tracks') || [];
     return a.tax_status === 'japan_resident' || a.tax_status === 'japan_filer'
-        || a.juminhyou === 'yes'
+        || a.juminhyo === 'yes'
         || tracks.indexOf('resident') !== -1;
   }
   function ageInYears(birth_date) {

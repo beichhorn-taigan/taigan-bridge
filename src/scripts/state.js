@@ -137,7 +137,7 @@
         // Phase 3 — Roth conversion ladder. Each entry moves
         // `amount_usd` from a Traditional wrapper to a Roth wrapper
         // in calendar year `year`, generating ordinary income at the
-        // user's US (and post-住民票, JP) marginal rates. Empty by
+        // user's US (and later JP) marginal rates. Empty by
         // default. Edited via Tax Strategy tab → Conversion editor.
         roth_conversions: [],
         // ── Phase 4 — additional tax accuracy ──────────────────────
@@ -192,8 +192,8 @@
       scenarios: [],
     },
     // SOFA Roth Sequencing Planner — see docs/ARCHITECTURE.md (forthcoming)
-    // and modules/sofa-roth.js for the domain model. The window between
-    // active SOFA status and 住民票 (juminhyou) registration in Japan is
+    // and modules/sofa-roth.js for the domain model. The window while
+    // SOFA status is active, which closes the day it ends (tax-rules.js), is
     // where tax-efficient sequencing of Roth conversions, capital-gains
     // realization, RSU/option exercises, and US asset moves happens.
     // Misordering these steps is "extraordinarily costly" — the tool
@@ -202,9 +202,9 @@
       profile: {
         role: '',                     // 'military' | 'dod_civilian' | 'dod_contractor' | 'family_member'
         sofa_status: '',              // 'active' | 'transitioning' | 'post_sofa'
-        separation_date: '',          // YYYY-MM-DD — when SOFA orders / employment end
+        separation_date: '',          // YYYY-MM-DD — the day SOFA status ends (the tax deadline)
         jp_residency_plan: '',        // 'stay' | 'leave' | 'undecided'
-        juminhyou_target_date: '',    // YYYY-MM-DD — planned 住民票 registration if staying
+        juminhyou_target_date: '',    // YYYY-MM-DD — planned 住民票 registration; NOT the tax deadline
         filing_status: '',            // 'single' | 'mfj' | 'mfs' | 'hoh'
         spouse_us_person: '',         // 'yes' | 'no' | 'na'
         has_minor_children: '',       // 'yes' | 'no'
@@ -804,7 +804,7 @@
     //                                a JP-national spouse default to 'spouse'
     //                                (the spouse files her own 確定申告 / 住民税
     //                                / ふるさと納税 — the SOFA holder is exempt
-    //                                under SOFA Article 14 ¶7 and unregistered
+    //                                under SOFA Article XIII or XIV and unregistered
     //                                under Article 9 ¶2). 'self' / 'spouse' /
     //                                'na' explicitly override the derivation.
     //   preparer                   : { name, contact, notes, next_appointment }

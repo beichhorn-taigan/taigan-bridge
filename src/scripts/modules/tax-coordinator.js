@@ -310,7 +310,7 @@
   // ====================================================================
   //
   // Many SOFA contractors are exempt from JP income tax under SOFA
-  // Article 14 ¶7 (income from US Forces service is not subject to
+  // Article XIII or XIV (pay from the US forces is not subject to
   // Japanese tax) and don't appear on 住民票 under Article 9 ¶2. When
   // they have a Japanese-national spouse, the spouse handles all
   // JP-side personal returns (確定申告, 住民税, ふるさと納税). Showing
@@ -341,7 +341,7 @@
     if (a.tax_status === 'us_only') return 'na';
     if (a.tax_status === 'japan_resident' || a.tax_status === 'japan_filer') return 'self';
     // Time-based fallback only when tax_status is unset / 'unsure'
-    if (a.juminhyou === 'yes') return 'self';
+    if (a.juminhyo === 'yes') return 'self';
     if (a.years_in_japan === '5_to_10' || a.years_in_japan === 'over_10') return 'self';
     return 'self';
   }
@@ -392,7 +392,7 @@
     //
     // SOFA / US-only status EXPLICITLY OVERRIDES the time-based
     // heuristic — a SOFA contractor in Japan 10+ years is still NOT a
-    // JP tax resident under Article 14 ¶7 (income from US Forces
+    // JP tax resident under Article XIII or XIV (pay from the US
     // service is exempt) and Article 9 ¶2 (exempt from 住民票
     // registration). Treating them as a JP filer would surface
     // confétti calendar entries (確定申告, 予定納税) that don't apply.
@@ -408,7 +408,7 @@
       is_jp_resident = true;
     } else {
       is_jp_resident =
-        a.juminhyou === 'yes' ||
+        a.juminhyo === 'yes' ||
         a.years_in_japan === '5_to_10' ||
         a.years_in_japan === 'over_10' ||
         tracks.indexOf('resident') !== -1;
@@ -708,7 +708,7 @@
     if (a.tax_status === 'sofa_no_file' || a.tax_status === 'us_only') return false;
     if (a.tax_status === 'japan_resident' || a.tax_status === 'japan_filer') return true;
     const tracks = TB.state.get('tracks') || [];
-    return a.juminhyou === 'yes'
+    return a.juminhyo === 'yes'
         || a.years_in_japan === '5_to_10' || a.years_in_japan === 'over_10'
         || tracks.indexOf('resident') !== -1;
   }
@@ -1964,7 +1964,7 @@
     lines.push('- **Employment**: ' + (a.employment || '(not specified)'));
     lines.push('- **JP tax status**: ' + (a.tax_status || '(not specified)'));
     if (a.tax_status === 'sofa_no_file') {
-      lines.push('  - _Note: SOFA Article 14 ¶7 exempts US-Forces-source income from JP income tax;_');
+      lines.push('  - _Note: SOFA Articles XIII and XIV exempt pay from the US forces from JP income tax;_');
       lines.push('  - _Article 9 ¶2 exempts from 住民票 registration._');
       if (a.non_sofa_jp_income === 'yes') {
         lines.push('  - _**Important**: client has non-SOFA JP-source income — 確定申告 may apply for that subset._');

@@ -2,20 +2,12 @@
  *
  * SOFA Roth Sequencing Planner (v0.3.x — Phase 1)
  *
- * CORRECTED 2026-09-03: the window closes when SOFA STATUS ENDS, not at the
- * 住民票 registration that follows it. Registration drives 住民税 and National
- * Health Insurance; income-tax residency turns on the facts of where you live,
- * and the SOFA disregard that held those facts off ends with the status.
- * Anchoring on registration overstated the window by the separation-to-
- * registration gap — up to 60 days under the immigration clock.
+ * The window closes the day SOFA STATUS ENDS, not at the 住民票 (address
+ * registration) that follows it. tax-rules.js holds that rule for the whole
+ * app, with the reasoning; this module only asks it for the date.
  *
- * The window while SOFA status is active, before it ends and
- * a 住民票 follows, is where U.S. expats can do certain
- * tax-efficient moves — Roth conversions, capital-gains realization,
- * RSU/option exercises, US asset cleanups — at U.S.-only tax cost.
- * After 住民票, those same moves are subject to Japanese national +
- * residence tax, often at marginal rates that double or triple the
- * effective tax cost.
+ * Until that day, moves like Roth conversions and capital-gains sales are
+ * generally taxed only by the US. After it, Japan can tax them as well.
  *
  * The tool's job: surface the WINDOW, generate the action SEQUENCE
  * in the right order, and put a triple-confirmation gate in front
@@ -59,7 +51,7 @@
   ];
 
   const JP_RESIDENCY_PLANS = [
-    { value: 'stay',       label_en: 'Stay in Japan long-term (will register 住民票)', label_jp: '日本に長期滞在(住民票登録予定)' },
+    { value: 'stay',       label_en: 'Stay in Japan after SOFA ends', label_jp: 'SOFA 終了後も日本に残る' },
     { value: 'leave',      label_en: 'Leaving Japan (returning to US or elsewhere)',   label_jp: '日本を離れる(帰米・他国移住)' },
     { value: 'undecided',  label_en: 'Not yet decided',                                label_jp: '未決定' },
   ];
@@ -130,8 +122,8 @@
   //   title_*   — bilingual short title
   //   summary_* — bilingual one-paragraph rationale
   //   severity  — 'critical' | 'high' | 'medium' | 'info'
-  //   deadline_iso — derived: juminhyou_target_date - 30 days for most;
-  //                  separation_date for SOFA-status-only items
+  //   deadline_iso — the day before SOFA status ends (tax-rules.js), or
+  //                  null when the advice has no date
   //   status    — 'pending' | 'planned' | 'executed' | 'dismissed'
   //               (pulled from persisted state if user has set it)
   // ====================================================================
@@ -150,32 +142,9 @@
     const out = [];
     const stay = profile.jp_residency_plan === 'stay';
     const sep = profile.separation_date || null;
-    const jum = profile.juminhyou_target_date || null;
 
-    // CORRECTED 2026-09-03. The deadline for these items is the end of SOFA
-    // STATUS, not the 住民票 registration that follows it.
-    //
-    // WHAT WAS WRONG. This preferred the juminhyou target date whenever the user
-    // had set one, and only fell back to separation. Registration comes AFTER
-    // separation — Japanese law allows up to 60 days to remain and 30 to apply
-    // for a status of residence — so preferring it handed the user a deadline
-    // that could be weeks too late, in the one place where being late is the
-    // whole problem. (The old comment described "separation + 14 days" while the
-    // code did separation MINUS one; the comment was describing a rule the
-    // function never implemented.)
-    //
-    // WHY SEPARATION IS THE RIGHT ANCHOR. The SOFA disregard applies while the
-    // status lasts, and the status is tied to the role — it ends when the role
-    // does. After that the ordinary facts test governs, and the gap before
-    // registration is not shelter. So take the EARLIEST of the two dates the
-    // user has given, which is separation whenever it is known.
-    function preStatusEndDeadline() {
-      const candidates = [];
-      if (sep) candidates.push(addDays(sep, -1));
-      if (jum) candidates.push(addDays(jum, -1));
-      if (!candidates.length) return null;
-      return candidates.sort()[0];
-    }
+    // Last day to finish something before Japan can tax it (tax-rules.js).
+    const finishBy = TB.taxRules.finishBy(TB.taxRules.current(profile));
 
     function emit(step) {
       const previous = persistedById[step.id];
@@ -194,21 +163,20 @@
       emit({
         id: 'roth_conversion_window',
         type: 'roth_conversion',
-        title_en: 'Complete Roth conversions BEFORE your SOFA status ends',
-        title_jp: 'SOFA ステータス終了前に Roth コンバージョンを完了させる',
+        title_en: 'Finish Roth conversions BEFORE your SOFA status ends',
+        title_jp: 'SOFA ステータスが終わる前に Roth 転換を終える',
         summary_en:
-          'While your SOFA status is live, traditional IRA / 401(k) / TSP conversions to Roth are taxed at U.S. ordinary income rates only. ' +
-          'Once it ends, Japan does not recognize the Roth tax wrapper — every conversion becomes Japan-taxable as ordinary income at your Japan marginal rate (often 20-45% national + 10% local). ' +
-          'Convert the amount you can absorb at favorable U.S. brackets in calendar years that close BEFORE your status ends. ' +
-          'The 住民票 is NOT the deadline: it comes after separation (Japanese law allows up to 60 days to remain and 30 to apply for a status of residence), and that gap is not shelter — ' +
-          'income-tax residency turns on the facts of where you live once the SOFA disregard has stopped.',
+          'While you have SOFA status, converting a traditional IRA, 401(k) or TSP to Roth is generally taxed only by the US. ' +
+          'Once it ends, Japan can treat a conversion as a taxable withdrawal. Japanese tax firms usually take off what you put in and tax the rest. ' +
+          'The deadline is the day your SOFA status ends, not your 住民票 (address registration) date. The weeks in between are not protected. ' +
+          'A 401(k) at your current job is often locked until you leave or turn 59½, so ask the plan what it allows.',
         summary_jp:
-          'SOFA ステータスが有効な間は、Traditional IRA / 401(k) / TSP から Roth への変換は米国の通常所得税のみで課税されます。' +
-          'ステータス終了後は、日本側は Roth の税制優遇を認めず、変換額の全額を日本の通常所得として課税します(国税 20-45% + 住民税 10%)。' +
-          'ステータス終了日より前に締まる暦年で、米国側で許容できる金額を変換しておきましょう。' +
-          '期限は住民票登録日ではありません。登録は離職後(最大60日の在留・30日以内の在留資格申請)となり、その間も免除は及びません。',
+          'SOFA ステータスがある間は、Traditional IRA・401(k)・TSP から Roth への転換に課税するのは原則として米国だけです。' +
+          '終了後は、日本が転換を課税対象の引き出しとして扱う可能性があります。日本の税理士の多くは、自分で拠出した額を差し引いた残りを課税対象としています。' +
+          '期限は住民票の登録日ではなく、SOFA ステータスが終わる日です。その間の数週間は保護されません。' +
+          '現在の勤務先の 401(k) は、退職するか 59 歳半になるまで動かせないことが多いので、プランに確認してください。',
         severity: 'critical',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: tradBalance,
       });
     }
@@ -221,18 +189,18 @@
       emit({
         id: 'realize_ltcg_window',
         type: 'realize_ltcg',
-        title_en: 'Consider realizing long-term capital gains BEFORE 住民票',
-        title_jp: '住民票登録前に米国 LTCG の実現益確定を検討する',
+        title_en: 'Consider taking long-term gains BEFORE your SOFA status ends',
+        title_jp: 'SOFA ステータスが終わる前に長期の含み益の確定を検討する',
         summary_en:
-          'Pre-住民票 sales of appreciated U.S. taxable-brokerage holdings are subject only to U.S. long-term capital-gains rates (0/15/20%). ' +
-          'Post-住民票 the same sale is also Japan-taxable at the standard 20.315% securities rate, often without a basis step-up. ' +
-          'For low-basis legacy positions, the cost difference can be material. Discuss with a CPA — partial harvest + immediate repurchase is a common pattern.',
+          'While you have SOFA status, gains on US investments are generally taxed only by the US, at 0%, 15% or 20%. ' +
+          'Once you are a resident, Japan can tax the same sale at 20.315%, with the gain worked out in yen from your original cost. ' +
+          'Selling and buying back before the date resets that cost. Check the US tax first.',
         summary_jp:
-          '住民票登録前に米国課税口座の含み益のある株式を売却する場合、米国の長期キャピタルゲイン税(0/15/20%)のみが課されます。' +
-          '住民票登録後は、同じ売却が日本側でも 20.315%(申告分離課税)の対象となり、しかも取得価額の引き上げ(step-up)は通常認められません。' +
-          '簿価の低い保有銘柄ほど差額は大きくなります。CPA と相談の上、部分利確+即時再取得などを検討してください。',
+          'SOFA ステータスがある間は、米国の投資の売却益に課税するのは原則として米国だけです(0%・15%・20%)。' +
+          '日本の居住者になると、同じ売却に日本が 20.315% を課税する可能性があり、利益は元の取得価額をもとに円で計算されます。' +
+          '終了日の前に売って買い直すと、取得価額が新しくなります。先に米国側の税額を確認してください。',
         severity: 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: unrealizedGain,
       });
     }
@@ -244,17 +212,18 @@
       emit({
         id: 'rsu_option_sourcing',
         type: 'rsu_vest',
-        title_en: 'Plan RSU vests / option exercises around 住民票 date',
-        title_jp: 'RSU 権利確定・SO 行使のタイミングを住民票登録日と整合させる',
+        title_en: 'Plan RSU vests and option exercises around the end of SOFA status',
+        title_jp: 'RSU の権利確定と SO の行使を SOFA 終了日に合わせて計画する',
         summary_en:
-          'RSU and option income is sourced by where the work was performed across the vesting period — partly U.S., partly Japan once you become a Japan resident. ' +
-          'The Japan-source portion is Japan-taxable. For grants that vest soon after 住民票, the Japan-source slice (and tax) can be larger than expected. ' +
-          'Coordinate with employer payroll on the W-2 / 給与所得 split BEFORE 住民票.',
+          'RSU and option income is split by where you did the work during the vesting period. ' +
+          'The part you earned by working in Japan can be taxed here after your SOFA status ends. ' +
+          'Ask your payroll office how it will split the income before the first vest after that date.',
         summary_jp:
-          'RSU・SO の所得は、権利確定期間の労働実施地で按分されます。住民票登録後は日本側勤務分が日本所得となり、その部分が日本で課税されます。' +
-          '住民票登録直後に確定する付与は、想定以上の日本所得割合になることがあります。住民票登録前に、勤務先給与部門と W-2 / 給与所得の按分について調整してください。',
+          'RSU・SO の所得は、権利確定までの期間にどこで働いたかで按分されます。' +
+          '日本で働いた分は、SOFA ステータスの終了後に日本で課税される可能性があります。' +
+          '終了後の最初の権利確定より前に、按分の方法を給与部門に確認してください。',
         severity: 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: rsuValue + optValue,
       });
     }
@@ -265,18 +234,18 @@
       emit({
         id: 'deferred_comp_election',
         type: 'deferred_comp',
-        title_en: 'Review deferred-comp distribution election before 住民票',
-        title_jp: '住民票登録前に繰延報酬の受取方法を見直す',
+        title_en: 'Review how your deferred pay is paid out before SOFA ends',
+        title_jp: 'SOFA 終了前に繰延報酬の受取方法を見直す',
         summary_en:
-          'Lump-sum vs. installment distributions of deferred compensation are taxed very differently in Japan. ' +
-          'Japan generally lacks the U.S. tax-deferral concept and may attribute the full balance to a single year if collapsed post-residency. ' +
-          'Confirm the election with the plan administrator before 住民票 registration.',
+          'How deferred pay is paid out can change how Japan taxes it. ' +
+          'Once you are a resident, a lump sum can land in a single tax year. ' +
+          'Confirm your payout choice with the plan before your SOFA status ends.',
         summary_jp:
-          '繰延報酬の一時金受取と分割受取では、日本側の課税扱いが大きく異なります。' +
-          '日本には米国型の繰延税制がなく、住民票登録後に一括受取とすると当該年度に全額が課税される可能性があります。' +
-          '住民票登録前に、プラン管理者と受取方法を確定してください。',
+          '繰延報酬の受け取り方によって、日本での課税が変わることがあります。' +
+          '居住者になった後に一括で受け取ると、全額が 1 年の所得になる可能性があります。' +
+          'SOFA ステータスが終わる前に、受取方法をプランに確認してください。',
         severity: 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: defComp,
       });
     }
@@ -289,18 +258,18 @@
       emit({
         id: 're_sale_timing',
         type: 're_sale',
-        title_en: 'Decide U.S. real-estate sale timing relative to 住民票',
-        title_jp: '住民票登録時点と米国不動産の売却タイミングを整理する',
+        title_en: 'Decide whether to sell US real estate before SOFA ends',
+        title_jp: '米国の不動産を SOFA 終了前に売るかどうかを決める',
         summary_en:
-          'Selling a U.S. principal residence pre-住民票 may qualify for the §121 exclusion ($250k single / $500k MFJ) at U.S.-only tax cost. ' +
-          'Post-住民票, Japan also taxes the gain (with its own JPY-basis recomputation that frequently differs from the U.S. basis), and the §121 exclusion is not recognized. ' +
-          'For high-appreciation properties, the Japan-side cost can dwarf the U.S.-side cost. Decide BEFORE listing.',
+          'Selling your US home while you have SOFA status is generally taxed only by the US. The §121 exclusion may cover up to $250,000 of gain, or $500,000 on a joint return. ' +
+          'Once you are a resident, Japan can tax the gain too. It works the gain out in yen and does not recognize the US exclusion. ' +
+          'Decide before you list it.',
         summary_jp:
-          '米国の主たる住居を住民票登録前に売却すれば、米国側で §121 除外(単身 25万ドル/MFJ 50万ドル)が適用され米国課税のみで完結する場合があります。' +
-          '住民票登録後は日本側も売却益を課税対象とし(取得原価は円ベースで再計算され米国ベースと異なることが多い)、§121 除外は認められません。' +
-          '値上がりの大きい物件ほど日本側課税が米国側を大きく上回ることがあります。売却の意思決定は売出し前に行ってください。',
+          'SOFA ステータスがある間に米国の自宅を売る場合、課税するのは原則として米国だけです。§121 により、利益のうち 25 万ドル(夫婦合算申告は 50 万ドル)まで除外できる場合があります。' +
+          '居住者になると、日本も売却益に課税する可能性があります。利益は円で計算され、米国の除外は認められません。' +
+          '売りに出す前に決めてください。',
         severity: reGain > 200000 ? 'critical' : 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: reGain || reValue,
       });
     }
@@ -310,18 +279,18 @@
       emit({
         id: 'setup_intl_brokerage',
         type: 'setup_brokerage',
-        title_en: 'Move U.S. brokerage to a Japan-resident-friendly platform',
-        title_jp: '在日駐在に対応する米国ブローカーへ口座を移管する',
+        title_en: 'Settle where your US brokerage accounts will live',
+        title_jp: '米国の証券口座をどこに置くかを決める',
         summary_en:
-          'After 住民票 registration, many U.S. brokerages (Vanguard, Fidelity\'s domestic platform) close or restrict accounts for Japan residents. ' +
-          'Schwab International (Schwab One International) and Interactive Brokers explicitly support Japan-resident clients. ' +
-          'Initiate the transfer BEFORE 住民票 — it takes weeks and a frozen account during transit is painful.',
+          'Some US brokers restrict or close accounts once your address is in Japan. Ask yours in writing before your SOFA status ends. ' +
+          'Don\'t count on opening Schwab\'s international account: outside reviewers found it closed to Japan residents in late 2026. ' +
+          'Interactive Brokers serves Japan residents through its Japanese company, and it doesn\'t let US citizens living here open an IRA.',
         summary_jp:
-          '住民票登録後、Vanguard や Fidelity 国内口座など多くの米国ブローカーは在日居住者の口座を閉鎖・制限します。' +
-          'Schwab International(Schwab One International)や Interactive Brokers は在日居住者の受け入れを明記しています。' +
-          '移管手続きは数週間を要し、その間口座が凍結されることもあります。住民票登録前に開始してください。',
+          '住所が日本になると、口座を制限・閉鎖する米国の証券会社があります。SOFA ステータスが終わる前に、書面で確認してください。' +
+          'Schwab の海外居住者向け口座は、2026 年後半の第三者の確認では日本居住者の新規申し込みを受け付けていませんでした。当てにしないでください。' +
+          'Interactive Brokers は日本法人を通じて日本居住者に対応していますが、日本に住む米国市民は IRA を開設できません。',
         severity: 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
       });
     }
 
@@ -332,18 +301,18 @@
       emit({
         id: 'tsp_rollover',
         type: 'tsp_rollover',
-        title_en: 'TSP rollover decision (Traditional → Roth IRA pathway)',
-        title_jp: 'TSP の処理を決める(Traditional → Roth IRA への経路を含む)',
+        title_en: 'Decide what to do with your TSP',
+        title_jp: 'TSP をどうするかを決める',
         summary_en:
-          'Post-separation, TSP can be left in place, rolled to an IRA, or sequentially converted Traditional → Roth. ' +
-          'Rolling to an IRA opens up Roth-conversion flexibility (TSP itself does not allow partial in-plan Roth conversions). ' +
-          'Do the rollover and any conversions BEFORE 住民票 to keep them U.S.-only.',
+          'Since January 2026 you can convert traditional TSP money to Roth inside the plan, even while you are still working. ' +
+          'Until your SOFA status ends, a conversion is generally taxed only by the US. ' +
+          'Get advice before you roll a TSP into an IRA. The tax treaty probably leaves a TSP to the US, and an IRA may lose that.',
         summary_jp:
-          '退役・離職後の TSP は据え置き・IRA への移管・Traditional から Roth への段階的変換が選択肢になります。' +
-          'TSP 自体は部分的な内部 Roth 変換を許容していないため、IRA に移すと Roth 変換の自由度が高まります。' +
-          '移管も変換も住民票登録前に行うことで、米国課税のみで完結します。',
+          '2026 年 1 月から、在職中でも TSP の中で Traditional から Roth へ転換できるようになりました。' +
+          'SOFA ステータスが終わるまでは、転換に課税するのは原則として米国だけです。' +
+          'TSP を IRA に移す前に専門家に相談してください。租税条約では TSP の課税権はおそらく米国にありますが、IRA に移すとその扱いを失う可能性があります。',
         severity: 'high',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
         amount_usd: tspBalance,
       });
     }
@@ -353,17 +322,17 @@
       emit({
         id: 'setup_jp_banking',
         type: 'setup_jp_banking',
-        title_en: 'Set up Japan banking while still SOFA-status',
-        title_jp: 'SOFA 適用期間中に日本の銀行口座を整備する',
+        title_en: 'Plan your Japanese bank account for after SOFA',
+        title_jp: 'SOFA 終了後の日本の銀行口座を計画する',
         summary_en:
-          'Some Japanese banks (Shinsei, Sony Bank, SMBC Trust PRESTIA) accept SOFA-status applicants more readily than they accept post-SOFA gaijin without 住民票. ' +
-          'A Japan Post account opened during SOFA is a portable foundation that survives the transition. ' +
-          'Open accounts now; do not wait until you actually need them.',
+          'A Japanese account is legal on SOFA status but hard to get, because banks ask for a residence card you don\'t have. ' +
+          'It gets much easier once your status ends and you have the card. ' +
+          'Until then, US accounts, on-base ATMs and a bill-pay service cover most needs.',
         summary_jp:
-          '新生銀行・Sony Bank・SMBC 信託銀行 PRESTIA など、SOFA 適用中の方が住民票なしの一般外国人より口座開設のハードルが低いことがあります。' +
-          'SOFA 適用中に開設したゆうちょ口座は、SOFA 終了後も継続利用しやすい基盤になります。' +
-          '実際に必要になる前に開設しておきましょう。',
-        severity: 'medium',
+          'SOFA ステータスのままでも日本の口座は開けますが、銀行が求める在留カードがないため難しいのが実情です。' +
+          'ステータスが終わり、在留カードを受け取れば、ずっと開きやすくなります。' +
+          'それまでは、米国の口座、基地内の ATM、支払代行サービスでほとんどのことに対応できます。',
+        severity: 'info',
         deadline_iso: sep,
       });
     }
@@ -373,18 +342,18 @@
       emit({
         id: 'pfic_trap',
         type: 'pfic_avoid',
-        title_en: 'Do NOT buy Japanese mutual funds / ETFs / 投資信託 after 住民票',
-        title_jp: '住民票登録後に日本の投資信託・ETF を購入しない',
+        title_en: 'Don\'t buy Japanese funds or ETFs (投資信託)',
+        title_jp: '日本の投資信託・ETF を購入しない',
         summary_en:
-          'Most Japan-domiciled mutual funds and ETFs are PFICs (Passive Foreign Investment Companies) under U.S. tax law. ' +
-          'PFIC status triggers punitive U.S. taxation (Form 8621, ordinary-income treatment of gains, interest charges) that can exceed 50% of returns. ' +
-          'Limit 投資信託 purchases to U.S. brokerage accounts; if NISA / iDeCo are tempting, get CPA review first — the U.S. PFIC consequences usually outweigh the Japan tax-shelter benefit.',
+          'Most Japanese mutual funds and ETFs are PFICs (passive foreign investment companies) under US tax law. ' +
+          'That means harsh US tax and an extra form, Form 8621, for each fund. It applies wherever you live, on SOFA status or off it. ' +
+          'NISA and iDeCo usually hold these funds, so get advice before you open one.',
         summary_jp:
-          '日本籍の投資信託・ETF の大半は、米国税法上 PFIC(受動的外国投資会社)に該当します。' +
-          'PFIC 該当により、米国側で重い課税(Form 8621、利益の通常所得課税、利息課税)が発生し、リターンの 50% 超が税負担となることもあります。' +
-          '投資信託は米国ブローカー口座での購入に限定し、NISA / iDeCo を検討する場合は事前に CPA に相談してください。米国側の PFIC コストが日本側の節税メリットを上回る場合がほとんどです。',
+          '日本の投資信託・ETF の大半は、米国税法上の PFIC(受動的外国投資会社)に当たります。' +
+          '米国で重い税がかかり、ファンドごとに Form 8621 の提出が必要です。SOFA ステータスの有無や住む場所に関係なく適用されます。' +
+          'NISA や iDeCo で買えるのは主にこうしたファンドなので、開設する前に専門家に相談してください。',
         severity: 'high',
-        deadline_iso: jum,
+        deadline_iso: null,
       });
     }
 
@@ -393,18 +362,18 @@
       emit({
         id: 'inheritance_gift_window',
         type: 'gift_transfer',
-        title_en: 'Major U.S. gift / inheritance transfers — finish BEFORE 住民票',
-        title_jp: '米国側の大型贈与・相続移転は住民票登録前に完結させる',
+        title_en: 'Think about large gifts and inheritances before SOFA ends',
+        title_jp: '大きな贈与や相続は SOFA 終了前に検討する',
         summary_en:
-          'Japan inheritance and gift tax has a 10-year lookback for long-term residents and can apply to non-Japan-located assets. ' +
-          'A pre-住民票 gift to a U.S.-resident heir avoids Japan gift tax on that transfer. ' +
-          'For inheritances expected to flow your way, family timing decisions interact with your residency clock — flag this with both your CPA and a Japan-side estate professional.',
+          'While you are here as a service member, civilian component or dependent, Japanese law treats you as having no home in Japan for inheritance and gift tax. ' +
+          'If you are not a Japanese citizen, that generally keeps an inheritance from a parent who lived in the US outside Japanese tax. Article XIV contractors don\'t get this. ' +
+          'It ends the day your SOFA status ends. Talk to a Japanese estate professional before any large transfer.',
         summary_jp:
-          '日本の相続税・贈与税は、長期居住者には 10 年遡及があり、日本所在外の資産にも課税されることがあります。' +
-          '住民票登録前に米国居住の相続人へ贈与した場合、当該贈与は日本の贈与税対象外です。' +
-          'これから受ける相続については、家族側のタイミング判断と本人の居住時計の関係を、CPA と日本側の相続専門家に並行して相談してください。',
+          '軍人・軍属・その家族として日本にいる間は、相続税・贈与税では日本に住所がないものとして扱われます。' +
+          '日本国籍がなければ、米国に住んでいた親からの相続は原則として日本の課税対象外です。第 14 条の契約業者には適用されません。' +
+          'この扱いは SOFA ステータスが終わる日に終わります。大きな移転の前に、日本の相続の専門家に相談してください。',
         severity: 'medium',
-        deadline_iso: preStatusEndDeadline(),
+        deadline_iso: finishBy,
       });
     }
 
@@ -635,12 +604,15 @@
       });
       grid.appendChild(buildWindowPill(t('sofa.overview.window.separation'), sep));
       grid.appendChild(buildWindowPill(t('sofa.overview.window.juminhyou'), jum));
-      const daysToJum = daysUntil(jum);
-      if (daysToJum != null) {
-        grid.appendChild(buildWindowPill(t('sofa.overview.window.daysLeft'),
-          daysToJum >= 0 ? String(daysToJum) : '—'));
+      const jpStart = TB.taxRules.current(profile);
+      const daysLeft = daysUntil(TB.taxRules.finishBy(jpStart));
+      if (daysLeft != null) {
+        grid.appendChild(buildWindowPill(t('sofa.overview.window.daysLeft'), String(Math.max(0, daysLeft))));
       }
       windowCard.appendChild(grid);
+      if (jpStart.needs_sofa_end) {
+        windowCard.appendChild(el('p', { style: { margin: 'var(--tb-sp-3) 0 0', fontWeight: '600', color: 'var(--tb-warn)' } }, t('sofa.needEndDate')));
+      }
     }
     tabHost.appendChild(windowCard);
 
@@ -1321,6 +1293,11 @@
 
     const risks = [
       {
+        title: t('sofa.risks.covered.title'),
+        body: t('sofa.risks.covered.body'),
+        severity: 'critical',
+      },
+      {
         title: t('sofa.risks.roth.title'),
         body: t('sofa.risks.roth.body'),
         severity: 'critical',
@@ -1350,11 +1327,19 @@
         body: t('sofa.risks.rsu.body'),
         severity: 'high',
       },
+      {
+        title: t('sofa.risks.feie.title'),
+        body: t('sofa.risks.feie.body'),
+        severity: 'high',
+      },
     ];
 
     const card = el('div', { class: 'tb-card', 'data-track': 'sofa' });
     card.appendChild(el('h2', null, t('sofa.risks.title')));
     card.appendChild(el('p', { class: 'tb-card-meta' }, t('sofa.risks.intro')));
+    card.appendChild(el('p', { style: { margin: 'var(--tb-sp-2) 0 0' } },
+      el('a', { href: 'https://taiganjp.com/guides/sofa-retirement-tax-timing/', target: '_blank', rel: 'noopener noreferrer' },
+        t('sofa.risks.guideLink'))));
     tabHost.appendChild(card);
 
     const sevColors = {
