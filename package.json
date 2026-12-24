@@ -1,6 +1,6 @@
 {
   "name": "taigan-bridge",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "private": true,
   "description": "Financial planning organizer for Americans living in Japan. Single-file HTML, no backend, BYO Claude API key.",
   "author": "Benjamin Eichhorn",
@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "http-server src -p 4747 -c-1 -o",
     "build": "node build.js",
-    "test": "node tools/test-threshold.js && node tools/test-paths.js && node tools/test-build.js",
+    "test": "node tools/test-threshold.js && node tools/test-paths.js && node tools/test-tax-rules.js && node tools/test-build.js",
     "build:obfuscate": "echo \"TODO: wire javascript-obfuscator with tools/obfuscate.config.js\" && exit 0"
   },
   "engines": {

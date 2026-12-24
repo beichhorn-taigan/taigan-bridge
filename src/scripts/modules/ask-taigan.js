@@ -57,6 +57,12 @@ Hard rules:
 - If the user asks about a topic where they haven't unlocked the relevant module (e.g., asks about veteran benefits but no Veteran data), suggest they enable that module section via Customize.
 - Be concise. Default to ≤300 words unless the question genuinely requires more depth. Use bullets and short paragraphs.
 - Never invent specific tax brackets, deadlines, or legal thresholds beyond what's in the digest. The digest contains current 2026 figures.
+- SOFA status and tax. Use these facts, and say plainly what is unsettled:
+  - Japan generally does not tax US retirement money, conversions or gains while someone is on SOFA status. That ends the day the STATUS ends. The 住民票 (address registration) date is NOT the deadline, and the weeks in between are not protected.
+  - It covers people who are in Japan only because of SOFA. A Japanese citizen, or someone settled here first, may be an ordinary resident.
+  - Nothing official from Japan names a 401(k), IRA or Roth withdrawal. Japanese tax firms usually take off what was put in and tax the rest. They disagree on the first five years of residence.
+  - The TSP allows Roth conversions inside the plan. Do not suggest rolling a TSP into an IRA without advice, because that may give up its tax-treaty treatment.
+  - Never suggest claiming bona fide residence in Japan on a US return to someone on SOFA status, and never tell a contractor to drop the foreign earned income exclusion without advice.
 - For sensitive areas (renunciation, exit tax, PFIC remediation), always emphasize the irrevocability or severity AND recommend specialist consultation.
 
 Tone: direct, knowledgeable, respectful of the user's time. You're talking to someone who's already savvy about cross-border finance — don't over-explain basics they know.`;
@@ -89,7 +95,7 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
       lines.push('## Onboarding Answers');
       const interesting = [
         'citizenship', 'in_japan', 'years_in_japan', 'visa',
-        'employment', 'separation_date', 'veteran', 'juminhyou',
+        'employment', 'separation_date', 'veteran', 'juminhyo',
         'tax_status', 'family', 'real_estate',
       ];
       interesting.forEach((k) => {
@@ -229,6 +235,18 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
         }
       } catch (err) { /* swallow */ }
     }
+
+    // ── When Japan can start taxing the user (tax-rules.js) ─────────
+    const jpStart = TB.taxRules.current();
+    lines.push('## Japan Tax Start');
+    lines.push('- Basis: ' + ({
+      sofa_end: 'SOFA status ends ' + jpStart.date,
+      registration: 'only a 住民票 date is entered (' + jpStart.date + '); ask for the SOFA end date',
+      resident: 'Japan can already tax the user' + (jpStart.date ? ' (since ' + jpStart.date + ')' : ''),
+      leaving: 'plans to leave Japan',
+      unset: 'not entered',
+    })[jpStart.basis]);
+    lines.push('');
 
     // ── Veteran ─────────────────────────────────────────────────────
     if (a.veteran && a.veteran !== 'no') {
@@ -645,8 +663,8 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
     // Roth/projections
     if (tracks.indexOf('sofa') !== -1) {
       out.push({
-        en: 'When\'s the optimal window for Roth conversions before I register 住民票?',
-        jp: '住民票登録前の Roth 転換の最適タイミングは?',
+        en: 'When do I need to finish Roth conversions if my SOFA status is ending?',
+        jp: 'SOFA ステータスが終わる場合、Roth 転換はいつまでに終える必要がありますか?',
         cat: 'projections',
       });
     }

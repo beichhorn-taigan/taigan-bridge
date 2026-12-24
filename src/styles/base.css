@@ -533,8 +533,27 @@ code, pre, kbd {
   .tb-modal { width: calc(100% - var(--tb-sp-3) * 2); margin: var(--tb-sp-3); }
   /* Tighten the dashboard track-strip chips. */
   .tb-track-strip { gap: var(--tb-sp-1); }
-  /* Wrap header nav buttons. */
-  .tb-nav { flex-wrap: wrap; }
+  /* Wrap header nav buttons. The header grows with them and scrolls away:
+     a fixed 64px header let the second row spill over the first card. */
+  .tb-header { height: auto; position: static; }
+  .tb-nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 2px; }
+  .tb-nav .tb-btn { padding: 8px; }
+  /* The full LIVE DEMO banner took a third of a phone screen. Here it
+     scrolls away, and the slimmer DEMO DATA strip (.tb-demo-banner) stays
+     on screen as the reminder that none of this is real data. */
+  .tb-hosted-banner { position: static; padding: 10px 14px; gap: 10px; font-size: 13px; }
+  .tb-demo-banner { padding: 6px 10px; font-size: 12px; gap: 6px; }
+  /* Modals open above both banners, so their titles aren't hidden. */
+  #tb-modal-root .tb-modal-backdrop { z-index: 100000; padding: var(--tb-sp-2); }
+  /* These rows set their columns inline, which beats a stylesheet, so the
+     overrides need !important. Without them the whole page scrolls sideways. */
+  .tb-main a { overflow-wrap: anywhere; }
+  .tb-main [style*="space-between"][style*="baseline"] { flex-wrap: wrap; }
+  .tb-main [style*="grid-template-columns: 1fr 130px 90px 110px"] {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 0.9fr) !important;
+    gap: 4px !important; font-size: 11px; }
+  .tb-main [style*="grid-template-columns: 60px 1fr 100px 100px"] {
+    grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) !important; gap: 4px !important; }
 }
 
 /* --- Print --------------------------------------------------------- */
