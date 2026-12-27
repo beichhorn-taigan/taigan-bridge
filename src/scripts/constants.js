@@ -28,14 +28,30 @@
 
   // ── Medicare ───────────────────────────────────────────────────────
   // CMS announces the standard Part B premium each November.
-  const PART_B_PREMIUM_MONTHLY = 202.90; // 2026 — was $185.00 (2025), $174.70 (2024)
+  // Uses the year on the device, or the latest known year after that.
+  const pickYear = (table) => {
+    const y = new Date().getFullYear(), years = Object.keys(table).map(Number).sort((a, b) => a - b);
+    return table[y] !== undefined ? table[y] : table[y < years[0] ? years[0] : years[years.length - 1]];
+  };
+  const PART_B_BY_YEAR = { 2025: 185.00, 2026: 202.90, 2027: 209.40 };
+  const PART_B_PREMIUM_MONTHLY = pickYear(PART_B_BY_YEAR);
+
+  // ── Giving up US citizenship: average-tax test (more than) and gain exclusion ─
+  const EXPATRIATION = pickYear({
+    2025: { avg_tax_5y_usd: 206000, exclusion_usd: 890000 },
+    2026: { avg_tax_5y_usd: 211000, exclusion_usd: 910000 },
+    2027: { avg_tax_5y_usd: 218000, exclusion_usd: 940000 },
+  });
+
+  // ── US estate tax: largest estate with no tax, by year of death ─────
+  const US_ESTATE_EXEMPTION = pickYear({ 2025: 13990000, 2026: 15000000, 2027: 15480000 });
 
   // ── FBAR civil penalties — FinCEN inflation-adjusts these each January ─
   const FBAR_NONWILLFUL_MAX = 16536;  // up to, per REPORT (Bittner 2023), not per account
   const FBAR_WILLFUL_MIN    = 165353; // willful = greater of this OR 50% of the balance
 
   // ── Foreign Earned Income Exclusion — IRS announces each fall ───────
-  const FEIE = { '2024': 126500, '2025': 130000, '2026': 132900 }; // IRS inflation adj.; recheck Nov 2026 for the 2027 figure
+  const FEIE = { '2024': 126500, '2025': 130000, '2026': 132900, '2027': 137300 }; // Rev. Proc. 2026-35 for 2027
 
   // ── Japan gift-tax lump-sum vehicle sunset dates ───────────────────
   const GIFT_SUNSET = {
@@ -50,19 +66,16 @@
   // ── Treasury year-end Reporting Rates of Exchange (FBAR) ────────────
   // The app auto-fetches the official rates from the Fiscal Data API when
   // the FBAR module opens; this table is the OFFLINE FALLBACK only.
-  // JPY is the exact official rate for every year. 2025 is FULLY official
-  // (all currencies — re-pulled from the API; matches the TaiganJP
-  // fbar-calculator); 2024 has EUR/KRW/CAD fixed. Earlier years' non-JPY
-  // are close approximations until the live fetch replaces them. Verified
-  // vs the Fiscal Data API on 2026-06-07 (JPY + 2024) and 2026-06-25 (full
-  // 2025 set).
+  // Every figure is the official December 31 rate, all pulled from the API on
+  // 2026-12-27. Until 1.0.6 the 2019–2024 rates other than JPY were market
+  // rates, some far off (2019 MXN 18.88, official 22.491).
   const TREASURY_FX_FALLBACK = {
-    '2019': { JPY: 108.53, EUR: 0.890, GBP: 0.755, CAD: 1.299, AUD: 1.425, CHF: 0.969, SGD: 1.347, HKD: 7.788, KRW: 1156.4, CNY: 6.962, NZD: 1.486, THB: 29.97, MXN: 18.880, BRL: 4.020, NOK: 8.78 },
-    '2020': { JPY: 103.08, EUR: 0.815, GBP: 0.731, CAD: 1.272, AUD: 1.293, CHF: 0.884, SGD: 1.322, HKD: 7.752, KRW: 1086.3, CNY: 6.527, NZD: 1.388, THB: 30.04, MXN: 19.910, BRL: 5.197, NOK: 8.55 },
-    '2021': { JPY: 115.04, EUR: 0.882, GBP: 0.741, CAD: 1.263, AUD: 1.376, CHF: 0.911, SGD: 1.350, HKD: 7.798, KRW: 1188.0, CNY: 6.366, NZD: 1.464, THB: 33.42, MXN: 20.510, BRL: 5.581, NOK: 8.83 },
-    '2022': { JPY: 131.83, EUR: 0.938, GBP: 0.829, CAD: 1.355, AUD: 1.471, CHF: 0.926, SGD: 1.341, HKD: 7.806, KRW: 1267.3, CNY: 6.898, NZD: 1.575, THB: 34.61, MXN: 19.360, BRL: 5.286, NOK: 9.85 },
-    '2023': { JPY: 141.47, EUR: 0.905, GBP: 0.785, CAD: 1.323, AUD: 1.467, CHF: 0.842, SGD: 1.320, HKD: 7.812, KRW: 1289.2, CNY: 7.099, NZD: 1.581, THB: 34.10, MXN: 16.920, BRL: 4.846, NOK: 10.17 },
-    '2024': { JPY: 156.85, EUR: 0.961, GBP: 0.799, CAD: 1.438, AUD: 1.617, CHF: 0.907, SGD: 1.365, HKD: 7.768, KRW: 1473.27, CNY: 7.299, NZD: 1.789, THB: 34.10, MXN: 20.830, BRL: 6.187, NOK: 10.56 },
+    '2019': { JPY: 108.53, EUR: 0.89, GBP: 0.758, CAD: 1.3, AUD: 1.425, CHF: 0.966, SGD: 1.345, HKD: 7.786, KRW: 1153.7, CNY: 6.961, NZD: 1.65, THB: 29.77, MXN: 22.491, BRL: 4.475, NOK: 10.243 },
+    '2020': { JPY: 103.08, EUR: 0.815, GBP: 0.732, CAD: 1.275, AUD: 1.294, CHF: 0.881, SGD: 1.322, HKD: 7.753, KRW: 1087.66, CNY: 6.54, NZD: 1.383, THB: 29.92, MXN: 19.913, BRL: 5.194, NOK: 8.53 },
+    '2021': { JPY: 115.04, EUR: 0.882, GBP: 0.74, CAD: 1.277, AUD: 1.375, CHF: 0.914, SGD: 1.352, HKD: 7.799, KRW: 1188.92, CNY: 6.373, NZD: 1.46, THB: 33.4, MXN: 20.531, BRL: 5.668, NOK: 8.778 },
+    '2022': { JPY: 131.83, EUR: 0.936, GBP: 0.83, CAD: 1.354, AUD: 1.471, CHF: 0.923, SGD: 1.34, HKD: 7.797, KRW: 1252.61, CNY: 6.897, NZD: 1.575, THB: 34.52, MXN: 19.546, BRL: 5.286, NOK: 9.831 },
+    '2023': { JPY: 141.47, EUR: 0.905, GBP: 0.786, CAD: 1.326, AUD: 1.472, CHF: 0.838, SGD: 1.32, HKD: 7.811, KRW: 1299.22, CNY: 7.104, NZD: 1.585, THB: 34.33, MXN: 16.949, BRL: 4.852, NOK: 10.166 },
+    '2024': { JPY: 156.85, EUR: 0.961, GBP: 0.797, CAD: 1.438, AUD: 1.612, CHF: 0.905, SGD: 1.363, HKD: 7.766, KRW: 1473.27, CNY: 7.299, NZD: 1.781, THB: 34.33, MXN: 20.704, BRL: 6.184, NOK: 11.322 },
     '2025': { JPY: 156.61, EUR: 0.851, GBP: 0.743, CAD: 1.369, AUD: 1.495, CHF: 0.792, SGD: 1.285, HKD: 7.784, KRW: 1443.75, CNY: 6.998, NZD: 1.733, THB: 31.66, MXN: 17.956, BRL: 5.477, NOK: 10.072 },
   };
 
@@ -70,16 +83,20 @@
   // Mirrors docs/CLAIM-LEDGER.md. Surfaced nowhere in the UI today, but
   // kept beside the values so the audit trail travels with the code.
   const SOURCES = {
-    PART_B_PREMIUM_MONTHLY: { src: 'https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles', verified: '2026-06-07', recheck: '2026-11-30' },
+    PART_B_PREMIUM_MONTHLY: { src: 'https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles', verified: '2026-12-27', recheck: '2027-11-30' },
+    EXPATRIATION:           { src: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf', verified: '2026-12-26', recheck: '2027-11-30' },
+    US_ESTATE_EXEMPTION:    { src: 'https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax', verified: '2026-12-26', recheck: '2027-11-30' },
     FBAR_NONWILLFUL_MAX:    { src: '31 CFR 1010.821; Bittner v. US, 598 U.S. 85 (2023)', verified: '2026-06-07', recheck: '2027-01-31' },
     FBAR_WILLFUL_MIN:       { src: '31 CFR 1010.821', verified: '2026-06-07', recheck: '2027-01-31' },
-    FEIE:                   { src: 'https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion', verified: '2026-06-07', recheck: '2026-11-30' },
+    FEIE:                   { src: 'https://www.irs.gov/pub/irs-drop/rp-26-35.pdf', verified: '2026-12-26', recheck: '2027-11-30' },
     GIFT_SUNSET:            { src: 'https://www.nta.go.jp/ ; https://www.mof.go.jp/tax_policy/tax_reform/ ; https://www.cfa.go.jp/policies/shoushika/zouyozei', verified: '2026-06-07', recheck: '2026-12-31' },
-    TREASURY_FX_FALLBACK:   { src: 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/', verified: '2026-06-07', recheck: '2027-01-15' },
+    TREASURY_FX_FALLBACK:   { src: 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/', verified: '2026-12-27', recheck: '2027-01-15' },
   };
 
   TB.constants = {
     PART_B_PREMIUM_MONTHLY: PART_B_PREMIUM_MONTHLY,
+    EXPATRIATION: EXPATRIATION,
+    US_ESTATE_EXEMPTION: US_ESTATE_EXEMPTION,
     FBAR_NONWILLFUL_MAX: FBAR_NONWILLFUL_MAX,
     FBAR_WILLFUL_MIN: FBAR_WILLFUL_MIN,
     FEIE: FEIE,

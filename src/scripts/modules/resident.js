@@ -3,12 +3,12 @@
  * Long-Term Resident module — for non-SOFA Americans who are Japanese
  * tax residents. Surfaces the JP-side topics that don't fit cleanly
  * into the SOFA-focused Roth Planner: 確定申告 prep, the 10-year
- * worldwide-asset clock, 永住権 (PR) eligibility, Furusato Nozei
+ * rule on inheritances from abroad, 永住権 (PR) eligibility, Furusato Nozei
  * limit calculation, 住宅ローン控除 (mortgage credit), NHI awareness.
  *
  * Action Center integration via TB.resident.actionGenerators —
  * watches for: 確定申告 deadline (Feb 16 - Mar 15), PR eligibility
- * year reached, 10-year worldwide-asset clock approaching, NHI not
+ * year reached, 10-year rule on inheritances from abroad, NHI not
  * configured but JP resident, Furusato Nozei deadline (Dec 31).
  */
 
@@ -34,8 +34,8 @@
     'res.kakutei.due.title':         '確定申告 due {{date}} ({{days}} days)',
     'res.kakutei.due.body':          'Japan tax return deadline. Late filing = 5-15% delinquent tax + interest. e-Tax or paper to your local 税務署.',
 
-    'res.tenYearClock.title':        '10-year worldwide-asset clock — {{years}}y {{months}}mo left',
-    'res.tenYearClock.body':         'JP inheritance tax expands to your WORLDWIDE assets at year 10 of residency. US 401k, IRA, brokerage, real estate all become subject to 10-55% JP inheritance tax in the event of your death. Plan mitigation NOW (gifting to non-JP heirs, leave Japan, restructure) — see Projections → Tax Strategy → Inheritance Tax Mitigation.',
+    'res.tenYearClock.title':        'Inheritances from abroad: taxed here in {{years}}y {{months}}mo',
+    'res.tenYearClock.body':         'After more than 10 of the last 15 years in Japan on a work or student visa, an inheritance or gift you receive from outside Japan is taxed here at 10–55%. If a parent abroad plans to give you something large, ask a 税理士 about timing before this date.',
 
     'res.prEligible.title':          'Eligible to apply for 永住権 (Permanent Residency)',
     'res.prEligible.body':           'Based on your visa + arrival date, you meet the residency requirement. PR removes visa-renewal hassle. Application process is paper-based at your local immigration office; typical 4-12 month review.',
@@ -43,7 +43,7 @@
     'res.prApproaching.body':        'Start gathering documentation now: tax records (5y), residence certificates, employment records, character references. Some processing offices accept pre-application document review.',
 
     'res.furusato.title':            'Furusato Nozei deadline Dec 31 — ¥{{headroom}} headroom remaining',
-    'res.furusato.body':             'Donations must be made AND processed by Dec 31 to count for the current year. Annual estimated limit: ¥{{limit}}. You\'ve planned ¥{{planned}}. Stretch the rest before year-end for ~30% gift-value return.',
+    'res.furusato.body':             'A donation counts for this year only if it is paid by December 31. Your estimated limit is ¥{{limit}} and you have planned ¥{{planned}}. Check the US side first: unless you have Foreign Tax Credit to spare, giving can cost more than the gift is worth.',
 
     'res.kakutei.checklist.gensenchoshu':    '源泉徴収票 (year-end employment income statement) from each Japanese employer',
     'res.kakutei.checklist.usW2':            'US W-2 / 1099 forms — JP residents must report worldwide income',
@@ -63,8 +63,8 @@
     'res.kakutei.due.title':         '確定申告期限 {{date}}(あと {{days}} 日)',
     'res.kakutei.due.body':          '日本の確定申告期限です。期限後申告は延滞税 5〜15% + 利子税が課されます。e-Tax または最寄りの税務署へ書面提出。',
 
-    'res.tenYearClock.title':        '10 年全世界資産時計 — 残り {{years}} 年 {{months}} ヶ月',
-    'res.tenYearClock.body':         '居住 10 年目で日本の相続税が全世界資産に拡大適用されます。米国 401k・IRA・証券口座・不動産など全てが、万一の場合 10〜55% の日本相続税の対象になります。今すぐ対策を検討してください(非居住相続人への贈与、日本からの転出、資産再編など)— Projections → 税務戦略 → 相続税対策 を参照。',
+    'res.tenYearClock.title':        '海外からの相続:あと {{years}} 年 {{months}} ヶ月で日本の課税対象に',
+    'res.tenYearClock.body':         '就労・留学などの在留資格で、過去 15 年のうち日本に住んだ期間が 10 年を超えると、海外から受け取る相続・贈与にも日本で 10〜55% の税がかかります。海外の親から大きな贈与の予定がある場合は、この日より前に税理士へ時期を相談してください。',
 
     'res.prEligible.title':          '永住権(永住許可)申請資格あり',
     'res.prEligible.body':           'ビザ種別と来日日から、居住要件を満たしています。永住権を取得するとビザ更新の手間がなくなります。申請は最寄りの入国管理局で書面にて行い、通常審査には 4〜12 ヶ月かかります。',
@@ -72,7 +72,7 @@
     'res.prApproaching.body':        '今から書類の準備を始めましょう: 納税記録(5年分)、住民票、在職証明、身元保証人等。事前に書類レビューを受け付ける入管もあります。',
 
     'res.furusato.title':            'ふるさと納税期限 12月31日 — 残り枠 ¥{{headroom}}',
-    'res.furusato.body':             '寄附は12月31日までに完了・処理される必要があります。年間目安上限額: ¥{{limit}}。予定寄附額: ¥{{planned}}。年末までに残り枠を活用すると、返礼品として寄附額の約30%相当の価値を受け取れます。',
+    'res.furusato.body':             '今年分になるのは 12 月 31 日までに支払った寄附だけです。限度額の目安は ¥{{limit}}、予定額は ¥{{planned}} です。先に米国側を確認してください。外国税額控除に余りがないと、返礼品の価値を超える負担になることがあります。',
 
     'res.kakutei.checklist.gensenchoshu':    '各日本の雇用主からの源泉徴収票',
     'res.kakutei.checklist.usW2':            '米国 W-2・1099 — 日本居住者は全世界所得を申告',
@@ -109,27 +109,15 @@
       pr_years: 10, notes: '' },
   ];
 
-  // Furusato Nozei limit estimator. The official formula is complex
-  // (depends on resident tax + income tax brackets); this is the
-  // commonly-cited approximation used by furusato-tax.jp and similar
-  // calculators. Within ~5% accuracy for typical incomes. The user
-  // can override with a manual figure.
-  // Limit = (resident tax × 0.20) ÷ (1 − income_tax_rate − 0.10) + 2000
-  // Simplified for our use: roughly 2% of income for moderate earners.
-  function estimateFurusatoLimit(incomeJpy, dependents) {
-    if (!incomeJpy || incomeJpy <= 0) return 0;
-    // Rough lookup table (¥M income → annual limit in ¥). Single
-    // filer, no dependents. Each dependent reduces by ~10%.
-    // Source: cross-reference of major Japanese furusato calculators.
-    let limit;
-    if (incomeJpy <  3_000_000) limit = incomeJpy * 0.018;
-    else if (incomeJpy <  5_000_000) limit = incomeJpy * 0.022;
-    else if (incomeJpy <  8_000_000) limit = incomeJpy * 0.025;
-    else if (incomeJpy < 12_000_000) limit = incomeJpy * 0.028;
-    else if (incomeJpy < 20_000_000) limit = incomeJpy * 0.030;
-    else                              limit = incomeJpy * 0.032;
-    if (dependents > 0) limit *= Math.max(0.5, 1 - dependents * 0.08);
-    return Math.round(limit / 1000) * 1000; // round to nearest ¥1K
+  // Furusato Nozei limit for a year's salary. The rules live in
+  // furusato-rules.js, shared with taiganjp.com. Until 1.0.6 this was 1.8–3.2%
+  // of whatever income was typed in, about double the real limit for a salary.
+  // (The stored key still says prior_year; the field asks for this year.)
+  function estimateFurusatoLimit(f) {
+    const pay = f.prior_year_income_jpy;
+    if (!pay || pay <= 0) return 0;
+    return TB.furusato.limitOf({ pay, deps: f.prior_year_dependents || 0, uni: f.students_19_22 || 0,
+      spouse: !!f.supports_spouse, kid: !!f.has_child_under_23, how: 'return', year: new Date().getFullYear() });
   }
 
   // Mortgage credit (住宅ローン控除) estimator. The deduction is
@@ -260,31 +248,29 @@
     return VISA_STATUSES.find((s) => s.id === v) || null;
   }
 
-  // Worldwide-asset inheritance/gift-tax exposure clock for foreign
-  // nationals. The actual rule is NOT "10 continuous years since
-  // arrival": JP taxes worldwide assets once the person has had jūsho
-  // (domicile) in Japan for MORE THAN 10 of the PAST 15 years. Prior
-  // Japan stints count toward that total and SHORTEN the runway.
+  // The user's position for inheritance tax (inheritance-rules.js).
+  function inheritanceStatus() {
+    return TB.inheritance.userStatus({
+      answers: TB.state.get('onboarding.answers') || {},
+      profile: TB.state.get('sofa.profile') || {},
+      residency: getResidencyView(),
+      years: yearsInJapan(),
+      today: TB.utils.localIsoDate(new Date()),
+    });
+  }
+
+  // When an inheritance or gift RECEIVED from abroad starts to be taxed here:
+  // more than 10 of the last 15 years, for someone on a work or student visa
+  // (Inheritance Tax Act art. 1-3(3)(i)). It isn't about the user's own estate,
+  // and there is no countdown on a permanent, spouse or long-term resident
+  // visa (taxed from day one) or on SOFA status.
   //
-  // The schema only stores a single `arrival_date` (no prior-stint /
-  // departure data). For the common continuous-residence case, "more
-  // than 10 of the past 15 years" is first crossed shortly after the
-  // 10-year mark from arrival, so we model the threshold as ~10 years
-  // from arrival — but this is a BEST-EFFORT floor, not the definitive
-  // rule, and it will OVERSTATE remaining runway for anyone with an
-  // earlier Japan stint.
-  //
+  // Counts one continuous stay from arrival_date, so earlier stays in Japan
+  // make the real date sooner; `approximate` tells the screen to say so.
   // Returns { date, days, years, approximate: true } or null.
-  // `approximate` flags that this ignores prior stints; callers should
-  // surface a note that earlier Japan residence shortens the clock.
-  //
-  // TODO(M11a): once the schema captures prior Japan residence periods
-  // (arrival/departure pairs), compute the true "10 of past 15 years"
-  // date by accumulating days of domicile over a rolling 15-year window
-  // instead of assuming continuous residence from a single arrival_date.
   function tenYearClock() {
     const arrival = getResidency().arrival_date;
-    if (!arrival) return null;
+    if (!arrival || inheritanceStatus().basis !== 'short') return null;
     const tenYearMark = new Date(arrival + 'T00:00:00');
     tenYearMark.setFullYear(tenYearMark.getFullYear() + 10);
     const today = new Date(); today.setHours(0,0,0,0);
@@ -380,10 +366,10 @@
     },
     {
       id: 'tenyear',
-      label_en: '10-year worldwide-asset clock',
-      label_jp: '10 年全世界資産時計',
-      description_en: 'When JP inheritance tax expands from JP-situs to worldwide.',
-      description_jp: '日本相続税が日本所在地から全世界に拡大するタイミング。',
+      label_en: '10-year rule for what you inherit',
+      label_jp: '相続する側の 10 年ルール',
+      description_en: 'When Japan starts to tax an inheritance or gift you receive from abroad.',
+      description_jp: '海外から受け取る相続・贈与が日本の課税対象になる時期。',
       auto_show: hasJpResidency,
       builder: () => buildTenYearClockCard(),
     },
@@ -738,7 +724,7 @@
     return card;
   }
 
-  // ─── 10-year worldwide-asset clock ─────────────────────────────────
+  // ─── 10-year rule for what you inherit ─────────────────────────────────
 
   function buildTenYearClockCard() {
     const el = TB.utils.el;
@@ -750,6 +736,12 @@
     card.appendChild(el('h2', { style: { marginTop: 0 } }, '⏳ ' + t('resident.section.tenyear')));
     card.appendChild(el('p', { class: 'tb-card-meta' }, t('resident.tenyear.intro')));
 
+    const status = inheritanceStatus();
+    if (status.basis !== 'short') {
+      card.appendChild(el('p', { style: { fontWeight: '600' } }, t('resident.tenyear.status.' +
+        (status.basis === 'sofa' ? 'sofa' : status.all ? 'all' : 'unset'))));
+      return card;
+    }
     if (!r.arrival_date) {
       card.appendChild(el('p', { class: 'tb-field-help' }, t('resident.tenyear.empty')));
       return card;
@@ -785,8 +777,8 @@
       const lang = TB.i18n.getLang();
       card.appendChild(el('p', { class: 'tb-field-help', style: { marginTop: 'var(--tb-sp-2)' } },
         lang === 'ja'
-          ? '※ 正確なルールは「過去 15 年のうち 10 年超」日本に住所があった場合です。この目安は来日日からの継続居住を前提としており、過去に日本に居住していた期間があると 10 年目より早く全世界資産が対象になります。'
-          : 'Note: the actual rule is domicile in Japan for MORE THAN 10 of the PAST 15 years — not 10 continuous years from arrival. This countdown assumes one continuous stay since your arrival date; any earlier Japan residence counts toward the threshold and shortens this clock (worldwide assets become taxable sooner).'));
+          ? '※ 来日日から続けて住んでいる前提の目安です。過去 15 年以内に日本に住んだ期間がほかにあると、実際の日はもっと早くなります。'
+          : 'This assumes one unbroken stay since your arrival date. Any earlier time in Japan in the last 15 years brings the date forward.'));
     }
 
     // Cross-link to inheritance tax mitigation in Projections.
@@ -868,7 +860,7 @@
     ));
     card.appendChild(el('p', { class: 'tb-card-meta' }, t('resident.furusato.intro')));
 
-    const limit = estimateFurusatoLimit(f.prior_year_income_jpy, f.prior_year_dependents || 0);
+    const limit = estimateFurusatoLimit(f);
     const planned = f.donations_planned_jpy || 0;
 
     if (!f.prior_year_income_jpy) {
@@ -893,8 +885,8 @@
 
     card.appendChild(el('p', { class: 'tb-field-help', style: { marginTop: 'var(--tb-sp-3)' } },
       t('resident.furusato.estimate_note') + ' ',
-      el('a', { href: 'https://www.furusato-tax.jp/about/simulation', target: '_blank', rel: 'noopener noreferrer',
-        style: { color: 'var(--tb-navy)' } }, 'furusato-tax.jp ' + t('resident.furusato.calculator') + ' →'),
+      el('a', { href: 'https://taiganjp.com/tools/furusato-nozei-us/', target: '_blank', rel: 'noopener noreferrer',
+        style: { color: 'var(--tb-navy)' } }, t('resident.furusato.calculator') + ' →'),
     ));
     return card;
   }
@@ -937,6 +929,20 @@
           draft.prior_year_dependents = isFinite(v) ? Math.max(0, v) : 0;
         } }),
       t('resident.furusato.dependents.help')));
+
+    modal.appendChild(field(t('resident.furusato.students'),
+      el('input', { type: 'number', class: 'tb-input', min: '0', max: '10',
+        value: draft.students_19_22 || 0,
+        oninput: (e) => {
+          const v = parseInt(e.target.value, 10);
+          draft.students_19_22 = isFinite(v) ? Math.max(0, v) : 0;
+        } })));
+
+    [['supports_spouse', 'resident.furusato.spouse'], ['has_child_under_23', 'resident.furusato.child']].forEach(([key, label]) => {
+      modal.appendChild(el('label', { class: 'tb-field', style: { display: 'flex', alignItems: 'center', gap: 'var(--tb-sp-2)', minHeight: '44px' } },
+        el('input', { type: 'checkbox', checked: !!draft[key], onchange: (e) => { draft[key] = !!e.target.checked; } }),
+        el('span', null, t(label))));
+    });
 
     modal.appendChild(field(t('resident.furusato.donations_planned'),
       el('input', { type: 'number', class: 'tb-input', step: '1000', min: '0',
@@ -1223,7 +1229,7 @@
     const days = TB.utils.daysUntil(deadline, today);
     if (TB.utils.isPastDeadline(deadline, today) || days > 60) return out;
     const f = getFurusato();
-    const limit = estimateFurusatoLimit(f.prior_year_income_jpy, f.prior_year_dependents || 0);
+    const limit = estimateFurusatoLimit(f);
     const planned = f.donations_planned_jpy || 0;
     const headroom = limit - planned;
     if (limit === 0) return out;
@@ -1248,7 +1254,7 @@
 
   window.TB.resident = {
     actionGenerators: [genKakuteiShinkokuDeadline, genTenYearClock, genPrEligible, genFurusatoDeadline],
-    yearsInJapan, tenYearClock, prEligibilityDate,
+    yearsInJapan, tenYearClock, inheritanceStatus, estimateFurusatoLimit, prEligibilityDate,
     estimateFurusatoLimit, estimateMortgageCredit,
     VISA_STATUSES, MORTGAGE_CAPS,
   };

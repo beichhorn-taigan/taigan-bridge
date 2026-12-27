@@ -102,8 +102,8 @@
       'ac.ics.natChoice.summary':                      '国籍選択 by age 20: {{name}}',
       'ac.ics.natChoice.description':                   'Japanese Nationality Act Art. 14 — date by which a dual-from-birth national is asked to choose a nationality. This is a non-penalized "duty of effort": missing it carries no automatic loss, and the Ministry\'s formal demand (催告) has never been issued to anyone. Filing 国籍選択届 selecting Japanese does not renounce US citizenship. Confirm the formal record via 戸籍謄本 (法務局 / 行政書士 can verify).',
 
-      'ac.ics.tenYearClock.summary':                   '10-year worldwide-asset clock (永住者 status begins)',
-      'ac.ics.tenYearClock.description':                'JP estate tax expands from JP-situs only to WORLDWIDE assets. Plan inheritance mitigation BEFORE this date.',
+      'ac.ics.tenYearClock.summary':                   '10-year rule: inheritances from abroad taxed in Japan',
+      'ac.ics.tenYearClock.description':                'On a work or student visa, an inheritance or gift you receive from outside Japan is taxed here after this date.',
 
       'ac.ics.prEligibility.summary':                   '永住権 (PR) eligibility date',
       'ac.ics.prEligibility.description':                'Based on your visa + arrival date, you become eligible to apply for Japanese Permanent Residency on this date.',
@@ -194,8 +194,8 @@
       'ac.ics.natChoice.summary':                      '国籍選択(20歳まで):{{name}}',
       'ac.ics.natChoice.description':                   '日本国籍法第14条 — 出生により重国籍となった者が国籍を選択するよう求められる期限。これは罰則のない「努力義務」であり、期限を過ぎても自動的な国籍喪失はなく、法務大臣による催告が行われた例はこれまでありません。国籍選択届で日本国籍を選択しても、米国籍が自動的に喪失するわけではありません。正式な記録は戸籍謄本で確認してください(法務局・行政書士に確認可能)。',
 
-      'ac.ics.tenYearClock.summary':                   '10年ルール(全世界資産)の起算(永住者ステータス開始)',
-      'ac.ics.tenYearClock.description':                '日本の相続税の課税対象が国内財産のみから全世界の財産に拡大します。この日より前に相続対策を計画してください。',
+      'ac.ics.tenYearClock.summary':                   '10年ルール:海外からの相続が日本の課税対象に',
+      'ac.ics.tenYearClock.description':                '就労・留学などの在留資格の人が海外から受け取る相続・贈与は、この日以降、日本の課税対象になります。',
 
       'ac.ics.prEligibility.summary':                   '永住権(PR)申請資格取得日',
       'ac.ics.prEligibility.description':                'お持ちのビザと来日日に基づき、この日から日本の永住権を申請できる資格が得られます。',

@@ -1432,7 +1432,7 @@
           lines.push('- **JP estate (in scope):** ¥' + Math.round(tax.gross_jpy).toLocaleString());
           lines.push('- **Projected JP 相続税:** ¥' + Math.round(tax.net_tax).toLocaleString() +
             ' (after spouse credit ¥' + Math.round(tax.spouse_credit).toLocaleString() + ')');
-          lines.push('- **永住者 status active:** ' + (tax.is_pr_for_tax ? 'yes (worldwide assets in scope)' : 'no (JP-situs only)'));
+          lines.push('- **What Japan can tax:** ' + (tax.taxed_on_all ? 'everything, for ' + tax.taxed_on_all + ' of ' + heirs.all_heirs.length + ' heirs' : 'property in Japan only'));
           lines.push('');
         }
       } catch (err) { /* swallow */ }
@@ -1457,9 +1457,9 @@
     if (gifts.length > 0) {
       lines.push('### Gifts logged (' + gifts.length + ' entries)');
       lines.push('');
-      const cutoff = year - 7;
+      const cutoff = TB.inheritance.giftsFrom(year);
       const inWindow = gifts.filter((g) => g.year >= cutoff);
-      lines.push('- ' + inWindow.length + ' within 7-year clawback window, ' +
+      lines.push('- ' + inWindow.length + ' recent enough to be added back to the estate, ' +
         '¥' + inWindow.reduce((s, g) => s + (g.amount_jpy || 0), 0).toLocaleString() + ' total');
       lines.push('');
     }

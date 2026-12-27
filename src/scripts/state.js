@@ -153,7 +153,7 @@
         // IRMAA — Medicare Part B+D surcharges starting age 65 based
         // on MAGI two years prior. Per-person; we model the user only.
         irmaa_enabled: true,
-        medicare_part_b_base_monthly: 202.90,  // 2026 standard premium; keep in sync with TB.constants.PART_B_PREMIUM_MONTHLY (CLAIM-LEDGER)
+        medicare_part_b_base_monthly: 209.40,  // 2027 standard premium; keep in sync with TB.constants.PART_B_PREMIUM_MONTHLY (CLAIM-LEDGER)
         // Social Security COLA — annual inflation adjustment to SS
         // benefits during distribution years. Separate from general
         // inflation_pct so the user can model "what if SS COLA is
@@ -463,7 +463,7 @@
     //
     //   medicare         : US Medicare A/B/D enrollment + Part B
     //                      in-Japan decision tracking. Part B premium
-    //                      ($202.90/mo in 2026) is paid by every B-enrolled
+    //                      ($202.90/mo in 2026, $209.40 in 2027) is paid by every B-enrolled
     //                      person regardless of country, but care abroad
     //                      isn\'t covered — many JP-resident retirees
     //                      pay for nothing. Late-enrollment penalty
@@ -738,7 +738,7 @@
     // Estate / Cross-Border Succession — orchestrates death/incapacity
     // planning by reading every other module:
     //   Family roster      → 法定相続人 derivation + statutory shares
-    //   Family gifts_log   → 7-year clawback addition to estate
+    //   Family gifts_log   → gifts added back to the estate
     //   Assets             → situs analysis + beneficiary inventory
     //   Document Vault     → will / POA / advance directive tracking
     //   Resident 10y clock → 永住者 status drives JP worldwide-asset scope

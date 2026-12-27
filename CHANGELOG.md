@@ -2,6 +2,36 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.0.6] — 2026-12-27 — Inheritance tax: who is taxed, and how much
+
+### Fixed
+
+- **Japan's inheritance tax used the wrong rule.** The app said worldwide assets
+  came in from "year 6", which is an income-tax rule. It depends on your visa and
+  on who inherits. A permanent resident, spouse or long-term resident is in from
+  the first day. On a work visa your years here don't matter; each heir's
+  position does.
+- **The family's tax came out too low when there was a spouse.** ¥248 million left to a
+  spouse and two children showed ¥16 million; the law gives ¥19.5 million.
+- **Gifts before death:** the app added back seven years. For a death through
+  2026 it is three, then everything since January 1, 2024, and seven from 2031.
+- Brothers and sisters pay 20% more. This was missing.
+- **The 10-year countdown** is about what you *receive* from abroad on a work or
+  student visa. It no longer warns permanent residents or people on SOFA status.
+- **The Furusato Nozei limit was about double** for anyone who typed in a
+  salary, and used last year's income. It now uses the taiganjp.com calculator and this
+  year's salary, and says when the US side cancels the benefit.
+- **¥1.1M a year of gifts is per person receiving**, not per pair. Two parents
+  giving to one child share it.
+
+### Accuracy
+
+- Every stored Treasury rate for 2019–2024 is now the official one. All but the
+  yen were market rates.
+- 2027 figures: Medicare Part B ($209.40) and income surcharges, income exclusion
+  ($137,300), covered-expatriate tests, US estate tax ($15,480,000).
+- The education lump-sum gift is shown as closed since March 31, 2026.
+
 ## [1.0.5] — 2026-12-24 — One deadline: the day SOFA status ends
 
 ### Fixed
