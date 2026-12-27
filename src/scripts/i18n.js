@@ -17,6 +17,8 @@
       'nav.profile': 'Profile',
       'nav.settings': 'Settings',
       'nav.about': 'About',
+      'nav.menu': 'Menu',
+      'pagebar.jump': 'Jump to a section',
       'banner.disclaimer': 'Organizational tool only. Not financial, tax, legal, or medical advice.',
       'overlay.close':                  'Close',
       'overlay.license.title':          'License',
@@ -98,9 +100,9 @@
       'footer.tips': '☕ Tips',
       'footer.copyright': '© 2026 Benjamin Eichhorn. Free for personal use.',
       'lang.toggle': '日本語',
-      'theme.toggleToDark': 'Switch to dark mode (independent of OS settings)',
-      'theme.toggleToLight': 'Switch to light mode (independent of OS settings)',
-      'nav.print': 'Print this view',
+      'theme.toggleToDark': 'Dark mode',
+      'theme.toggleToLight': 'Light mode',
+      'nav.print': 'Print this page',
       // Household / spouse view mode
       'viewmode.toggleToSpouse': 'Switch to spouse view',
       'viewmode.toggleToUser':   'Switch back to your view',
@@ -180,7 +182,7 @@
 
       // Action Center module + dashboard widget
       'action.title':                'Action Center',
-      'action.subtitle':             'Auto-generated to-do list pulled from every module — FBAR deadlines, stale balances, Roth conversion windows, quarterly tax due dates, RMD reminders, account close-dates, and more. Each item links to where to act.',
+      'action.subtitle':             'Everything that needs doing, gathered from all your tools. Each item takes you to the right page.',
       'action.empty.title':          'You\'re caught up',
       'action.empty.body':           'No active items. The Action Center automatically detects upcoming FBAR deadlines, stale balances, tax-strategy windows, and other actionable signals from your data.',
       'action.clearDismissed.button': 'Reset dismissed items',
@@ -197,7 +199,7 @@
 
       // Document Vault module
       'docvault.title':              'Document Vault',
-      'docvault.subtitle':           'Inventory of important documents — passport, will, deed, tax returns, insurance, immigration. Tracks expiry dates and storage locations so your family can find originals in an emergency.',
+      'docvault.subtitle':           'Keep a list of your important papers, where each one is and when it expires, so your family can find them in an emergency.',
       'docvault.privacy':            'Inventory only — original scans are NOT stored here. Keep originals in your own cloud / safe / fireproof box and note the location below.',
       'docvault.stat.total':         'Documents tracked',
       'docvault.stat.expiring':      'Expiring soon',
@@ -242,7 +244,7 @@
 
       // Veteran module
       'veteran.title':              'Veteran',
-      'veteran.subtitle':           'US military service record + VA benefits tracking. Watches for expiring GI Bill, VGLI conversion deadline, missing DD-214, and other time-sensitive veteran-specific actions.',
+      'veteran.subtitle':           'Your service record and VA benefits, with reminders for dates that matter, such as GI Bill and VGLI.',
       'veteran.badge':              'VETERAN',
       'veteran.edit':               'Edit',
       'veteran.save':               'Save',
@@ -263,7 +265,7 @@
 
       // Sharing & Backup module
       'share.title':                   'Sharing & Backup',
-      'share.subtitle':                'Generate shareable views for the people who actually consume your data: spouse (read-only HTML snapshot), survivor (extended Letter of Instruction), CPA / advisor (tax-only JSON). Plus full state backup + restore. Nothing leaves your device unless you actively share the file.',
+      'share.subtitle':                'Back up your data, or make a copy for your spouse, your accountant or your family. Nothing leaves your device unless you send the file.',
       'share.badge':                   'SHARING',
       'share.last_generated':          'Last generated',
 
@@ -312,7 +314,7 @@
 
       // Consultations module
       'consult.title':                 'Consultations',
-      'consult.subtitle':              'Track CPAs, 税理士, lawyers, immigration attorneys, and other professionals you\'ve engaged. Per-consultation log + follow-up reminders. Surfaces "have you consulted on X?" prompts based on what your data suggests needs specialist review.',
+      'consult.subtitle':              'Keep track of your accountants, lawyers and other advisers: what they said and what to follow up.',
       'consult.badge':                 'CONSULT',
       'consult.cancel':                'Cancel',
       'consult.save':                  'Save',
@@ -396,7 +398,7 @@
 
       // Real Estate / Property module
       'property.title':                'Real Estate',
-      'property.subtitle':             'JP and US property holdings with cross-border tax math: 固定資産税 + 不動産取得税 estimates, US §121 sale exclusion eligibility, depreciation recapture, FX-on-basis (§988), JP rental reporting via FEIE/FTC, 古民家 inheritance scenarios, and 小規模宅地等の特例 cross-link to Estate.',
+      'property.subtitle':             'Your homes in Japan and the US, with estimates of yearly property tax and the tax when you rent out, sell or inherit.',
       'property.badge':                'PROPERTY',
       'property.add':                  'Add property',
       'property.cancel':               'Cancel',
@@ -550,7 +552,7 @@
 
       // FX & Banking module
       'fx.title':                      'FX & Cross-Border Banking',
-      'fx.subtitle':                   'Daily-decision module for the routine USD↔JPY questions every JP-resident US person faces: which platform to use, when to convert, how to hold multi-currency, what your transfers actually deliver after fees.',
+      'fx.subtitle':                   'Compare what it really costs to move money between dollars and yen, and decide how and when to do it.',
       'fx.badge':                      'FX',
       'fx.cancel':                     'Cancel',
       'fx.save':                       'Save',
@@ -726,7 +728,7 @@
 
       // Retirement Decumulation module
       'decum.title':                   'Retirement Decumulation',
-      'decum.subtitle':                'Closes the planning loop. Projections models accumulation; this covers JP-resident-aware withdrawal sequence, US Social Security claiming strategy, JP 国民年金 / 厚生年金 eligibility, the 2024 WEP/GPO repeal, and RMD planning.',
+      'decum.subtitle':                'Decide when to take Social Security, Japanese pensions and your retirement savings, and in what order.',
       'decum.badge':                   'RETIRE',
       'decum.edit':                    'Edit',
       'decum.save':                    'Save',
@@ -926,7 +928,7 @@
       // Health Tracker module (v0.37) — records / results layer
       // ====================================================================
       'ht.title':                       'Health Tracker',
-      'ht.subtitle':                    'Exam results, lab values, medications, care plan & preventive screenings. Drop a lab PDF — AI extracts vitals + values + flags so you see your history in one place.',
+      'ht.subtitle':                    'Test results, medicines, dental work and check-ups in one place. Add a lab PDF and Claude fills in the numbers for you to check.',
       'ht.export.csv':                  'Export CSV',
       'ht.import.vision':               'Import exam (AI)',
       'ht.advisor.btn':                 'AI Advisor',
@@ -1787,7 +1789,7 @@
       'ht.setup.birthYear.age':         'age {{age}}',
       // Healthcare module
       'health.title':                  'Healthcare',
-      'health.subtitle':               'Coverage orchestration across NHI / SHI / TRICARE / Medicare / VA FMP / 介護保険 / private US. Pulls existing health-related state from Resident, Veteran, and Document Vault; adds Medicare A/B/D tracking with the in-Japan decision math, 介護保険 enrollment, end-of-life preferences, and a monthly premium budget aggregation.',
+      'health.subtitle':               'Your health cover in one place: Japanese insurance, TRICARE, Medicare, VA and private plans, with the monthly cost.',
       'health.badge':                  'HEALTH',
       'health.edit':                   'Edit',
       'health.save':                   'Save',
@@ -1981,7 +1983,7 @@
 
       // Net Worth & Reports module
       'nw.title':                      'Net Worth & Reports',
-      'nw.subtitle':                   'The temporal layer over Assets. Snapshot your balances over time, see net worth chart with USD/JPY toggle, run year-over-year comparisons, walk through the annual review wizard, and export year-end reports bundling tax package + assets + estate state.',
+      'nw.subtitle':                   'See how your total changes over time. Save your balances now and then, compare years, and make a year-end report.',
       'nw.badge':                      'NET WORTH',
       'nw.cancel':                     'Cancel',
 
@@ -2105,7 +2107,7 @@
 
       // Ask Taigan AI assistant
       'ask.title':                     'Ask Taigan',
-      'ask.subtitle':                  'AI assistant that knows your full Taigan Bridge state. Ask anything specific to YOUR situation — applicable forms this year, how a Roth conversion fits with the day your SOFA status ends, what your heirs would owe, whether the §6013(g) election makes sense for your spouse. Each chat injects a digest of your data so answers are grounded, not generic.',
+      'ask.subtitle':                  'Ask Claude about your own situation, such as which forms you need this year. A summary of your data is sent with each question.',
       'ask.no_key_warning':            'You haven\'t set a Claude API key yet — Ask Taigan needs one to work.',
       'ask.go_to_settings':            'Open Settings',
 
@@ -2152,7 +2154,7 @@
 
       // Estate / Cross-Border Succession module
       'estate.title':                  'Estate & Cross-Border Succession',
-      'estate.subtitle':               'Death/incapacity orchestration. Auto-derives statutory heirs from your Family roster (Civil Code §887, §889, §890), computes JP 相続税 exposure using actual brackets and 配偶者控除, surfaces beneficiary gaps from Assets, tracks wills/POAs in your Document Vault, and generates a Letter of Instruction stitching everything together.',
+      'estate.subtitle':               'Who would inherit, how much tax Japan may charge, whether your beneficiaries are up to date, and a letter for your family.',
       'estate.badge':                  'ESTATE',
       'estate.edit':                   'Edit',
       'estate.save':                   'Save',
@@ -2343,7 +2345,7 @@
 
       // Family module
       'family.title':                  'Family',
-      'family.subtitle':               'For US persons with Japanese-national spouses, dual-citizen children, or other Japan-resident family members. Tracks 国籍選択 (nationality choice — by age 20 if dual since before 18), passport renewal cycles, education savings strategy (529 vs 学資保険 PFIC trap), inheritance pre-positioning (暦年贈与 + 教育資金一括贈与), and US citizenship renunciation planning.',
+      'family.subtitle':               'Your spouse and children: nationality choice, passports, school savings, gifts and inheritance.',
       'family.badge':                  'FAMILY',
       'family.edit':                   'Edit',
       'family.save':                   'Save',
@@ -2473,7 +2475,7 @@
       'family.renunciation.process.fee':         'DOS fee: $450, effective April 13, 2026 (final rule, Federal Register doc 2026-04931, published March 13, 2026). Reduced from $2,350 — the figure that had been in place since September 2014. Confirmed on the US Embassy Japan fees page. ⚠ No retroactive refunds: the State Department explicitly rejected refunds for those who paid the $2,350 fee before April 13, 2026, and there are no fee waivers or limited-means reductions. Fee is non-waivable, non-refundable, paid on the day of your interview, and not refunded even if the CLN application is later denied.',
       'family.renunciation.process.consulate':   'Process: at least one in-person appointment at a US embassy/consulate. Forms: DS-4079 (questionnaire) + DS-4080 (oath of renunciation) + DS-4081 (statement of understanding). Wait times depend on the post — anywhere from a few weeks to several months. Tokyo and the larger consulates (Osaka-Kobe, Naha) typically have longer queues than smaller posts. Some posts have temporarily paused renunciation appointments during high-volume periods; verify availability directly with the consulate.',
       'family.renunciation.process.cln':         'Issuance: Certificate of Loss of Nationality (CLN, Form DS-4083) is approved by the Department of State in Washington, DC — NOT by the consular officer who took the oath. Typical wait from oath to CLN: several months. Denials are rare but happen if intent to renounce is questioned. ⚠ Until the CLN is issued you remain a US citizen for tax purposes; however, your expatriation DATE for §877A exit-tax purposes is the date of the oath, not the date the CLN is later issued.',
-      'family.renunciation.process.exit_tax':    'Exit tax (covered expatriates only): mark-to-market all assets the day before expatriation. Gain above the §877A exclusion (~$890K in 2025, indexed annually) is taxed as if everything were sold. Some deferral available for select assets via security posting + interest. Form 8854 + final dual-status 1040 due by Apr 15 of year following expatriation.',
+      'family.renunciation.process.exit_tax':    'Exit tax (covered expatriates only): mark-to-market all assets the day before expatriation. Gain above the §877A exclusion ($910,000 if you leave in 2026, $940,000 in 2027) is taxed as if everything were sold. Some deferral available for select assets via security posting + interest. Form 8854 + final dual-status 1040 due by Apr 15 of year following expatriation.',
       'family.renunciation.process.irrevocable': 'IRREVOCABLE. Re-naturalization is theoretically possible (no statutory bar) but requires the standard immigration process from scratch — visa, green card, 5y wait, English/civics test. The Reed Amendment can also bar re-entry for tax-motivated renunciants (rarely enforced). Plan for "this is permanent."',
       'family.renunciation.process.children':    'Children under 18 generally cannot renounce — State Dept presumes they lack capacity. Renunciation triggers IRC §2801 gift/estate tax on COVERED-EXPATRIATE\'s future gifts or bequests to US-person heirs (40% rate to the recipient — not the giver). This can dwarf the exit tax itself if you intend to leave anything to US-citizen children.',
 
@@ -2490,7 +2492,7 @@
 
       // Tax Filing Coordinator module
       'tax.title':                     'Tax Filing Coordinator',
-      'tax.subtitle':                  'Year-round US + JP tax filing calendar. Auto-detects which forms apply (1040, 2555/1116, FBAR, 8938, 8621, 確定申告) by reading your Assets, FBAR records, and onboarding answers.',
+      'tax.subtitle':                  'Which US and Japanese tax forms you need this year and when each is due, worked out from what you have entered.',
       'tax.badge':                     'TAX',
       'tax.edit':                      'Edit',
       'tax.save':                      'Save',
@@ -2584,7 +2586,7 @@
 
       // Long-Term Resident module
       'resident.title':                'Long-Term Resident',
-      'resident.subtitle':             'Japan-side tracking for non-SOFA US residents — 確定申告 prep, 永住権 eligibility, inheritances from abroad, Furusato Nozei, mortgage credit, NHI awareness.',
+      'resident.subtitle':             'For US citizens living in Japan without SOFA status: tax returns, permanent residency, furusato nozei, home-loan credit and health insurance.',
       'resident.badge':                'LONG-TERM RESIDENT',
       'resident.edit':                 'Edit',
       'resident.save':                 'Save',
@@ -2918,13 +2920,20 @@
       'settings.ai.credits.reconcile': 'Reconcile',
       'settings.ai.credits.reconcilePrompt': 'Enter your actual remaining balance from console.anthropic.com (USD):',
       'settings.ai.credits.reconcileInvalid': 'Please enter a positive number.',
+      'ai.error.credit': 'Your Claude account is out of credit. Add credit at console.anthropic.com, then try again.',
+      'ai.error.key': 'Claude did not accept your API key. Check it in Settings.',
+      'ai.error.model': 'This Claude model is not available to your account. Pick another one in Settings.',
+      'ai.error.size': 'That file or request is too large for Claude. Try a smaller file or fewer pages.',
+      'ai.error.busy': 'Claude is busy, or you have reached your usage limit. Wait a minute and try again.',
+      'ai.error.down': 'Claude is having trouble right now. Try again in a few minutes.',
+      'ai.error.other': 'Claude could not answer.',
+      'ai.error.refusal': 'Claude declined to answer this request. Try wording it differently.',
       'settings.ai.topup.title': 'Log a top-up',
       'settings.ai.topup.purchaseDate': 'Purchase date',
       'settings.ai.topup.amount': 'Amount ($)',
       'settings.ai.topup.amountPlaceholder': 'e.g. 25',
       'settings.ai.topup.type': 'Type',
       'settings.ai.topup.expiration': 'Expiration date (optional)',
-      'settings.ai.topup.expirationHint': '',
       'settings.ai.topup.add': 'Add',
       'settings.ai.topup.help': 'Purchase date determines when usage starts counting against this credit. Expired top-ups are dimmed and excluded from the balance.',
       'settings.ai.topup.invalidAmount': 'Enter a positive amount.',
@@ -3234,7 +3243,7 @@
 
       // ----- Assets & Portfolio Tracker (v0.4.x) ------------------
       'assets.title': 'Assets & Portfolio',
-      'assets.subtitle': 'Single source of truth for every account — US, Japan, retirement, taxable, real estate. Balances flow into the SOFA Roth Planner automatically.',
+      'assets.subtitle': 'All your accounts in one list: US, Japan, retirement and property. The other tools use these balances.',
       'assets.empty.title': 'No accounts yet',
       'assets.empty.body': 'Add your first account to start tracking your portfolio. Balances entered here feed the SOFA Roth Sequencing Planner and the dashboard rollup.',
       'assets.add': 'Add account',
@@ -3740,10 +3749,10 @@
       'proj.tax.rule55.tooEarly':    'Retiring at {{age}} is BEFORE Rule of 55. Distributions from any retirement wrapper before 59½ will eat a 10% federal penalty (20% on HSA non-medical). Consider 72(t) SEPP, taxable brokerage as the bridge, or pushing retire age to 55+.',
       'proj.tax.rule55.notNeeded':   'Retiring at {{age}} (≥60) — Rule of 55 is moot since you\'re past the 59½ exemption already. All distributions are penalty-free.',
       'proj.tax.secure20.title':     'SECURE 2.0 catch-up tiers',
-      'proj.tax.secure20.body':      'Standard 401(k) catch-up at 50+: $7,500 (indexed). Section 109 enhanced catch-up at ages 60-63: $11,250. Reverts to standard $7,500 at 64+. All limits inflation-adjusted at the assumed 2.5%/yr.',
+      'proj.tax.secure20.body':      'At 50 or older you can add $8,500 to your 401(k) or TSP in 2027, on top of the regular $25,500. At ages 60 to 63 the extra amount is $11,750. From 64 it goes back to the regular catch-up. The app uses the official IRS limits through 2027, then assumes they rise 2.5% a year.',
       'proj.tax.section603.title':   '⚠ Section 603 — Roth-only catch-up for high earners',
-      'proj.tax.section603.routed':  'Starting {{year}}, your prior-year FICA wages exceed the $145K (indexed) threshold, so SECURE 2.0 Section 603 requires catch-up contributions go into a Roth 401(k). The engine is automatically routing your catch-up there.',
-      'proj.tax.section603.noRoth':  'Starting {{year}}, your prior-year wages exceed the $145K (indexed) threshold. Section 603 requires catch-up to be Roth — but you have NO Roth 401(k) account in your portfolio. Open one or you forfeit the catch-up benefit. (The engine is currently routing to your Traditional account as a placeholder.)',
+      'proj.tax.section603.routed':  'Starting {{year}}, your prior-year FICA wages are over the limit ($155,000 for 2027), so SECURE 2.0 Section 603 requires catch-up contributions go into a Roth 401(k). The engine is automatically routing your catch-up there.',
+      'proj.tax.section603.noRoth':  'Starting {{year}}, your prior-year wages are over the limit ($155,000 for 2027). Section 603 requires catch-up to be Roth — but you have NO Roth 401(k) account in your portfolio. Open one or you forfeit the catch-up benefit. (The engine is currently routing to your Traditional account as a placeholder.)',
 
       // Phase 2 — Projection Controls + scenarios + inflation
       'proj.controls.title':         'Projection Controls',
@@ -4373,6 +4382,8 @@
       'nav.profile': 'プロフィール',
       'nav.settings': '設定',
       'nav.about': '本ツールについて',
+      'nav.menu': 'メニュー',
+      'pagebar.jump': '項目へ移動',
       'banner.disclaimer': '整理用ツールです。金融・税務・法律・医療のアドバイスではありません。',
       'overlay.close':                  '閉じる',
       'overlay.license.title':          'ライセンス',
@@ -4454,9 +4465,9 @@
       'footer.tips': '☕ チップ',
       'footer.copyright': '© 2026 Benjamin Eichhorn — 個人利用に限り無償。',
       'lang.toggle': 'English',
-      'theme.toggleToDark': 'ダークモードに切り替え(OS 設定に依存しません)',
-      'theme.toggleToLight': 'ライトモードに切り替え(OS 設定に依存しません)',
-      'nav.print': 'このビューを印刷',
+      'theme.toggleToDark': 'ダークモード',
+      'theme.toggleToLight': 'ライトモード',
+      'nav.print': 'このページを印刷',
       // 世帯・配偶者ビューモード
       'viewmode.toggleToSpouse': '配偶者ビューに切替',
       'viewmode.toggleToUser':   '自分のビューに戻す',
@@ -4536,7 +4547,7 @@
 
       // アクション・センター
       'action.title':                'アクション・センター',
-      'action.subtitle':             '各モジュールの状態から自動生成される To-Do リスト。FBAR 期限、古い残高、Roth コンバージョン猶予、四半期納税期限、RMD、口座解約日などをまとめ、各項目から対応モジュールへ移動できます。',
+      'action.subtitle':             'すべてのツールから集めた「やること」の一覧です。各項目から該当ページに移動できます。',
       'action.empty.title':          '対応すべき項目はありません',
       'action.empty.body':           '現在、アクション項目はありません。FBAR 期限・古い残高・税戦略の猶予期間・その他の実行可能な状況を自動検出してここに表示します。',
       'action.clearDismissed.button': '却下した項目を復元',
@@ -4553,7 +4564,7 @@
 
       // ドキュメント保管庫
       'docvault.title':              'ドキュメント保管庫',
-      'docvault.subtitle':           '重要書類(パスポート・遺言書・権利証・確定申告書・保険・在留資格など)の目録。有効期限と保管場所を記録し、緊急時にご家族が原本を見つけられるようにします。',
+      'docvault.subtitle':           '大切な書類の保管場所と有効期限の一覧です。緊急時にご家族が見つけられます。',
       'docvault.privacy':            '目録のみ — 原本のスキャンはここに保存されません。原本はご自身のクラウド・金庫・耐火ボックス等に保管し、保管場所を下記に記録してください。',
       'docvault.stat.total':         '登録書類',
       'docvault.stat.expiring':      '期限切れ間近',
@@ -4598,7 +4609,7 @@
 
       // 退役軍人モジュール
       'veteran.title':              '退役軍人',
-      'veteran.subtitle':           '米軍兵役記録 + VA(退役軍人省)給付管理。GI Bill 期限・VGLI 切替期限・DD-214 紛失など、時間制約のある退役軍人特有の対応を監視します。',
+      'veteran.subtitle':           '兵役記録と VA 給付をまとめ、GI Bill や VGLI などの大事な期限をお知らせします。',
       'veteran.badge':              '退役軍人',
       'veteran.edit':               '編集',
       'veteran.save':               '保存',
@@ -4619,10 +4630,10 @@
 
       // 長期居住者モジュール
       'resident.title':                '長期居住者',
-      'resident.subtitle':             '非 SOFA の米国人居住者向け日本側トラッキング。確定申告準備・永住権・海外からの相続・ふるさと納税・住宅ローン控除・国民健康保険のタイミングを一元管理します。',
+      'resident.subtitle':             'SOFA ではない在日米国人向け。確定申告・永住権・ふるさと納税・住宅ローン控除・健康保険をまとめます。',
       // Sharing & Backup module
       'share.title':                   '共有・バックアップ',
-      'share.subtitle':                'データを実際に必要とする人々向けの共有ビュー生成:配偶者(読み取り専用 HTML)・遺族(拡張版遺言補足書)・CPA / アドバイザー(税務専用 JSON)。完全状態のバックアップ・復元も。アクティブに共有しない限りデバイス外には出ません。',
+      'share.subtitle':                'データのバックアップと、配偶者・税理士・家族に渡すコピーの作成。ファイルを送らない限り、データが端末の外に出ることはありません。',
       'share.badge':                   '共有',
       'share.last_generated':          '最終生成',
 
@@ -4671,7 +4682,7 @@
 
       // Consultations module
       'consult.title':                 'コンサルテーション',
-      'consult.subtitle':              '依頼している CPA・税理士・弁護士・移民専門家・その他専門家の追跡。相談履歴 + follow-up リマインダー。データから専門家相談が必要と判断される場合「X について相談しましたか?」プロンプトを表示。',
+      'consult.subtitle':              '税理士・弁護士などの専門家と、相談内容や次にやることを記録します。',
       'consult.badge':                 'コンサル',
       'consult.cancel':                'キャンセル',
       'consult.save':                  '保存',
@@ -4755,7 +4766,7 @@
 
       // Real Estate / Property module
       'property.title':                '不動産',
-      'property.subtitle':             '日本 + 米国の不動産保有と国境を越える税務:固定資産税・不動産取得税試算・米国 §121 売却控除適用・減価償却の戻し入れ・基礎の FX 損益(§988)・FEIE/FTC を介した日本での賃貸申告・古民家相続シナリオ・小規模宅地等の特例 への Estate 連携。',
+      'property.subtitle':             '日米の不動産をまとめ、固定資産税と、賃貸・売却・相続時の税金を試算します。',
       'property.badge':                '不動産',
       'property.add':                  '追加',
       'property.cancel':               'キャンセル',
@@ -4909,7 +4920,7 @@
 
       // FX & Banking module
       'fx.title':                      '為替・国境を越える銀行業務',
-      'fx.subtitle':                   '日本居住の米国人が日常的に直面する USD↔JPY の意思決定:どのプラットフォームを使うか・いつ転換するか・複数通貨をどう保有するか・手数料控除後に実際にいくら届くか。',
+      'fx.subtitle':                   'ドルと円の送金に実際にかかる費用を比べ、方法と時期を決めます。',
       'fx.badge':                      '為替',
       'fx.cancel':                     'キャンセル',
       'fx.save':                       '保存',
@@ -5085,7 +5096,7 @@
 
       // Retirement Decumulation module
       'decum.title':                   '退職後の取崩し',
-      'decum.subtitle':                'プランニングのループを完結。Projections は資産形成を扱い、本モジュールは日本居住者向けの取崩し順序・米国 SS 受給戦略・国民年金 / 厚生年金 受給資格・2024 年の WEP/GPO 廃止・RMD 計画を扱います。',
+      'decum.subtitle':                '社会保障・日本の年金・退職資金を、いつ、どの順番で受け取るかを決めます。',
       'decum.badge':                   '退職',
       'decum.edit':                    '編集',
       'decum.save':                    '保存',
@@ -5286,7 +5297,7 @@
       // ヘルストラッカー(v0.37)
       // ====================================================================
       'ht.title':                       'ヘルストラッカー',
-      'ht.subtitle':                    '受診結果・経時的な検査値・服薬・ケアプラン・予防検診。検査 PDF をドロップ → AI が体組成・値・フラグを抽出し、履歴を一画面で確認。',
+      'ht.subtitle':                    '検査結果・薬・歯科・健診をまとめて記録します。検査 PDF を追加すると Claude が数値を読み取るので、内容を確認してください。',
       'ht.export.csv':                  'CSV エクスポート',
       'ht.import.vision':               '受診を取り込む(AI)',
       'ht.advisor.btn':                 'AI アドバイザー',
@@ -6131,7 +6142,7 @@
       'ht.setup.birthYear.age':         '{{age}} 歳',
       // Healthcare モジュール
       'health.title':                  '医療・健康保険',
-      'health.subtitle':               'NHI・SHI・TRICARE・Medicare・VA FMP・介護保険・米国民間保険を横断する保険調整。Resident・Veteran・Document Vault の既存データを取り込み、Medicare A/B/D 追跡(日本居住の判断ロジック付き)・介護保険加入・終末期希望・月次保険料予算集計を追加。',
+      'health.subtitle':               '日本の健康保険・TRICARE・Medicare・VA・民間保険と毎月の費用をまとめます。',
       'health.badge':                  '医療',
       'health.edit':                   '編集',
       'health.save':                   '保存',
@@ -6325,7 +6336,7 @@
 
       // Net Worth & Reports module
       'nw.title':                      '純資産・レポート',
-      'nw.subtitle':                   'Asset の時系列レイヤー。残高をスナップショット保存、USD/JPY 切替の純資産推移グラフ、年次比較、年次レビューウィザード、税務パッケージ + 資産 + 相続状況を統合した年末レポートをエクスポート。',
+      'nw.subtitle':                   '総資産の推移を確認できます。残高をときどき保存し、年ごとに比べ、年末レポートを作れます。',
       'nw.badge':                      '純資産',
       'nw.cancel':                     'キャンセル',
 
@@ -6449,7 +6460,7 @@
 
       // Ask Taigan AI assistant
       'ask.title':                     'タイガンに聞く',
-      'ask.subtitle':                  'Taigan Bridge の全状態を把握する AI アシスタント。あなたの状況に特化した質問を:今年必要な申告書、Roth 転換と SOFA ステータス終了日の関係、相続人の負担額、配偶者への §6013(g) 選択の妥当性等。各チャットでデータダイジェストを送信し、汎用ではなく根拠ある回答を提供。',
+      'ask.subtitle':                  '今年必要な申告など、ご自身の状況について Claude に質問できます。質問のたびにデータの要約が送信されます。',
       'ask.no_key_warning':            'Claude API キーが未設定 — Ask Taigan を利用するには必要です。',
       'ask.go_to_settings':            '設定を開く',
 
@@ -6496,7 +6507,7 @@
 
       // Estate / Cross-Border Succession module
       'estate.title':                  '相続・国境を越えた承継',
-      'estate.subtitle':               '死亡・無能力の調整。家族構成から法定相続人を自動算出(民法 §887・§889・§890)、現行税率と配偶者控除で 相続税 を試算、Asset から受取人ギャップを抽出、Document Vault の遺言・委任状を追跡、すべてを統合した遺言補足書(Letter of Instruction)を生成。',
+      'estate.subtitle':               '相続人は誰か、日本の相続税はいくらか、受取人は最新か。家族への手紙も作れます。',
       'estate.badge':                  '相続',
       'estate.edit':                   '編集',
       'estate.save':                   '保存',
@@ -6687,7 +6698,7 @@
 
       // Family module
       'family.title':                  '家族',
-      'family.subtitle':               '日本人配偶者・二重国籍の子・日本居住の家族向け。国籍選択(18 歳未満で取得なら 20 歳まで)・パスポート更新・教育費(529 vs 学資保険 PFIC トラップ)・相続前の生前贈与(暦年贈与+教育資金一括贈与)・米国市民権放棄計画を扱います。',
+      'family.subtitle':               '配偶者と子どもの国籍選択・パスポート・教育資金・贈与・相続をまとめます。',
       'family.badge':                  '家族',
       'family.edit':                   '編集',
       'family.save':                   '保存',
@@ -6817,7 +6828,7 @@
       'family.renunciation.process.fee':         'DOS 手数料:$450(2026 年 4 月 13 日施行 — Federal Register 文書 2026-04931、2026 年 3 月 13 日公示の最終規則)。2014 年 9 月以降の $2,350 から減額。在日米国大使館の手数料ページでも確認可能。⚠ 遡及還付なし:国務省は 2026 年 4 月 13 日以前に $2,350 を支払った者への還付を明確に拒否、手数料免除や低所得減額もなし。手数料は免除不可・返金不可、面談日に支払、CLN 申請が後日却下されても返金なし。',
       'family.renunciation.process.consulate':   '手続き:米大使館・領事館での対面面談 1 回以上。書類:DS-4079(質問票)+ DS-4080(放棄宣誓書)+ DS-4081(理解事項陳述)。待ち時間はポスト次第 — 数週間から数ヶ月。東京と大規模領事館(大阪・神戸、那覇)は小規模ポストより通常長い。混雑期に放棄予約を一時停止するポストもあり、領事館に直接確認を。',
       'family.renunciation.process.cln':         '発行:国籍喪失証明書(CLN, Form DS-4083)はワシントン D.C. の国務省が承認 — 宣誓を行った領事官ではない。宣誓から CLN まで通常数ヶ月。放棄意思に疑念ある場合は稀に却下。⚠ CLN 発行までは米国市民として税務上扱われるが、§877A 出国税の出国「日」は宣誓日であり CLN 発行日ではない。',
-      'family.renunciation.process.exit_tax':    '出国税(対象拡大者のみ):放棄前日に全資産を時価評価。§877A 控除額(2025 年約 $89 万、年次調整)超過分はすべて売却したものとして課税。一部資産は担保提供 + 利息で繰延可能。Form 8854 + 最終 dual-status 1040 は出国年翌年の 4 月 15 日期限。',
+      'family.renunciation.process.exit_tax':    '出国税(対象拡大者のみ):放棄前日に全資産を時価評価。§877A 控除額(2026 年は $910,000、2027 年は $940,000)超過分はすべて売却したものとして課税。一部資産は担保提供 + 利息で繰延可能。Form 8854 + 最終 dual-status 1040 は出国年翌年の 4 月 15 日期限。',
       'family.renunciation.process.irrevocable': '不可逆。理論上の再帰化は可能(法定の禁止なし)だが通常の移民手続きをゼロから:ビザ・グリーンカード・5 年待機・英語/公民試験。Reed 修正条項により節税目的の放棄者は再入国拒否の可能性も(滅多に適用されないが)。「これは恒久的」と計画を。',
       'family.renunciation.process.children':    '18 歳未満の子は通常放棄不可 — 国務省は意思能力なしと推定。対象拡大者の放棄後の米国人相続人(贈与・相続を受ける者)への贈与・相続には IRC §2801 の 40% 税が「受取人」に課される(贈与者ではない)。米国市民の子に資産を遺贈する予定がある場合、これが出国税より大きな負担となり得る。',
 
@@ -6834,7 +6845,7 @@
 
       // Tax Filing Coordinator module
       'tax.title':                     '税務申告コーディネーター',
-      'tax.subtitle':                  '米国 + 日本の税務申告カレンダーを年間通じて表示。Asset・FBAR データとオンボーディング回答から、必要な申告書(1040, 2555/1116, FBAR, 8938, 8621, 確定申告)を自動判定。',
+      'tax.subtitle':                  '入力内容をもとに、今年必要な米国と日本の申告と期限を表示します。',
       'tax.badge':                     '税務',
       'tax.edit':                      '編集',
       'tax.save':                      '保存',
@@ -7259,13 +7270,20 @@
       'settings.ai.credits.reconcile': '照合',
       'settings.ai.credits.reconcilePrompt': 'console.anthropic.com で確認した実際の残高を入力してください(USD):',
       'settings.ai.credits.reconcileInvalid': '正の数値を入力してください。',
+      'ai.error.credit': 'Claude のクレジット残高がありません。console.anthropic.com でチャージしてから、もう一度お試しください。',
+      'ai.error.key': 'API キーが認証されませんでした。設定画面でご確認ください。',
+      'ai.error.model': 'このモデルはお使いのアカウントでは利用できません。設定画面で別のモデルを選んでください。',
+      'ai.error.size': 'ファイルまたは内容が大きすぎます。小さいファイルか、少ないページ数でお試しください。',
+      'ai.error.busy': 'Claude が混み合っているか、利用上限に達しています。1分ほど待ってからお試しください。',
+      'ai.error.down': '現在 Claude 側で障害が起きています。数分後にもう一度お試しください。',
+      'ai.error.other': 'Claude から回答を得られませんでした。',
+      'ai.error.refusal': 'Claude がこの依頼への回答を控えました。表現を変えてお試しください。',
       'settings.ai.topup.title': 'チャージを記録',
       'settings.ai.topup.purchaseDate': '購入日',
       'settings.ai.topup.amount': '金額($)',
       'settings.ai.topup.amountPlaceholder': '例: 25',
       'settings.ai.topup.type': '種別',
       'settings.ai.topup.expiration': '有効期限(任意)',
-      'settings.ai.topup.expirationHint': '',
       'settings.ai.topup.add': '追加',
       'settings.ai.topup.help': '購入日は使用量のカウント開始日となります。期限切れのチャージはグレー表示され、残高に含まれません。',
       'settings.ai.topup.invalidAmount': '正の金額を入力してください。',
@@ -7574,7 +7592,7 @@
 
       // ----- Assets & Portfolio Tracker (v0.4.x) ------------------
       'assets.title': '資産・口座トラッカー',
-      'assets.subtitle': 'すべての口座(米国・日本・退職・課税・不動産)の唯一の正本データ。残高は SOFA Roth プランナーへ自動連携されます。',
+      'assets.subtitle': '米国・日本・退職・不動産のすべての口座の一覧です。ほかのツールもこの残高を使います。',
       'assets.empty.title': '口座が未登録です',
       'assets.empty.body': '最初の口座を追加して、ポートフォリオの管理を始めましょう。ここで入力した残高は SOFA Roth プランナーとダッシュボードに自動反映されます。',
       'assets.add': '口座を追加',
@@ -8075,10 +8093,10 @@
       'proj.tax.rule55.tooEarly':    '{{age}}歳での退職は Rule of 55 適用前です。59½歳前の各退職口座からの引出には 10% 連邦ペナルティ(HSA は 20%)。72(t) SEPP・課税口座を橋渡しに使う・退職年齢を 55 歳以上にずらす等の検討要。',
       'proj.tax.rule55.notNeeded':   '{{age}}歳(60歳以上)での退職 — すでに 59½歳の免除条件を満たしているため、全口座からの引出はペナルティなし。',
       'proj.tax.secure20.title':     'SECURE 2.0 キャッチアップ階層',
-      'proj.tax.secure20.body':      '50歳以上 標準キャッチアップ:$7,500(物価連動)。Section 109 の強化キャッチアップ(60-63歳):$11,250。64歳以降は標準 $7,500 に復帰。すべて 2.5%/年 の物価調整。',
+      'proj.tax.secure20.body':      '50歳以上は、2027年の通常枠 $25,500 に加えて 401(k)・TSP に $8,500 を追加拠出できます。60〜63歳の追加枠は $11,750 です。64歳からは通常の追加枠に戻ります。2027年までは IRS の公表額を使い、その後は年 2.5% の上昇を仮定しています。',
       'proj.tax.section603.title':   '⚠ Section 603:高所得者のキャッチアップは Roth 限定',
-      'proj.tax.section603.routed':  '{{year}}年から、前年 FICA 賃金が $145K(物価調整)を超えるため SECURE 2.0 Section 603 によりキャッチアップ拠出は Roth 401(k) に限定されます。エンジンは自動的に Roth に振り分けています。',
-      'proj.tax.section603.noRoth':  '{{year}}年から前年賃金が $145K(物価調整)を超えていますが、ポートフォリオに Roth 401(k) がありません。Section 603 によりキャッチアップは Roth 必須 — 口座を開設しないとキャッチアップ自体が無効化されます。(暫定的に Traditional 口座へ計上されています)',
+      'proj.tax.section603.routed':  '{{year}}年から、前年 FICA 賃金が基準額(2027年は $155,000)を超えるため SECURE 2.0 Section 603 によりキャッチアップ拠出は Roth 401(k) に限定されます。エンジンは自動的に Roth に振り分けています。',
+      'proj.tax.section603.noRoth':  '{{year}}年から前年賃金が基準額(2027年は $155,000)を超えていますが、ポートフォリオに Roth 401(k) がありません。Section 603 によりキャッチアップは Roth 必須 — 口座を開設しないとキャッチアップ自体が無効化されます。(暫定的に Traditional 口座へ計上されています)',
 
       // Phase 2 — 予測コントロール / シナリオ / インフレ
       'proj.controls.title':         '予測コントロール',

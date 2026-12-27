@@ -16,7 +16,7 @@
 
   const API_URL = 'https://api.anthropic.com/v1/messages';
   const ANTHROPIC_VERSION = '2023-06-01';
-  const DEFAULT_MODEL = 'claude-sonnet-4-6';
+  const DEFAULT_MODEL = 'claude-sonnet-5-6';
 
   // ====================================================================
   // MODEL CATALOG
@@ -29,39 +29,98 @@
 
   const MODEL_CATALOG = [
     {
-      id: 'claude-opus-4-7',
-      label_en: 'Opus 4.7 — most capable',
-      label_jp: 'Opus 4.7 — 最も高性能',
-      input_per_m: 15,
-      output_per_m: 75,
+      id: 'claude-opus-5-6',
+      label_en: 'Opus 5.6 — most capable',
+      label_jp: 'Opus 5.6 — 最も高性能',
+      input_per_m: 4,
+      output_per_m: 20,
       group: 'frontier',
     },
     {
-      id: 'claude-sonnet-4-6',
-      label_en: 'Sonnet 4.6 — balanced (recommended)',
-      label_jp: 'Sonnet 4.6 — バランス型(推奨)',
-      input_per_m: 3,
-      output_per_m: 15,
+      id: 'claude-sonnet-5-6',
+      label_en: 'Sonnet 5.6 — balanced (recommended)',
+      label_jp: 'Sonnet 5.6 — バランス型(推奨)',
+      input_per_m: 2,
+      output_per_m: 10,
       group: 'balanced',
       recommended: true,
     },
     {
-      id: 'claude-haiku-4-5-20251001',
-      label_en: 'Haiku 4.5 — fast & cheap',
-      label_jp: 'Haiku 4.5 — 高速・安価',
-      input_per_m: 1,
-      output_per_m: 5,
+      id: 'claude-haiku-5-5',
+      label_en: 'Haiku 5.5 — fast & cheap',
+      label_jp: 'Haiku 5.5 — 高速・安価',
+      input_per_m: 0.1,
+      output_per_m: 0.5,
+      // Prompts over 100K tokens cost more.
+      long_prompt: { over: 100000, input_per_m: 0.5, output_per_m: 2.5 },
       group: 'fast',
     },
-    {
-      id: 'claude-sonnet-4-20250514',
-      label_en: 'Sonnet 4 (legacy)',
-      label_jp: 'Sonnet 4 (旧)',
-      input_per_m: 3,
-      output_per_m: 15,
-      group: 'legacy',
-    },
   ];
+
+  // Models offered by older versions of the app. A saved choice moves to
+  // the current model of the same tier, so nobody is left calling a model
+  // that was retired or that refuses the request.
+  const REPLACED_MODELS = {
+    'claude-opus-4-7': 'claude-opus-5-6',
+    'claude-sonnet-4-6': 'claude-sonnet-5-6',
+    'claude-sonnet-4-20250514': 'claude-sonnet-5-6',
+    'claude-haiku-4-5-20251001': 'claude-haiku-5-5',
+  };
+
+  // Room for the model's thinking, which counts toward max_tokens. Without
+  // it, a cap sized for a short answer can run out before any answer.
+  const THINKING_ROOM = 4000;
+
+  // Every request goes through here. Current models refuse `temperature`,
+  // and always think first, so depth is set with `effort` instead.
+  async function post(body, effort) {
+    const req = Object.assign({}, body, {
+      max_tokens: (body.max_tokens || 1024) + THINKING_ROOM,
+      output_config: { effort: effort || 'low' },
+    });
+    return fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': getApiKey(),
+        'anthropic-version': ANTHROPIC_VERSION,
+        // Required so the browser can call the API directly without
+        // a server-side proxy. The key never leaves the user's machine.
+        'anthropic-dangerous-direct-browser-access': 'true',
+      },
+      body: JSON.stringify(req),
+    });
+  }
+
+  function tr(key, fallback) {
+    const v = window.TB && TB.i18n && TB.i18n.t ? TB.i18n.t(key) : key;
+    return v === key ? fallback : v;
+  }
+
+  // Turns an API failure into a sentence a person can act on. The raw text
+  // stays at the end for anyone reporting a problem.
+  function apiError(status, raw) {
+    let detail = String(raw || '');
+    try { detail = JSON.parse(raw).error.message || detail; } catch (_) { /* not JSON */ }
+    let key = 'other', fb = 'Claude could not answer.';
+    if (/credit balance/i.test(detail)) { key = 'credit'; fb = 'Your Anthropic account is out of credit. Add some at console.anthropic.com under Billing.'; }
+    else if (status === 401) { key = 'key'; fb = 'Anthropic did not accept your API key. Check it in Settings.'; }
+    else if (status === 404) { key = 'model'; fb = 'This Claude model is no longer available. Choose another in Settings.'; }
+    else if (status === 413) { key = 'size'; fb = 'This file is too large for Claude. Try fewer pages.'; }
+    else if (status === 429) { key = 'busy'; fb = 'Too many requests. Wait a minute and try again.'; }
+    else if (status >= 500) { key = 'down'; fb = 'Claude is busy or down. Try again in a few minutes.'; }
+    const e = new Error(tr('ai.error.' + key, fb) + ' (' + status + ': ' + detail.slice(0, 200) + ')');
+    e.status = status;
+    return e;
+  }
+
+  // A declined request comes back as a success with no usable text.
+  function checkAnswer(json) {
+    if (json && json.stop_reason === 'refusal') {
+      throw new Error(tr('ai.error.refusal', 'Claude declined this request. Try rewording it, or enter the details by hand.'));
+    }
+    return json;
+  }
 
   function findModel(id) {
     for (const m of MODEL_CATALOG) if (m.id === id) return m;
@@ -80,7 +139,7 @@
   function getModel() {
     const stored = TB.state.get('settings.model');
     if (stored && findModel(stored)) return stored;
-    return DEFAULT_MODEL;
+    return REPLACED_MODELS[stored] || DEFAULT_MODEL;
   }
 
   function getModelInfo() {
@@ -105,8 +164,9 @@
   }
 
   function computeCost(modelId, inputTokens, outputTokens) {
-    const m = findModel(modelId) || findModel(DEFAULT_MODEL);
+    let m = findModel(modelId) || findModel(REPLACED_MODELS[modelId] || DEFAULT_MODEL);
     if (!m) return 0;
+    if (m.long_prompt && Number(inputTokens) > m.long_prompt.over) m = m.long_prompt;
     const inUsd = (Number(inputTokens) || 0) / 1_000_000 * m.input_per_m;
     const outUsd = (Number(outputTokens) || 0) / 1_000_000 * m.output_per_m;
     return inUsd + outUsd;
@@ -615,7 +675,7 @@
   // Real Claude API call. Reached only via callClaude({ live: true }) so
   // we never bill the user by accident. Callers must check hasKey() first
   // and surface a friendly "add your key in Settings" message if not.
-  async function callClaudeLive({ system, messages, model, maxTokens, temperature, feature }) {
+  async function callClaudeLive({ system, messages, model, maxTokens, feature }) {
     // Hard stop on the hosted demo: never make a billable call from a
     // copy of the app the visitor doesn't own. Belt-and-suspenders with
     // the disabled key field in Settings — covers a key set via devtools.
@@ -635,31 +695,15 @@
     const body = {
       model: useModel,
       max_tokens: maxTokens || 1024,
-      temperature: temperature == null ? 0.7 : temperature,
       messages: messages || [],
     };
     if (system) body.system = system;
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        // Required so the browser can call the API directly without
-        // a server-side proxy. The key never leaves the user's machine.
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Claude API error ${res.status}: ${errText}`);
-    }
+    const res = await post(body, 'medium');
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, featureId);
-    return json;
+    return checkAnswer(json);
   }
 
   function callClaude(prompt, options) {
@@ -676,7 +720,6 @@
       messages,
       model: opts.model,
       maxTokens: opts.maxTokens,
-      temperature: opts.temperature,
       feature: opts.feature,
     });
   }
@@ -1500,32 +1543,19 @@
       // sample. callClaude (chat) keeps the conservative 1024
       // default; only this vision path needs the larger budget.
       max_tokens: opts.maxTokens || 8192,
-      // Lower temperature for extraction — we want determinism.
-      temperature: opts.temperature == null ? 0.2 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: promptText }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
+    const res = await post(body);
 
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Claude API error ${res.status}: ${errText}`);
-    }
+    if (!res.ok) throw apiError(res.status, await res.text());
 
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'fbar_vision');
+    checkAnswer(json);
     const text = (json.content || [])
       .map(c => c.type === 'text' ? c.text : '')
       .join('');
@@ -1695,31 +1725,19 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 2048,
-      temperature: opts.temperature == null ? 0.2 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildAssetExtractionPrompt(opts) }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
+    const res = await post(body);
 
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Claude API error ${res.status}: ${errText}`);
-    }
+    if (!res.ok) throw apiError(res.status, await res.text());
 
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'asset_vision');
+    checkAnswer(json);
     const text = (json.content || [])
       .map((c) => c.type === 'text' ? c.text : '')
       .join('');
@@ -1830,26 +1848,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 1024,
-      temperature: opts.temperature == null ? 0.2 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildDocumentExtractionPrompt(opts) }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'document_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -1989,26 +1998,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 4096,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildMedicalExtractionPrompt(opts) }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'medical_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2152,26 +2152,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 2048,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildInvoiceExtractionPrompt() }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'medical_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2326,26 +2317,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 4096,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildDentalExtractionPrompt() }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'medical_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2426,23 +2408,14 @@
     const body = {
       model: useModel,
       max_tokens: Math.min(4096, 300 + 250 * testNames.length),
-      temperature: opts.temperature == null ? 0.2 : opts.temperature,
       messages: [{ role: 'user', content: prompt }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'ask_taigan');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2609,26 +2582,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 1500,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildInsuranceCardExtractionPrompt() }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'medical_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2808,26 +2772,17 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 1536,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{
         role: 'user',
         content: [sourceBlock, { type: 'text', text: buildStructuredDocPrompt(kind) }],
       }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'document_vision');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -2943,23 +2898,14 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 1024,
-      temperature: opts.temperature == null ? 0.1 : opts.temperature,
       messages: [{ role: 'user', content: prompt }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) throw new Error('Claude API ' + res.status + ': ' + await res.text());
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'asset_enrichment');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('');
     const parsed = parseJsonFromResponse(text);
     return {
@@ -3007,28 +2953,19 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 400,
-      temperature: 0.3,
       messages: [{ role: 'user', content: prompt }],
     };
 
     enforceDailyLimit(0.005);
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
+    const res = await post(body);
     if (!res.ok) {
       const err = await res.text();
-      throw new Error('Claude API ' + res.status + ': ' + err);
+      throw apiError(res.status, err);
     }
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'asset_enrichment');
+    checkAnswer(json);
     const text = (json.content || []).map((c) => c.type === 'text' ? c.text : '').join('').trim();
     return {
       text,
@@ -3179,26 +3116,14 @@
     const body = {
       model: useModel,
       max_tokens: opts.maxTokens || 1024,
-      temperature: opts.temperature == null ? 0.2 : opts.temperature,
       messages: [{ role: 'user', content: promptText }],
     };
 
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': getApiKey(),
-        'anthropic-version': ANTHROPIC_VERSION,
-        'anthropic-dangerous-direct-browser-access': 'true',
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Claude API error ${res.status}: ${errText}`);
-    }
+    const res = await post(body);
+    if (!res.ok) throw apiError(res.status, await res.text());
     const json = await res.json();
     if (json && json.usage) recordUsage(json.model || useModel, json.usage, opts.feature || 'fbar_enrichment');
+    checkAnswer(json);
     const text = (json.content || [])
       .map(c => c.type === 'text' ? c.text : '')
       .join('');
@@ -3239,7 +3164,7 @@
   // API KEY HEALTH CHECK
   // ====================================================================
   //
-  // Sends a deliberately tiny request (1 token output) so the user can
+  // Sends a deliberately tiny request so the user can
   // verify their key is valid + the model is reachable without burning
   // meaningful tokens. Tagged as 'health_check' so it shows up in the
   // per-feature breakdown but doesn't pollute the chat or vision counts.
@@ -3254,19 +3179,9 @@
       const body = {
         model: useModel,
         max_tokens: 1,
-        temperature: 0,
         messages: [{ role: 'user', content: 'ping' }],
       };
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-api-key': getApiKey(),
-          'anthropic-version': ANTHROPIC_VERSION,
-          'anthropic-dangerous-direct-browser-access': 'true',
-        },
-        body: JSON.stringify(body),
-      });
+      const res = await post(body);
       const elapsedMs = Math.round(performance.now() - startedAt);
       if (!res.ok) {
         let errText = '';

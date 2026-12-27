@@ -1400,7 +1400,7 @@
         field(t('settings.ai.topup.purchaseDate'), purchaseDateInput),
         field(t('settings.ai.topup.amount'), amountInput),
         field(t('settings.ai.topup.type'), typeSelect),
-        field(t('settings.ai.topup.expiration'), expirationInput, t('settings.ai.topup.expirationHint')),
+        field(t('settings.ai.topup.expiration'), expirationInput),
         el('button', {
           class: 'tb-btn',
           style: { whiteSpace: 'nowrap' },

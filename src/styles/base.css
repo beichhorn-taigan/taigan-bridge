@@ -195,6 +195,43 @@ code, pre, kbd {
   gap: var(--tb-sp-2);
 }
 
+.tb-nav-more { display: contents; }
+.tb-nav .tb-menu-button { display: none; }
+
+/* Bar under the header on every page but the dashboard (shell.js). */
+.tb-pagebar {
+  position: sticky;
+  top: calc(var(--tb-header-h) + var(--tb-demo-h, 0px));
+  z-index: 9;
+  display: flex;
+  gap: var(--tb-sp-2);
+  align-items: center;
+  justify-content: space-between;
+  margin: calc(-1 * var(--tb-sp-4)) 0 var(--tb-sp-3);
+  padding: var(--tb-sp-2) 0;
+  background: var(--tb-bg);
+}
+.tb-pagebar[hidden], .tb-pagebar [hidden] { display: none; }
+.tb-pagebar__home, .tb-pagebar__jump {
+  min-height: 40px;
+  padding: 0 var(--tb-sp-3);
+  font: inherit;
+  font-size: var(--tb-fs-14);
+  color: var(--tb-text);
+  background: var(--tb-bg-elev);
+  border: 1px solid var(--tb-border);
+  border-radius: var(--tb-radius-2);
+  cursor: pointer;
+}
+.tb-pagebar__home { flex: 0 0 auto; }
+.tb-pagebar__jump { flex: 0 1 280px; min-width: 0; }
+.tb-pagebar__home:focus-visible, .tb-pagebar__jump:focus-visible { outline: 2px solid var(--tb-navy); outline-offset: 2px; }
+.tb-main .tb-card { scroll-margin-top: calc(var(--tb-header-h) + var(--tb-demo-h, 0px) + 64px); }
+.tb-main .tb-card:focus { outline: none; }
+/* The demo strip is one line and sits above the header, not on top of it. */
+.tb-demo-banner ~ .tb-app { --tb-demo-h: 34px; }
+.tb-demo-banner ~ .tb-app .tb-header { top: var(--tb-demo-h); }
+
 .tb-main {
   flex: 1 0 auto;
   width: 100%;
@@ -216,9 +253,6 @@ code, pre, kbd {
   font-size: 14px;
   line-height: 1.45;
   text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 99999;
   box-shadow: 0 2px 10px rgba(0,0,0,0.35);
   display: flex;
   align-items: center;
@@ -350,9 +384,9 @@ code, pre, kbd {
    it impossible to confuse the fictional household with real data
    — important for screenshots and walkthroughs. */
 .tb-demo-banner {
-  background: #B97A1A;
+  background: #8F5A0E;
   color: #fff;
-  padding: 10px 16px;
+  padding: 0 16px;
   font-size: 13px;
   line-height: 1.4;
   text-align: center;
@@ -364,14 +398,17 @@ code, pre, kbd {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  flex-wrap: wrap;
+  height: 34px;
+  white-space: nowrap;
 }
 .tb-demo-banner strong { font-weight: 800; letter-spacing: 0.02em; }
+.tb-demo-banner span { overflow: hidden; text-overflow: ellipsis; }
 .tb-demo-banner__exit {
   background: rgba(0,0,0,0.18);
   color: #fff;
   border: 1px solid rgba(255,255,255,0.45);
-  padding: 4px 12px;
+  padding: 3px 12px;
+  flex: 0 0 auto;
   border-radius: 999px;
   cursor: pointer;
   font-size: 12px;
@@ -400,6 +437,7 @@ code, pre, kbd {
 }
 .tb-tamper-banner strong { font-weight: 800; letter-spacing: 0.02em; }
 
+[data-theme="dark"] .tb-disclaimer-banner { background: #1E3F6E; }
 .tb-disclaimer-banner {
   background: var(--tb-navy);
   color: #fff;
@@ -505,6 +543,30 @@ code, pre, kbd {
   .tb-main { padding: var(--tb-sp-4) var(--tb-sp-3); }
   .tb-header { padding: var(--tb-sp-2) var(--tb-sp-3); gap: var(--tb-sp-2); }
   .tb-card { padding: var(--tb-sp-4); }
+  /* Header: name, search, language, menu. The rest is in the menu. */
+  .tb-nav { position: relative; }
+  .tb-nav .tb-menu-button { display: inline-flex; }
+  .tb-nav-more {
+    display: none;
+    position: absolute; right: 0; top: calc(100% + 10px);
+    min-width: 220px; padding: var(--tb-sp-2);
+    background: var(--tb-bg-elev); border: 1px solid var(--tb-border);
+    border-radius: var(--tb-radius-2); box-shadow: var(--tb-shadow-3);
+  }
+  .tb-nav-more.is-open { display: grid; }
+  .tb-nav-more .tb-btn { justify-content: flex-start; min-height: 44px; color: var(--tb-text); }
+  .tb-nav-more .tb-btn.is-current { font-weight: 700; background: var(--tb-bg); }
+  .tb-nav-more .tb-icon-btn::after { content: attr(aria-label); font-size: var(--tb-fs-14); }
+  /* Fingers need bigger targets, and iPhones zoom in on text under 16px. */
+  .tb-main .tb-btn, .tb-main .tb-select, .tb-main .tb-input,
+  .tb-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .tb-main select { min-height: 40px !important; }
+  .tb-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .tb-main select, .tb-main textarea, .tb-modal input, .tb-modal select, .tb-modal textarea { font-size: 16px !important; }
+  .tb-main input[type="checkbox"], .tb-main input[type="radio"] { width: 20px; height: 20px; flex: 0 0 auto; }
+  /* Tabs: one row that slides, not five rows. */
+  .tb-tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .tb-tabs .tb-btn { flex: 0 0 auto; white-space: nowrap; }
   /* Drop the kanji on tablet+phone — the mark + "Taigan / BRIDGE"
      stack already conveys the brand. */
   .tb-brand-name__jp { display: none; }
@@ -533,16 +595,14 @@ code, pre, kbd {
   .tb-modal { width: calc(100% - var(--tb-sp-3) * 2); margin: var(--tb-sp-3); }
   /* Tighten the dashboard track-strip chips. */
   .tb-track-strip { gap: var(--tb-sp-1); }
-  /* Wrap header nav buttons. The header grows with them and scrolls away:
-     a fixed 64px header let the second row spill over the first card. */
-  .tb-header { height: auto; position: static; }
-  .tb-nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 2px; }
-  .tb-nav .tb-btn { padding: 8px; }
-  /* The full LIVE DEMO banner took a third of a phone screen. Here it
-     scrolls away, and the slimmer DEMO DATA strip (.tb-demo-banner) stays
-     on screen as the reminder that none of this is real data. */
-  .tb-hosted-banner { position: static; padding: 10px 14px; gap: 10px; font-size: 13px; }
-  .tb-demo-banner { padding: 6px 10px; font-size: 12px; gap: 6px; }
+  .tb-demo-banner { padding: 0 10px; font-size: 12px; gap: 8px; }
+  .tb-disclaimer-banner { padding: 5px 8px; font-size: 11px; letter-spacing: 0; }
+  .tb-pagebar { margin-top: calc(-1 * var(--tb-sp-2)); }
+  /* Small figure tiles: two across, not one long column. */
+  .tb-main [style*="minmax(140px, 1fr)"], .tb-main [style*="minmax(150px, 1fr)"],
+  .tb-main [style*="minmax(160px, 1fr)"], .tb-main [style*="minmax(170px, 1fr)"],
+  .tb-main [style*="minmax(180px, 1fr)"], .tb-main [style*="minmax(200px, 1fr)"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: var(--tb-sp-2) !important; }
+  .tb-main [style*="1fr)"] > * { min-width: 0; overflow-wrap: anywhere; }
   /* Modals open above both banners, so their titles aren't hidden. */
   #tb-modal-root .tb-modal-backdrop { z-index: 100000; padding: var(--tb-sp-2); }
   /* These rows set their columns inline, which beats a stylesheet, so the

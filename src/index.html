@@ -115,6 +115,7 @@
                 aria-label="Open search">
           <span class="tb-icon-slot" data-ui-icon="ui-search"></span><span class="tb-search-trigger__hint"><kbd class="tb-search-kbd" id="tb-search-kbd">⌘K</kbd></span>
         </button>
+        <div class="tb-nav-more" id="tb-nav-more">
         <button class="tb-btn tb-btn--ghost" data-view="dashboard" data-i18n="nav.dashboard">Dashboard</button>
         <button class="tb-btn tb-btn--ghost" data-view="profile"   data-i18n="nav.profile">Profile</button>
         <button class="tb-btn tb-btn--ghost" data-view="settings"  data-i18n="nav.settings">Settings</button>
@@ -128,7 +129,10 @@
         <button class="tb-btn tb-btn--ghost tb-icon-btn" id="tb-theme-toggle" type="button"
                 title="Toggle light/dark mode (independent of OS settings)"
                 aria-label="Toggle theme"><span class="tb-icon-slot" data-ui-icon="ui-theme-dark"></span></button>
+        </div>
         <button class="tb-btn tb-btn--secondary" id="tb-lang-toggle" data-i18n="lang.toggle">日本語</button>
+        <button class="tb-btn tb-btn--secondary tb-menu-button" id="tb-menu-button" type="button"
+                aria-expanded="false" aria-controls="tb-nav-more"><span aria-hidden="true">☰</span> <span data-i18n="nav.menu">Menu</span></button>
       </nav>
     </header>
 
@@ -188,6 +192,7 @@
   <script src="scripts/onboarding.js"></script>
 
   <script src="scripts/customize.js"></script>
+  <script src="scripts/shell.js"></script>
   <script src="scripts/modules/profile.js"></script>
   <script src="scripts/modules/fbar.js"></script>
   <script src="scripts/modules/assets.js"></script>
@@ -309,14 +314,14 @@
         label_jp: '税務・コンプライアンス',
         modules: [
           { id: 'tax-coordinator', icon: '🗂',
-            desc_en: 'Year-round US + JP filing calendar. Auto-detects which forms apply (1040, FBAR, 8938, 8621, 確定申告) from your data.',
-            desc_jp: '年間 US + JP 申告カレンダー。データから適用申告書(1040・FBAR・8938・8621・確定申告)を自動判定。' },
+            desc_en: 'Which US and Japanese tax forms you need this year, and when each one is due.',
+            desc_jp: '今年必要な米国と日本の税務申告と、それぞれの期限。' },
           { id: 'fbar', icon: '🏦',
-            desc_en: 'Foreign account reporting (FinCEN 114). $10,000 aggregate threshold tracking with multi-filer support.',
-            desc_jp: '外国口座報告(FinCEN 114)。$10,000 閾値追跡、複数申告者対応。' },
+            desc_en: 'Report your foreign bank accounts to the US. Checks the $10,000 limit for each person.',
+            desc_jp: '海外口座の米国への報告。1人ずつ $10,000 の基準を確認します。' },
           { id: 'document-vault', icon: '📂',
-            desc_en: 'Inventory of important documents — wills, passports, tax records — with vision-extraction.',
-            desc_jp: '重要書類のインベントリ — 遺言・パスポート・税務記録 — 画像抽出対応。' },
+            desc_en: 'Where your passport, will and tax papers are, and when they expire.',
+            desc_jp: 'パスポート・遺言書・税務書類の保管場所と有効期限。' },
         ],
       },
       {
@@ -325,20 +330,20 @@
         label_jp: '資産・プランニング',
         modules: [
           { id: 'assets', icon: '💼',
-            desc_en: 'All accounts in USD/JPY with FBAR sync, target allocation, snapshots, vision-extraction from statements.',
-            desc_jp: '全口座を USD/JPY 表示。FBAR 連携・目標アロケーション・スナップショット・明細書からの画像抽出。' },
+            desc_en: 'All your accounts in one place, in dollars and yen.',
+            desc_jp: 'すべての口座をドルと円でまとめて表示。' },
           { id: 'net-worth', icon: '📈',
-            desc_en: 'Net worth chart over time, year-over-year comparison, annual review wizard, year-end report exports.',
-            desc_jp: '純資産推移グラフ・年次比較・年次レビューウィザード・年末レポート出力。' },
+            desc_en: 'How your total has changed over time, with a year-end report.',
+            desc_jp: '総資産の推移と年末レポート。' },
           { id: 'projections', icon: '🔮',
-            desc_en: 'Long-term financial planning with NIIT, IRMAA, state tax, Roth conversion ladder, scenarios.',
-            desc_jp: '長期財務計画:NIIT・IRMAA・州税・Roth 転換ラダー・シナリオ。' },
+            desc_en: 'Will your money last? Year by year, with US and Japanese tax.',
+            desc_jp: '資金はいつまでもつか。日米の税金を含めて年ごとに試算します。' },
           { id: 'fx-banking', icon: '💱',
-            desc_en: 'Transfer cost calculator, platform comparison, rate alerts, FBAR threshold awareness.',
-            desc_jp: '送金コスト計算機・プラットフォーム比較・レートアラート・FBAR 閾値の認識。' },
+            desc_en: 'What it costs to move money between dollars and yen, and which service is cheapest.',
+            desc_jp: 'ドルと円の送金コストと、安いサービスの比較。' },
           { id: 'decumulation', icon: '🌅',
-            desc_en: 'Retirement: SS claiming strategy, JP pensions, withdrawal sequence (JP-resident-aware), RMD planning.',
-            desc_jp: '退職後:SS 受給戦略・JP 年金・取崩し順序(日本居住考慮)・RMD 計画。' },
+            desc_en: 'When to take Social Security, Japanese pensions and retirement money.',
+            desc_jp: '社会保障・日本の年金・退職資金をいつ受け取るか。' },
         ],
       },
       {
@@ -347,17 +352,17 @@
         label_jp: '家族・ライフイベント',
         modules: [
           { id: 'family', icon: '👨‍👩‍👧',
-            desc_en: 'Spouse + kids roster, 国籍選択 deadlines, education savings, gift log, US citizenship renunciation planning.',
-            desc_jp: '配偶者・子の構成、国籍選択期限、教育費貯蓄、贈与記録、米国市民権放棄計画。' },
+            desc_en: 'Your spouse and children: nationality choice, passports, school savings and gifts.',
+            desc_jp: '配偶者と子ども。国籍選択・パスポート・教育資金・贈与の記録。' },
           { id: 'estate', icon: '🪦',
-            desc_en: 'Cross-border succession: 法定相続人, JP 相続税 estimate, beneficiary review, dual-will strategy, Letter of Instruction.',
-            desc_jp: '国境を越える承継:法定相続人・相続税試算・受取人レビュー・デュアル遺言戦略・遺言補足書。' },
+            desc_en: 'Who inherits, what tax Japan may charge, and a letter for your family.',
+            desc_jp: '相続人は誰か、日本の相続税の目安、家族への手紙。' },
           { id: 'healthcare', icon: '🏥',
-            desc_en: 'NHI / TRICARE / Medicare / 介護保険 / private intl insurance + end-of-life preferences.',
-            desc_jp: 'NHI・TRICARE・Medicare・介護保険・民間海外保険、および終末期希望。' },
+            desc_en: 'Your health cover in Japan and the US, and what it costs each month.',
+            desc_jp: '日本と米国の医療保険と毎月の費用。' },
           { id: 'health-tracker', icon: '🩺',
-            desc_en: 'Exam results, lab values over time, medications, care plan, dental log, preventive screenings. AI vision import for lab PDFs.',
-            desc_jp: '受診結果・経時的な検査値・服薬・ケアプラン・歯科記録・予防検診。検査 PDF からの AI 画像取込対応。' },
+            desc_en: 'Test results, medicines, dental work and check-ups. Claude can read lab PDFs.',
+            desc_jp: '検査結果・薬・歯科・健診の記録。検査 PDF は Claude が読み取れます。' },
         ],
       },
       {
@@ -366,17 +371,17 @@
         label_jp: 'ステータス別',
         modules: [
           { id: 'sofa-roth', icon: '🪖',
-            desc_en: 'Pre-住民票 sequencing for Roth conversions + capital gains during the SOFA window.',
-            desc_jp: '住民票登録前の Roth 転換・キャピタルゲイン実現の順序計画。' },
+            desc_en: 'Plan Roth conversions and sales before your SOFA status ends.',
+            desc_jp: 'SOFA ステータスが終わる前の Roth 転換と売却の計画。' },
           { id: 'veteran', icon: '🎖',
-            desc_en: 'Status-aware VA benefits: GI Bill, TRICARE, FMP, SBP, disability rating, deep-dive guides per status.',
-            desc_jp: 'ステータス別 VA 給付:GI Bill・TRICARE・FMP・SBP・障害認定・状況別詳細ガイド。' },
+            desc_en: 'VA benefits, TRICARE and GI Bill, with the deadlines that matter.',
+            desc_jp: 'VA 給付・TRICARE・GI Bill と大事な期限。' },
           { id: 'resident', icon: '🏘',
-            desc_en: 'Long-term JP resident: 永住権 tracker, 確定申告 prep, Furusato Nozei, mortgage credit, NHI.',
-            desc_jp: '長期日本居住者:永住権・確定申告準備・ふるさと納税・住宅ローン控除・NHI。' },
+            desc_en: 'Permanent residency, Japanese tax returns, furusato nozei and health insurance.',
+            desc_jp: '永住権・確定申告・ふるさと納税・健康保険。' },
           { id: 'property', icon: '🏠',
-            desc_en: 'JP + US property holdings with cross-border tax math: 固定資産税, §121 exclusion, depreciation recapture.',
-            desc_jp: 'JP + US 不動産保有と国境を越える税務:固定資産税・§121 控除・減価償却の戻し入れ。' },
+            desc_en: 'Homes in Japan and the US, and the tax when you own, rent or sell.',
+            desc_jp: '日米の不動産と、保有・賃貸・売却時の税金。' },
         ],
       },
       {
@@ -385,17 +390,17 @@
         label_jp: 'AI・ツール',
         modules: [
           { id: 'ask-taigan', icon: '💬',
-            desc_en: 'AI assistant that knows your full Taigan Bridge state. Ask anything specific to YOUR situation.',
-            desc_jp: 'Taigan Bridge の全状態を把握する AI アシスタント。あなたの状況に特化した質問を。' },
+            desc_en: 'Ask Claude a question about your own situation.',
+            desc_jp: 'ご自身の状況について Claude に質問できます。' },
           { id: 'consultations', icon: '👔',
-            desc_en: 'Track CPAs, 税理士, lawyers, immigration attorneys engaged. Per-consultation log + follow-up reminders.',
-            desc_jp: 'CPA・税理士・弁護士・移民専門家の追跡。相談履歴と follow-up リマインダー。' },
+            desc_en: 'Your accountants and lawyers, what they said, and what to follow up.',
+            desc_jp: '税理士や弁護士との相談内容と、次にやること。' },
           { id: 'sharing-backup', icon: '🤝',
-            desc_en: 'Generate shareable HTML for spouse, advisor-only JSON for CPA, "if you\'re reading this" survivor mode, full state backup.',
-            desc_jp: '配偶者用 HTML・CPA 用 JSON・遺族向け「これを読んでいる方へ」モード・全状態バックアップを生成。' },
+            desc_en: 'Back up your data, or make a copy for your spouse, accountant or family.',
+            desc_jp: 'データのバックアップと、配偶者・税理士・家族に渡すコピーの作成。' },
           { id: 'contacts', icon: '📇',
-            desc_en: 'Unified address book auto-pulled from every module — banks, doctors, insurance, family, plus VA / Embassy / IRS built-ins. AI enhance fills missing info.',
-            desc_jp: '全モジュールから自動収集する統合連絡先 — 銀行・医師・保険・家族 + VA・大使館・IRS の組込連絡先。AI 補完で不足情報を充填。' },
+            desc_en: 'Banks, doctors, insurers and embassies from all your tools in one list.',
+            desc_jp: '銀行・医師・保険・大使館などの連絡先を一覧に。' },
         ],
       },
     ];
@@ -492,8 +497,8 @@
         el('h1', null, titleText),
         el('p', { class: 'tb-wizard-help' },
           lang === 'ja'
-            ? 'モジュールはカテゴリーで整理されています。下のスクロールで全体像を、または「⚙ ダッシュボードをカスタマイズ」で表示・非表示を切替。'
-            : 'Modules are organized by category. Scroll down for the full picture, or use "⚙ Customize dashboard" to show/hide individual modules.',
+            ? 'まず「やること」を確認し、必要なツールを開いてください。使わないツールは、一番下の「ダッシュボードをカスタマイズ」で隠せます。'
+            : 'Start with what needs doing, then open the tool you need. You can hide tools you don\'t use with "Customize dashboard" at the bottom.',
         ),
       );
       host.appendChild(header);
@@ -885,9 +890,38 @@
              'Released <span data-build-date></span></p>';
     }
 
-    function navigate(view) {
+    // Where the dashboard was scrolled to, so going back returns there.
+    let currentView = null;
+    let dashboardTop = 0;
+
+    function navigate(view, opts) {
       const host = document.getElementById('tb-view');
       host.className = '';
+      const changed = view !== currentView;
+      if (changed && currentView === 'dashboard') dashboardTop = window.scrollY;
+      renderView(view, host);
+      if (!changed) return;
+      const first = currentView === null;
+      currentView = view;
+      closeMenu();
+      document.getElementById('tb-jp-tooltip').classList.remove('is-visible');
+      TB.shell.refresh(view);
+      window.scrollTo(0, view === 'dashboard' ? dashboardTop : 0);
+      // Lets the phone's Back button go back a page instead of leaving the app.
+      if (opts && opts.fromHistory) return;
+      try {
+        history[first ? 'replaceState' : 'pushState']({ tbView: view }, '', '#' + view);
+      } catch (e) { /* some file:// setups refuse; Back then leaves the app, as before */ }
+    }
+
+    function closeMenu() {
+      const more = document.getElementById('tb-nav-more');
+      const btn = document.getElementById('tb-menu-button');
+      if (more) more.classList.remove('is-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function renderView(view, host) {
 
       // Highlight the matching nav button if it's a top-level view.
       document.querySelectorAll('#tb-nav [data-view]').forEach((b) => {
@@ -914,7 +948,10 @@
     function startOnboarding(opts) {
       const host = document.getElementById('tb-view');
       host.className = '';
+      currentView = 'onboarding';
       TB.onboarding.start(host, opts || {});
+      TB.shell.refresh(null);
+      window.scrollTo(0, 0);
     }
 
     function init() {
@@ -922,6 +959,32 @@
       document.querySelectorAll('#tb-nav [data-view]').forEach((btn) => {
         btn.addEventListener('click', () => navigate(btn.dataset.view));
       });
+      const goHome = () => { if (TB.state.get('onboarding.complete')) navigate('dashboard'); };
+      TB.shell.setHome(goHome);
+      document.querySelector('.tb-brand').addEventListener('click', (e) => { e.preventDefault(); goHome(); });
+      const menuBtn = document.getElementById('tb-menu-button');
+      menuBtn.addEventListener('click', () => {
+        const open = document.getElementById('tb-nav-more').classList.toggle('is-open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', (e) => { if (!e.target.closest('#tb-nav')) closeMenu(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+      window.addEventListener('popstate', (e) => {
+        const view = e.state && e.state.tbView;
+        if (!view || !TB.state.get('onboarding.complete')) return;
+        // An open window closes first; the page behind it stays.
+        const open = document.querySelector('#tb-modal-root .tb-modal-backdrop');
+        if (open) {
+          open.click();
+          try { history.pushState({ tbView: currentView }, '', '#' + currentView); } catch (_) { /* see navigate() */ }
+          return;
+        }
+        navigate(view, { fromHistory: true });
+      });
+      // navigate() puts the page where it should be; the browser must not.
+      try { history.scrollRestoration = 'manual'; } catch (e) { /* older browsers */ }
+      window.addEventListener('scroll', () => document.getElementById('tb-jp-tooltip').classList.remove('is-visible'), { passive: true });
+      TB.shell.rollAges();
 
       // Hydrate all <span data-ui-icon="..."> slots in the header with
       // their SVG icons from TB.icons. Each toggle button below uses
@@ -1133,6 +1196,8 @@
         requestAnimationFrame(() => {
           TB.utils.annotateJpTerms(viewHost);
           if (TB.glossary && TB.glossary.annotate) TB.glossary.annotate(viewHost);
+          TB.shell.labelInputs(viewHost);
+          TB.shell.refresh(currentView === 'onboarding' ? null : currentView);
           _annotPending = false;
         });
       }).observe(viewHost, { childList: true, subtree: true, characterData: false, attributes: false });

@@ -13,23 +13,23 @@
   // a future Treasury / BoJ live-fetch will replace these. Source as
   // of asOf is approximate mid-2026 published rates.
   const FX_FALLBACK = {
-    asOf: '2026-05-01',
-    USDJPY: 152.0,
-    JPYUSD: 1 / 152.0,
+    asOf: '2026-09-30', // US Treasury rates of exchange
+    USDJPY: 157.09,
+    JPYUSD: 1 / 157.09,
     // Major-currency table: amount-per-USD. toUsd() divides native by
     // these to compute USD. Add new currencies here as they come up.
     perUsd: {
       USD: 1.0,
-      JPY: 152.0,
-      EUR: 0.92,
-      GBP: 0.79,
-      AUD: 1.51,
-      CAD: 1.37,
-      CHF: 0.88,
-      KRW: 1370,
-      CNY: 7.20,
-      HKD: 7.81,
-      SGD: 1.34,
+      JPY: 157.09,
+      EUR: 0.881,
+      GBP: 0.752,
+      AUD: 1.435,
+      CAD: 1.418,
+      CHF: 0.835,
+      KRW: 1355.01,
+      CNY: 6.705,
+      HKD: 7.846,
+      SGD: 1.277,
     },
     source: 'hardcoded',
   };

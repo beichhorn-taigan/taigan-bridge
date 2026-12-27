@@ -69,6 +69,9 @@ p.tb-card-meta {
 }
 
 .tb-btn:hover { background: var(--tb-navy-soft); }
+/* The dark theme's blue is light, so its buttons need dark text. */
+:where([data-theme="dark"]) .tb-btn { --fg: #10151D; }
+:where([data-theme="dark"]) .tb-btn:hover { background: #8DB5E2; }
 .tb-btn:active { transform: translateY(1px); }
 .tb-btn:focus-visible { outline: 2px solid var(--tb-navy); outline-offset: 2px; }
 .tb-btn[disabled] { opacity: 0.5; cursor: not-allowed; }
@@ -79,7 +82,7 @@ p.tb-card-meta {
   border-color: var(--tb-border);
 }
 .tb-btn--secondary:hover {
-  --bg: var(--tb-bg);
+  background: var(--tb-bg);
   border-color: var(--tb-text-soft);
 }
 
@@ -93,7 +96,7 @@ p.tb-card-meta {
   --bg: var(--tb-error);
   --fg: #fff;
 }
-.tb-btn--danger:hover { filter: brightness(0.92); }
+.tb-btn--danger:hover { background: var(--tb-error); filter: brightness(0.92); }
 
 .tb-btn-row {
   display: flex;

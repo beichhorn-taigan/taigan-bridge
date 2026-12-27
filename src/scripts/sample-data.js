@@ -2149,7 +2149,7 @@
   }
   function defaultSettings() {
     return {
-      apiKey: '', model: 'claude-sonnet-4-6', language: 'en',
+      apiKey: '', model: 'claude-sonnet-5-6', language: 'en',
       lastExportAt: null, disclaimer_acks: {},
       module_customizations: {}, dashboard_modules: {},
       usage: {

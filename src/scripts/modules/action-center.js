@@ -29,6 +29,8 @@
   TB.i18n = TB.i18n || {};
   if (typeof TB.i18n.extend === 'function') {
     TB.i18n.extend('en', {
+      'ac.fbarFilingDeadline.title.start':       'Start your {{year}} FBAR (due {{aprDeadline}})',
+      'ac.fbarFilingDeadline.body.start':        'Your foreign accounts add up to more than $10,000 now, so you probably need to file for {{year}}. Look up the highest balance each account reached in {{year}} and enter it in the FBAR Tracker.',
       'ac.fbarFilingDeadline.title.overdue':     'FBAR for {{year}} is overdue (extension expired {{octDeadline}})',
       'ac.fbarFilingDeadline.title.extended':    'FBAR for {{year}} due {{octDeadline}} (auto-extension)',
       'ac.fbarFilingDeadline.title.upcoming':    'FBAR for {{year}} due {{aprDeadline}}',
@@ -43,10 +45,6 @@
       'ac.assetsStaleBalances.title.many':       '{{count}} account balances are stale (>120 days)',
       'ac.assetsStaleBalances.body':              'Refresh: {{names}}{{overflow}}. Stale balances make every projection scenario worse.',
 
-      'ac.assetsSnapshotDue.first.title':        'Take your first portfolio snapshot',
-      'ac.assetsSnapshotDue.first.body':          'Snapshots freeze your portfolio state at a point in time. Useful before any major change AND for year-over-year tracking.',
-      'ac.assetsSnapshotDue.overdue.title':       'Take a portfolio snapshot (last was {{age}} days ago)',
-      'ac.assetsSnapshotDue.overdue.body':        'Your last snapshot was {{date}}. Snapshots are how you track year-over-year growth.',
 
       'ac.assetsCloseDateApproaching.title':      '{{name}} closes in {{days}} days',
       'ac.assetsCloseDateApproaching.body':       'Account "{{name}}" has a close_date of {{closeDate}}{{transferNote}}. Confirm bank instructions and that the transfer target is set up.',
@@ -76,11 +74,11 @@
       'ac.projRmdYear.approaching.body':            'Roth conversions in your low-income years before RMDs start reduce future RMDs (and the tax burden they create). Use the conversion ladder in Projections → Tax Strategy to plan.',
 
       'ac.projCatchupTransitions.at50.title':       'You qualify for 50+ catch-up contributions next year',
-      'ac.projCatchupTransitions.at50.body':        'Standard catch-up adds $7,500/yr to 401(k)/403(b)/TSP and $1,000/yr to IRA. Adjust your payroll deferral % at the new year.',
+      'ac.projCatchupTransitions.at50.body':        'You can add extra money to your 401(k), 403(b) or TSP ($8,500 in 2027) and your IRA ($1,100). Change your payroll percentage at the new year.',
       'ac.projCatchupTransitions.at60.title':       'SECURE 2.0 enhanced catch-up at age 60-63 starts next year',
-      'ac.projCatchupTransitions.at60.body':        'Extra $11,250/yr to 401(k)/403(b)/TSP (vs the standard $7,500). Adjust your deferral % to capture the bigger window before it reverts to standard at 64.',
-      'ac.projCatchupTransitions.at64.title':       'Enhanced catch-up reverts to standard $7,500 next year (age 64)',
-      'ac.projCatchupTransitions.at64.body':        'Last year of the SECURE 2.0 enhanced ($11,250) catch-up. Max it now while it\'s available.',
+      'ac.projCatchupTransitions.at60.body':        'The extra amount for your 401(k), 403(b) or TSP goes up ($11,750 instead of $8,500 in 2027). Raise your payroll percentage to use it before it drops back at 64.',
+      'ac.projCatchupTransitions.at64.title':       'Your bigger catch-up limit ends this year (you turn 64 next year)',
+      'ac.projCatchupTransitions.at64.body':        'Next year the extra amount drops back to the regular catch-up. Use the bigger limit ($11,250 in 2026, $11,750 in 2027) while you can.',
 
       'ac.sofaPendingSteps.title.one':              '1 critical/high SOFA action still open',
       'ac.sofaPendingSteps.title.many':             '{{count}} critical/high SOFA actions still open',
@@ -121,6 +119,8 @@
       'ac.ics.decum.description.approxSuffix':          ' (Approximate — based on current_age={{age}} from Projections inputs.)',
     });
     TB.i18n.extend('ja', {
+      'ac.fbarFilingDeadline.title.start':       '{{year}}年分の FBAR の準備を始めましょう(期限 {{aprDeadline}})',
+      'ac.fbarFilingDeadline.body.start':        '海外口座の合計が現在 $10,000 を超えているため、{{year}}年分の提出が必要になる可能性が高いです。各口座の{{year}}年中の最高残高を調べ、FBAR トラッカーに入力してください。',
       'ac.fbarFilingDeadline.title.overdue':     '{{year}}年分の FBAR が期限超過です(延長期限 {{octDeadline}} を経過)',
       'ac.fbarFilingDeadline.title.extended':    '{{year}}年分の FBAR は {{octDeadline}} が期限(自動延長)',
       'ac.fbarFilingDeadline.title.upcoming':    '{{year}}年分の FBAR は {{aprDeadline}} が期限',
@@ -135,10 +135,6 @@
       'ac.assetsStaleBalances.title.many':       '口座残高 {{count}} 件が古いままです(120日超)',
       'ac.assetsStaleBalances.body':              '更新対象:{{names}}{{overflow}}。残高が古いままだと、すべての試算シナリオが実態より悪化します。',
 
-      'ac.assetsSnapshotDue.first.title':        '最初のポートフォリオ・スナップショットを取得しましょう',
-      'ac.assetsSnapshotDue.first.body':          'スナップショットはある時点のポートフォリオ状態を固定記録します。大きな変更の前や、年次の推移確認に有用です。',
-      'ac.assetsSnapshotDue.overdue.title':       'ポートフォリオ・スナップショットを取得しましょう(前回は{{age}}日前)',
-      'ac.assetsSnapshotDue.overdue.body':        '前回のスナップショットは {{date}} でした。スナップショットは年次の資産推移を追跡する手段です。',
 
       'ac.assetsCloseDateApproaching.title':      '{{name}} はあと {{days}} 日で解約されます',
       'ac.assetsCloseDateApproaching.body':       '口座「{{name}}」の close_date(解約日)は {{closeDate}} です{{transferNote}}。振込先の設定と銀行側の手続きを確認してください。',
@@ -168,11 +164,11 @@
       'ac.projRmdYear.approaching.body':            'RMD 開始前の低所得の期間に Roth コンバージョンを行うと、将来の RMD(とそれに伴う税負担)を減らせます。Projections → Tax Strategy のコンバージョン・ラダーで計画してください。',
 
       'ac.projCatchupTransitions.at50.title':       '来年から50歳以上のキャッチアップ拠出の対象になります',
-      'ac.projCatchupTransitions.at50.body':        '通常のキャッチアップ拠出は 401(k)/403(b)/TSP に年$7,500、IRA に年$1,000 追加できます。年が変わるタイミングで給与天引き率を調整してください。',
+      'ac.projCatchupTransitions.at50.body':        '通常のキャッチアップ拠出は 401(k)/403(b)/TSP に $8,500(2027年)、IRA に $1,100 を追加できます。年が変わるタイミングで給与天引き率を調整してください。',
       'ac.projCatchupTransitions.at60.title':       '来年から60-63歳向け SECURE 2.0 拡大キャッチアップが始まります',
-      'ac.projCatchupTransitions.at60.body':        '401(k)/403(b)/TSP への追加額は通常の$7,500に代えて$11,250になります。64歳で通常額に戻る前に、この拡大枠を活用できるよう天引き率を調整してください。',
-      'ac.projCatchupTransitions.at64.title':       '来年、拡大キャッチアップが通常の$7,500に戻ります(64歳)',
-      'ac.projCatchupTransitions.at64.body':        'SECURE 2.0 拡大キャッチアップ($11,250)が使える最後の年です。使えるうちに上限まで拠出しましょう。',
+      'ac.projCatchupTransitions.at60.body':        '401(k)/403(b)/TSP への追加額が $8,500 から $11,750 に増えます(2027年)。64歳で通常額に戻る前に、この拡大枠を活用できるよう天引き率を調整してください。',
+      'ac.projCatchupTransitions.at64.title':       '拡大キャッチアップは今年が最後です(来年64歳)',
+      'ac.projCatchupTransitions.at64.body':        '来年は通常の追加枠に戻ります。拡大枠は2026年 $11,250、2027年 $11,750 です。使えるうちに上限まで拠出しましょう。',
 
       'ac.sofaPendingSteps.title.one':              '重要度の高い SOFA アクションが 1 件、未対応です',
       'ac.sofaPendingSteps.title.many':             '重要度の高い SOFA アクションが {{count}} 件、未対応です',
@@ -253,25 +249,6 @@
   }
   function fmtUSD(v) { return TB.utils.formatUSD(v, { maximumFractionDigits: 0 }); }
 
-  // `projections.inputs.current_age` is a static number the user typed
-  // into the Inputs tab — projections.js never stamps a capture year
-  // (the once-planned `projections.startYear` field is dead: nothing
-  // ever wrote it, per schema.js's canonical-names note), so without
-  // this helper current_age would be frozen forever at whatever value
-  // was last saved. We approximate elapsed real-world years using
-  // `onboarding.completedAt` (an ISO timestamp state.js always records
-  // when onboarding finishes) as a stand-in for "when this age was
-  // roughly true." Not exact if the user edits current_age later
-  // without re-running onboarding, but far better than a hardcoded 0.
-  function yearsSinceOnboarding() {
-    const completedAt = TB.state.get('onboarding.completedAt');
-    if (!completedAt) return 0;
-    const then = new Date(completedAt);
-    if (isNaN(then.getTime())) return 0;
-    const years = (new Date() - then) / (365.25 * 86400000);
-    return Math.max(0, Math.floor(years));
-  }
-
   // Look up a module's own display label from the module registry
   // (TB.modules[id], same pattern used by profile.js's track→module
   // links). This avoids the old pattern of guessing at i18n keys like
@@ -292,10 +269,6 @@
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth() + 1;
-    const balances = TB.state.get('fbar.yearly_balances') || [];
-    const lastYearAccts = balances.filter((b) => Number(b.year) === year - 1);
-    if (lastYearAccts.length === 0) return out;
-
     // Has any account been "filed" for last year already? This is the
     // ONLY thing allowed to suppress this reminder — it must stay alive
     // through the automatic Oct 15 extension and indefinitely afterward
@@ -305,21 +278,41 @@
     const filedLastYear = filings.some((f) => Number(f.year) === year - 1);
     if (filedLastYear) return out; // good, dismiss
 
+    // Does anyone need to file for last year? Balances already entered
+    // decide it. If they are missing (every January), fall back to what the
+    // foreign accounts hold now, and ask for the balances instead.
+    const statuses = (TB.fbar && TB.fbar.thresholdStatus)
+      ? (TB.state.get('fbar.filers') || []).filter((f) => f.isUSPerson)
+          .map((f) => TB.fbar.thresholdStatus(f.id, year - 1).status)
+      : [];
+    const mustFile = statuses.indexOf('at_or_over') !== -1;
+    if (!mustFile) {
+      if (statuses.length && statuses.every((s) => s === 'under')) return out;
+      const agg = (TB.fxBanking && TB.fxBanking.computeForeignAggregateUsd)
+        ? TB.fxBanking.computeForeignAggregateUsd().usd : 0;
+      if (!(agg > 10000)) return out;
+    }
+
     const aprDeadline = year + '-04-15';
     const octDeadline = year + '-10-15';
-    const pastApril = month > 4;
+    const pastApril = daysUntil(aprDeadline) < 0;
     const pastOctober = daysUntil(octDeadline) < 0;
     const deadline = pastApril ? octDeadline : aprDeadline;
     const urgency = pastOctober ? 'critical'
       : pastApril ? (daysUntil(octDeadline) <= 30 ? 'critical' : 'high')
       : (month >= 3 ? 'critical' : 'high');
     const filedYear = year - 1;
-    const title = pastOctober
+    const start = !mustFile && !pastApril;
+    const title = start
+      ? t('ac.fbarFilingDeadline.title.start', { year: filedYear, aprDeadline })
+      : pastOctober
       ? t('ac.fbarFilingDeadline.title.overdue', { year: filedYear, octDeadline })
       : pastApril
         ? t('ac.fbarFilingDeadline.title.extended', { year: filedYear, octDeadline })
         : t('ac.fbarFilingDeadline.title.upcoming', { year: filedYear, aprDeadline });
-    const body = pastOctober
+    const body = start
+      ? t('ac.fbarFilingDeadline.body.start', { year: filedYear })
+      : pastOctober
       ? t('ac.fbarFilingDeadline.body.overdue', { year: filedYear, octDeadline })
       : pastApril
         ? t('ac.fbarFilingDeadline.body.extended', { year: filedYear, octDeadline })
@@ -386,36 +379,6 @@
       body: t('ac.assetsStaleBalances.body', { names, overflow }),
       module: 'assets', snoozable: true,
     });
-    return out;
-  }
-
-  function genAssetsSnapshotDue() {
-    const t = TB.i18n.t;
-    const out = [];
-    const snaps = TB.state.get('assets.snapshots') || [];
-    const accts = (TB.state.get('assets.accounts') || []).filter((a) => a.active);
-    if (accts.length === 0) return out;
-    if (snaps.length === 0) {
-      out.push({
-        id: 'assets_first_snapshot',
-        group: 'assets', urgency: 'low', icon: '📸',
-        title: t('ac.assetsSnapshotDue.first.title'),
-        body: t('ac.assetsSnapshotDue.first.body'),
-        module: 'assets', snoozable: true,
-      });
-      return out;
-    }
-    const last = snaps[snaps.length - 1];
-    const age = Math.round((new Date() - new Date(last.taken_at)) / 86400000);
-    if (age > 180) {
-      out.push({
-        id: 'assets_snapshot_' + last.id,
-        group: 'assets', urgency: 'low', icon: '📸',
-        title: t('ac.assetsSnapshotDue.overdue.title', { age }),
-        body: t('ac.assetsSnapshotDue.overdue.body', { date: last.taken_at.slice(0, 10) }),
-        module: 'assets', snoozable: true,
-      });
-    }
     return out;
   }
 
@@ -496,7 +459,7 @@
     const today = new Date();
     const month = today.getMonth() + 1; // 1-12
     const startYear = today.getFullYear();
-    const ageNow = (inputs.current_age || 0) + yearsSinceOnboarding();
+    const ageNow = (inputs.current_age || 0);
     if (ageNow < (inputs.retire_age || 65)) return out;
 
     // Quarterly estimated tax months: Apr (Q1), Jun (Q2), Sep (Q3), Jan (Q4-prev).
@@ -550,7 +513,7 @@
     const t = TB.i18n.t;
     const out = [];
     const inputs = TB.state.get('projections.inputs') || {};
-    const age = (inputs.current_age || 0) + yearsSinceOnboarding();
+    const age = (inputs.current_age || 0);
     const ssAge = inputs.ss_start_age || 70;
     // Fire when within 2 years of selected SS start age (decision window)
     const yearsToSs = ssAge - age;
@@ -569,7 +532,7 @@
     const t = TB.i18n.t;
     const out = [];
     const inputs = TB.state.get('projections.inputs') || {};
-    const age = (inputs.current_age || 0) + yearsSinceOnboarding();
+    const age = (inputs.current_age || 0);
     const rmdAge = TB.taxRules.rmdStartAge(age);
     if (age < rmdAge - 3 || age > rmdAge) return out;
     if (age >= rmdAge) {
@@ -596,7 +559,7 @@
     const t = TB.i18n.t;
     const out = [];
     const inputs = TB.state.get('projections.inputs') || {};
-    const age = (inputs.current_age || 0) + yearsSinceOnboarding();
+    const age = (inputs.current_age || 0);
     if (age === 49) {
       out.push({
         id: 'proj_catchup_50',
@@ -676,7 +639,6 @@
     genFbarFilingDeadline,
     genFbarTreasuryStale,
     genAssetsStaleBalances,
-    genAssetsSnapshotDue,
     genAssetsCloseDateApproaching,
     genAssetsNoBeneficiary,
     genAssetsFxStale,

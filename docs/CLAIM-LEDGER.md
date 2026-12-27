@@ -69,6 +69,8 @@ Live values are auto-fetched from the Fiscal Data API; the figures below are the
 | 21 | RMD start age | 73 (SECURE 2.0, since 2023); rises to 75 for those turning 73 after 2032; first RMD deferrable to Apr 1 following year | T1 | https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs | 2026-06-07 | 2033-01-01 | Semi-stable | — |
 | 22 | WEP/GPO | Repealed — Social Security Fairness Act, signed 2025-01-05, applies to benefits payable Jan 2024+ | T1 | https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html | 2026-06-07 | stable | Stable | App handles correctly |
 | 23 | PFIC framing | Japanese 投資信託 are *generally treated as* PFICs (practitioner consensus under IRC §1297; Form 8621) — keep framed as analysis, no official IRS designation exists | T2 | https://www.irs.gov/instructions/i8621 (mechanics only) | 2026-06-07 | stable | Stable | Highest tier available; do not state as official designation |
+| 23a | 401(k)/TSP limits, by year | 2026: $24,500, catch-up $8,000, ages 60–63 $11,250. **2027: $25,500, $8,500, $11,750.** Catch-up must be Roth when wages from that employer the year before were over $150,000 (2026) / $155,000 (2027) | T1 | https://www.irs.gov/pub/irs-drop/n-26-66.pdf | 2026-12-27 | 2027-11-30 | Volatile | `LIMITS_401K` in projections.js |
+| 23b | HSA limits | **$4,500 self, $9,000 family (2027)** | T1 | https://www.irs.gov/pub/irs-drop/rp-26-24.pdf | 2026-12-27 | 2027-06-30 | Volatile | glossary.js |
 
 ### US healthcare & veteran benefits
 
@@ -77,6 +79,10 @@ Live values are auto-fetched from the Fiscal Data API; the figures below are the
 | 24 | Part B standard premium | **$209.40/month (2027, CMS fact sheet 2026-11-17, read 2026-12-27; surcharge tiers from the same page are `IRMAA_TIERS_*` in projections.js)**; **$202.90/month (2026)**; $185.00 (2025); IRMAA surcharges on top by MAGI | T1 | https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles | 2026-06-07 | 2026-11-30 | Variable | `TB.constants.PART_B_PREMIUM_MONTHLY`. CMS announces each November — v1.0.0 shipped $175+/$185+ (see Rejected R5), fixed v1.0.1 |
 | 25 | Medicare abroad | Medicare generally does not cover care outside the US (narrow exceptions); Part B premiums continue if enrolled | T1 | https://www.medicare.gov/coverage/travel-outside-the-u.s. | 2026-06-07 | stable | Stable | App states correctly |
 | 26 | VGLI window | Apply within 1 year + 120 days (485 days) of separation; within 240 days no proof of good health required | T1 | https://www.va.gov/life-insurance/options-eligibility/vgli/ | 2026-06-07 | 2027-06-07 | Semi-stable | App's 485-day figure correct |
+| 27a | VA disability, single veteran, from 2026-12-01 | 10% $186.92, 50% $1,173.68, 70% $1,873.55, 100% $4,080.37 a month | T1 | https://www.va.gov/disability/compensation-rates/veteran-rates/ | 2026-12-27 | 2027-12-01 | Volatile | veteran.js, glossary.js |
+| 27b | DIC, surviving spouse, from 2026-12-01 | $1,760.53 a month, plus $436.15 for each child under 18 | T1 | https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/survivor-rates/ | 2026-12-27 | 2027-12-01 | Volatile | glossary.js |
+| 27c | TRICARE Reserve Select premium, 2027 | $60.54 member, $307.48 family a month. Read in search results, not on the page itself | T1 | https://tricare.mil/FAQs/TRS/TRS_How_Much | 2026-12-27 | 2027-12-01 | Volatile | veteran.js |
+| 27d | Military food allowance (BAS), 2027 | About $487 enlisted, $335 officer a month. The Defense Department page refuses automated reading, so this rests on sites that quote it: **check by hand** | T3 | https://militarypay.defense.gov/pay/allowances/bas.aspx | 2026-12-27 | 2027-01-31 | Volatile | glossary.js |
 
 ### Japan — nationality, pension, tax, estate
 
@@ -167,6 +173,12 @@ Cross-checked the tool against the TaiganJP guides + their `watched-facts.yaml`.
   now matches the TaiganJP fbar-calculator's official 2025 table exactly. **IRMAA**
   glossary thresholds → 2026 ($109K single / $218K MFJ). **§877A** covered-expat
   avg-tax help strings $201K (2024) → $206K (2025), matching the family.js constant.
+
+### 2026-12-27 — new-year pass (v1.1.0)
+
+A pass over the yearly figures, not a full re-audit. Read again: the rows dated
+2026-12-26 and 2026-12-27. Not re-read: medical wording in the Health Tracker,
+and the property and National Health Insurance figures.
 
 ## Source notes
 

@@ -41,6 +41,7 @@
   function setInputField(field, value) {
     const i = getInputs();
     i[field] = value;
+    if (field === 'current_age') { i.age_year = new Date().getFullYear(); delete i.age_from; }
     TB.state.set('projections.inputs', i);
   }
   function getUiState() {
@@ -56,27 +57,34 @@
   // Compute engine — pure functions
   // ====================================================================
 
-  // 2024 IRS 401(k) elective deferral limit ($23,000), grown at a
-  // 2.5%/year inflation assumption. SECURE 2.0 catch-up structure:
-  //   • Age 50-59 / 64+ : +$7,500 (regular catch-up)
-  //   • Age 60-63       : +$11,250 (Section 109 enhanced — 150% of std)
-  //
-  // Returns a detail object so callers can show which tier applies
-  // and route catch-up dollars to the right wrapper (e.g., Section 603
-  // high-earner Roth requirement).
+  // IRS 401(k)/TSP limits by year, from the yearly IRS notices (2027:
+  // Notice 2026-66). Ages 60-63 get their own catch-up from 2025.
+  // roth_wages is the prior-year wage level above which catch-up money must
+  // be Roth; the rule starts in 2026. Add a row each November.
+  // Years after the last row grow it 2.5% a year.
+  const LIMITS_401K = {
+    2024: { base: 23000, catchUp: 7500, catchUp60: 7500 },
+    2025: { base: 23500, catchUp: 7500, catchUp60: 11250 },
+    2026: { base: 24500, catchUp: 8000, catchUp60: 11250, roth_wages: 150000 },
+    2027: { base: 25500, catchUp: 8500, catchUp60: 11750, roth_wages: 155000 },
+  };
+  const LIMITS_401K_LAST = Math.max(...Object.keys(LIMITS_401K).map(Number));
+  function limitsFor(year) {
+    const row = LIMITS_401K[Math.max(2024, Math.min(year, LIMITS_401K_LAST))];
+    return { row, inflation: Math.pow(1.025, Math.max(0, year - LIMITS_401K_LAST)) };
+  }
+
+  // Returns a detail object so callers can show which tier applies and route
+  // catch-up dollars to the right account.
   function irs401kLimitDetail(year, age, catchUpEnabled) {
-    const inflation = Math.pow(1.025, year - 2024);
-    const base = 23000 * inflation;
+    const { row, inflation } = limitsFor(year);
+    const base = row.base * inflation;
     let catchUp = 0;
     let catchUpKind = null; // null | 'standard50' | 'secure_60_63'
     if (catchUpEnabled && age >= 50) {
-      if (age >= 60 && age <= 63) {
-        catchUp = 11250 * inflation;
-        catchUpKind = 'secure_60_63';
-      } else {
-        catchUp = 7500 * inflation;
-        catchUpKind = 'standard50';
-      }
+      const enhanced = age >= 60 && age <= 63;
+      catchUp = (enhanced ? row.catchUp60 : row.catchUp) * inflation;
+      catchUpKind = enhanced ? 'secure_60_63' : 'standard50';
     }
     return { base, catchUp, total: base + catchUp, catchUpKind, inflation };
   }
@@ -86,18 +94,14 @@
     return irs401kLimitDetail(year, age, catchUpEnabled).total;
   }
 
-  // SECURE 2.0 Section 603 — starting 2026, catch-up contributions
-  // for "high earners" (prior-year FICA wages > $145K, indexed)
-  // MUST go into a Roth account. If the user is over the threshold,
-  // the engine routes the catch-up portion to the Roth 401(k) account
-  // (falling back to the Trad 401(k) only if no Roth 401(k) exists,
-  // and surfaces a warning in milestones). The base contribution
-  // continues to follow the user's chosen Trad/Roth split.
-  const SECTION_603_THRESHOLD_2024 = 145000;
+  // SECURE 2.0 Section 603: from 2026, catch-up money from anyone whose
+  // prior-year wages were over the limit must go into a Roth account. The
+  // engine sends it to the Roth 401(k), or to the Traditional one with a
+  // warning when there is no Roth 401(k).
   function section603HighEarner(year, priorYearSalary) {
     if (year < 2026) return false;
-    const inflation = Math.pow(1.025, year - 2024);
-    return priorYearSalary > SECTION_603_THRESHOLD_2024 * inflation;
+    const { row, inflation } = limitsFor(year);
+    return priorYearSalary > row.roth_wages * inflation;
   }
 
   // Find a Roth 401(k)-ish account for routing Section 603 catch-up.
@@ -110,16 +114,14 @@
 
   // ─── Phase 4 tax helpers: NIIT / IRMAA / state / SS COLA ──────────
 
-  // NIIT (Net Investment Income Tax) — 3.8% on net investment
-  // income above MAGI thresholds. Thresholds inflation-adjusted at
-  // the 2.5% baseline (in line with how IRS has historically moved
-  // them — actual indexing started 2024).
-  const NIIT_THRESHOLDS_2024 = {
+  // NIIT (Net Investment Income Tax): 3.8% on investment income above these
+  // income levels. They are fixed in the law (26 USC 1411(b)) and do NOT rise
+  // with inflation, so more people owe it every year.
+  const NIIT_THRESHOLDS = {
     single: 200000, mfs: 125000, mfj: 250000, hoh: 200000,
   };
-  function niitThreshold(filingStatus, year) {
-    const inflation = Math.pow(1.025, Math.max(0, year - 2024));
-    return (NIIT_THRESHOLDS_2024[filingStatus] || NIIT_THRESHOLDS_2024.mfj) * inflation;
+  function niitThreshold(filingStatus) {
+    return NIIT_THRESHOLDS[filingStatus] || NIIT_THRESHOLDS.mfj;
   }
 
   // Compute NIIT for a year given the investment income (LTCG +
@@ -128,7 +130,7 @@
   // below threshold.
   function computeNiit(investmentIncome, magi, filingStatus, year, enabled) {
     if (!enabled) return 0;
-    const threshold = niitThreshold(filingStatus, year);
+    const threshold = niitThreshold(filingStatus);
     if (magi <= threshold) return 0;
     const overage = magi - threshold;
     const taxableInvIncome = Math.min(investmentIncome, overage);
@@ -414,7 +416,7 @@
   //
   // Fact-check anchor: 2027 IRS brackets + standard deductions, from
   // Rev. Proc. 2026-35 (tables 1-4 and the standard-deduction table). Other
-  // years adjust at 2.5% (matching irs401kLimit + niitThreshold). Replace
+  // years adjust at 2.5% (matching irs401kLimit). Replace
   // the whole table together each autumn when the IRS publishes the next one.
 
   const US_BRACKETS_2027 = {
@@ -716,7 +718,7 @@
 
       // 2. Contributions + employer match (working years only).
       // SECURE 2.0 catch-up structure tracked separately so the UI
-      // can show "$7.5K (50+)" or "$11.25K (60-63)" inline.
+      // can show each amount inline.
       let empContrib = 0;
       let catchUpContrib = 0;
       let catchUpKind = null;
@@ -1144,6 +1146,7 @@
   function inputsEqual(a, b) {
     if (!a || !b) return a === b;
     const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    keys.delete('age_year'); keys.delete('age_from');
     for (const k of keys) {
       const va = a[k], vb = b[k];
       if (Array.isArray(va) && Array.isArray(vb)) {
@@ -1488,10 +1491,12 @@
       { id: 'tax_strategy',  label: t('proj.tab.tax_strategy') },
     ];
     const tabBar = el('div', {
+      class: 'tb-tabs',
       style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--tb-sp-2)', marginBottom: 'var(--tb-sp-3)' },
     },
       ...tabs.map((tab) => el('button', {
         class: 'tb-btn ' + (ui.active_tab === tab.id ? '' : 'tb-btn--secondary'),
+        'aria-pressed': String(ui.active_tab === tab.id),
         onclick: () => { setUiField('active_tab', tab.id); renderActiveTab(); render(host); },
       }, tab.label)),
     );
@@ -4101,6 +4106,8 @@
     irs401kLimit,
     irs401kLimitDetail,
     section603HighEarner,
+    niitThreshold,
+    irmaaSurcharge,
     computePenalty,
     ssBenefitMultiplier,
     blendGrowthRate,
