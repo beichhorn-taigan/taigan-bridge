@@ -37,11 +37,7 @@
     'fxb.genFbarThresholdApproaching.approaching.title':
       'FBAR threshold approaching — ${{aggregate}} of $10K',
     'fxb.genFbarThresholdApproaching.approaching.body':
-      'Your foreign account aggregate is within 25% of the $10K FBAR threshold. Crossing it (at any point during the year, even briefly) requires filing FinCEN 114 by April 15. Plan transfers carefully — open FX & Banking → FBAR threshold awareness for context.',
-    'fxb.genFbarThresholdApproaching.requiredUnfiled.title':
-      'FBAR required but not yet filed for {{year}}',
-    'fxb.genFbarThresholdApproaching.requiredUnfiled.body':
-      'Your foreign account aggregate (${{aggregate}}) exceeded the $10K FBAR threshold. FinCEN 114 due April 15 (auto-extended to October 15). File via the BSA E-Filing System (separate from your 1040). Penalties for non-filing: up to $16,536 per report (non-willful), or the greater of $165,353 or 50% of the balance (willful).',
+      'Your foreign account aggregate is within 25% of the $10K FBAR threshold. Crossing it (at any point during the year, even briefly) means filing FinCEN 114 by April 15 of the next year. Plan transfers carefully — open FX & Banking → FBAR threshold awareness for context.',
     'fxb.genRateAlertTriggered.title':
       'USD/JPY {{directionWord}} ¥{{threshold}} (now ¥{{current}})',
     'fxb.genRateAlertTriggered.dir.above': 'above',
@@ -58,11 +54,7 @@
     'fxb.genFbarThresholdApproaching.approaching.title':
       'FBAR 閾値接近 — ${{aggregate}} / $10K',
     'fxb.genFbarThresholdApproaching.approaching.body':
-      '外国口座総額が $10K FBAR 閾値の 25% 以内に接近しています。年間の任意の時点で(短時間でも)超過すると FinCEN 114 を 4月15日までに提出する必要があります。送金は計画的に — 詳細は FX・銀行 → FBAR 閾値の認識を開いてください。',
-    'fxb.genFbarThresholdApproaching.requiredUnfiled.title':
-      '{{year}} 年分の FBAR 提出義務が発生していますが未提出です',
-    'fxb.genFbarThresholdApproaching.requiredUnfiled.body':
-      '外国口座総額(${{aggregate}})が $10K FBAR 閾値を超過しました。FinCEN 114 は 4月15日期限(自動延長で10月15日)。BSA E-Filing System から提出してください(1040 とは別)。不申告罰則:非故意は1報告あたり最大 $16,536、故意は $165,353 または残高の 50% のいずれか高い方。',
+      '外国口座総額が $10K FBAR 閾値の 25% 以内に接近しています。年間の任意の時点で(短時間でも)超過すると FinCEN 114 を翌年4月15日までに提出する必要があります。送金は計画的に — 詳細は FX・銀行 → FBAR 閾値の認識を開いてください。',
     'fxb.genRateAlertTriggered.title':
       'USD/JPY が ¥{{threshold}} を{{directionWord}}(現在 ¥{{current}})',
     'fxb.genRateAlertTriggered.dir.above': '上回りました',
@@ -1807,9 +1799,6 @@
     const t = TB.i18n.t;
     const agg = computeForeignAggregateUsd();
     const status = fbarStatus(agg.usd);
-    const fbar = TB.state.get('fbar') || {};
-    const filings = Array.isArray(fbar.filing_history) ? fbar.filing_history : [];
-    const filedThisYear = filings.some((f) => f.year === agg.year);
 
     if (status.level === 'approaching') {
       out.push({
@@ -1823,19 +1812,9 @@
         body: t('fxb.genFbarThresholdApproaching.approaching.body'),
         module: 'fx-banking', snoozable: true,
       });
-    } else if (status.level === 'required' && !filedThisYear) {
-      out.push({
-        id: 'fx_fbar_required_unfiled_' + agg.year,
-        group: 'fx',
-        urgency: 'high',
-        icon: '🚨',
-        title: t('fxb.genFbarThresholdApproaching.requiredUnfiled.title', { year: agg.year }),
-        body: t('fxb.genFbarThresholdApproaching.requiredUnfiled.body', {
-          aggregate: Math.round(agg.usd).toLocaleString(),
-        }),
-        module: 'fx-banking', snoozable: false,
-      });
     }
+    // Over the limit is not an alert here: the report for this year is not
+    // due until next April, and the Action Center asks for it from January.
     return out;
   }
 

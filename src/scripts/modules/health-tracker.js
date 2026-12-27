@@ -3948,6 +3948,7 @@
     const lang = TB.i18n.getLang();
     const active = getUi().active_tab || 'dashboard';
     const bar = el('div', {
+      class: 'tb-tabs',
       style: {
         display: 'flex', flexWrap: 'wrap', gap: 'var(--tb-sp-2)',
         padding: 'var(--tb-sp-2) 0',
@@ -3960,6 +3961,7 @@
       bar.appendChild(el('button', {
         class: 'tb-btn ' + (isActive ? 'tb-btn--secondary' : 'tb-btn--ghost'),
         type: 'button',
+        'aria-pressed': String(isActive),
         style: {
           fontSize: 'var(--tb-fs-12)',
           fontWeight: isActive ? '600' : '400',

@@ -55,7 +55,7 @@ A single localStorage entry under the key `taigan-bridge-state`:
   family: { members: [...] },
   settings: {
     apiKey: "",                   // Claude API key, browser-only
-    model: "claude-sonnet-4-20250514",
+    model: "claude-sonnet-5-6",
     language: "en"|"ja",
     lastExportAt: iso|null,
   },

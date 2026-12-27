@@ -2,6 +2,53 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.1.0] — 2026-12-27 — Ready for 2027, and easier on a phone
+
+### Fixed
+
+- **The FBAR reminder** now looks at your own accounts and dates: it says to
+  start, or to finish, and stays quiet once the year is filed. A second alert
+  that said "not yet filed" no matter what is gone.
+- **Your age moves forward each new year** in Projections and Health, including
+  saved plans. Before, it stayed at the number first typed.
+- The 3.8% investment-income tax now uses the right limit for each filing status.
+- Backups made from Settings now count, so the backup reminder stops when it should.
+- Two reminders about required withdrawals, and two about a net-worth snapshot,
+  no longer show at the same time.
+- A piece of code text showed in Settings under the AI credit line.
+
+### Changed
+
+- **Phone layout:** one header row with a Menu button, tabs that slide, larger
+  buttons and inputs, and figures side by side instead of one long column.
+- **Every page** has a "← Dashboard" button. Long ones have "Jump to a section".
+- The phone's Back button goes to the last page instead of leaving the app, and
+  the dashboard returns to where you were.
+- Page introductions and dashboard cards are in plain words, in English and Japanese.
+- Dark theme buttons are easier to read. Form fields without a visible label
+  now have one for screen readers.
+
+### AI (your own key)
+
+- Uses Claude Opus 5.6, Sonnet 5.6 (default) and Haiku 5.5. A saved older choice
+  moves to the current one.
+- Requests no longer send a setting that newer models refuse.
+- Plain messages for a wrong key, no credit left, too many requests, and a
+  declined or cut-off answer.
+
+### Accuracy
+
+- 2027 figures: 401(k)/TSP $25,500, catch-up $8,500 (ages 60–63: $11,750),
+  the Roth catch-up wage limit $155,000, HSA $4,500/$9,000.
+- Current VA disability and survivor rates, TRICARE Reserve Select premiums,
+  military food allowance and exit-tax limits, replacing 2024 and 2025 ones.
+- The stored exchange rates are the Treasury's for September 30, 2026.
+
+### Tests
+
+- New `tools/test-new-year.js`: yearly limits, the FBAR reminder on several
+  dates, ages, and that nothing is sent when AI is off or declined.
+
 ## [1.0.6] — 2026-12-27 — Inheritance tax: who is taxed, and how much
 
 ### Fixed

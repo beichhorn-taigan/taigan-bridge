@@ -596,7 +596,18 @@
       if (answers.birth_year && /^\d{4}$/.test(String(answers.birth_year))) {
         const by = parseInt(answers.birth_year, 10);
         if (by > 1900 && by < 2100) {
-          ht.preferences.age = new Date().getFullYear() - by;
+          const year = new Date().getFullYear();
+          ht.preferences.age = year - by;
+          ht.preferences.age_year = year;
+          // Projections starts with an example age. Use the real one until
+          // the user types their own (which sets age_year).
+          const inputs = TB.state.get('projections.inputs');
+          if (inputs && (inputs.age_year == null || inputs.age_from === 'onboarding')) {
+            inputs.current_age = year - by;
+            inputs.age_year = year;
+            inputs.age_from = 'onboarding';
+            TB.state.set('projections.inputs', inputs);
+          }
         }
       }
       if (answers.biological_sex && !ht.preferences.sex) {

@@ -1369,7 +1369,8 @@
     const age = selfAge();
     if (age == null) return [];
     const rmdAge = TB.taxRules.rmdStartAge(age);
-    if (age < rmdAge - 5 || age > rmdAge) return [];
+    // From three years out the Action Center has its own RMD reminder.
+    if (age < rmdAge - 5 || age >= rmdAge - 3) return [];
     const r = getRmdPlanning();
     const activeSuffix = age >= rmdAge ? t('decum.genRmdApproaching.activeSuffix') : '';
     return [{

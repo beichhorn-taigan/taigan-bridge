@@ -1095,7 +1095,8 @@
 
   function lastBackupAt() {
     const log = (TB.state.get('sharing') || {}).shares_log || [];
-    let latest = null;
+    // A full export from Settings is a backup too.
+    let latest = TB.state.get('settings.lastExportAt') || null;
     for (const entry of log) {
       if (entry.type !== 'backup' || !entry.generated_at) continue;
       if (!latest || entry.generated_at > latest) latest = entry.generated_at;

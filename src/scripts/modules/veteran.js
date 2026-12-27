@@ -151,7 +151,7 @@
           { title: 'Activation / mobilization pay', body: 'Treated as active duty for the activation period — full BAH/BAS, TRICARE Active, SCRA protections.' },
         ]},
         { label_en: 'Health', label_jp: '医療', items: [
-          { title: 'TRICARE Reserve Select (TRS)', body: 'Paid premium (~$50/mo individual / ~$250/mo family in 2024). Vastly cheaper than civilian plans for the same coverage. Eligible while drilling.' },
+          { title: 'TRICARE Reserve Select (TRS)', body: 'Paid premium ($60.54/mo individual, $307.48/mo family in 2027). Vastly cheaper than civilian plans for the same coverage. Eligible while drilling.' },
           { title: 'Line of Duty (LOD) care', body: 'Injuries during drill / AT covered by military medical regardless of TRS enrollment.' },
         ]},
         { label_en: 'Savings', label_jp: '貯蓄', items: [
@@ -206,7 +206,7 @@
       label_en: 'Separated with VA disability', label_jp: '除隊 + VA 障害認定あり',
       groups: [
         { label_en: 'Compensation', label_jp: '補償', items: [
-          { title: 'VA disability compensation', body: 'Tax-free monthly. Rate increases with rating + dependents (child, spouse, parents). 2024 rates: 10%=~$171/mo, 50%=~$1,075/mo, 100%=~$3,737/mo (single).',
+          { title: 'VA disability compensation', body: 'Tax-free monthly. Rate increases with rating + dependents (child, spouse, parents). From December 1, 2026: 10% = $186.92/mo, 50% = $1,173.68/mo, 100% = $4,080.37/mo (single).',
             jp_en: 'Direct deposit to a JP bank works (provide IBAN/SWIFT to VA Manila). US side: tax-free regardless of where you live (38 USC; IRS Pub 525). Japan side: genuinely UNSETTLED — there is no NTA ruling, tribunal 裁決, or court case on VA disability specifically. Clearly exempt while you hold SOFA status; for a permanent JP tax resident there are two solid not-taxable arguments (injury-compensation exemption + treaty government-service logic) plus an Article 21 "other income" fallback that could tax it. Not automatically exempt — see the "VA Disability in Japan" guide and confirm with a cross-border 税理士.' },
           { title: 'Annual COLA increase', body: 'Compensation rate adjusted each December for the Dec following.' },
         ]},

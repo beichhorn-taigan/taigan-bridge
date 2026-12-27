@@ -892,7 +892,7 @@
     },
     settings: {
       apiKey: '',
-      model: 'claude-sonnet-4-6',
+      model: 'claude-sonnet-5-6',
       language: 'en',
       lastExportAt: null,
       // Versioned per-module disclaimer acknowledgments.
