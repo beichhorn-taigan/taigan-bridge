@@ -120,39 +120,44 @@
       spouse: !!f.supports_spouse, kid: !!f.has_child_under_23, how: 'return', year: new Date().getFullYear() });
   }
 
-  // Mortgage credit (住宅ローン控除) estimator. The deduction is
-  // 0.7% of the year-end loan balance, capped at a per-type borrowing
-  // limit. Under the 2024+ regime (令和6年〜, for new-build homes
-  // moved into in 2024 or later) the caps tightened sharply and
-  // energy-efficiency certification became mandatory for any credit:
-  //   一般住宅 (uncertified new construction): ¥0 — NO credit
-  //   長期優良住宅・低炭素住宅:                 ¥45,000,000 cap
-  //   ZEH水準省エネ住宅:                        ¥35,000,000 cap
-  //   省エネ基準適合住宅:                       ¥30,000,000 cap
-  // (For 2024, child-rearing / young-married households get raised
-  // caps — ¥50M / ¥40M / ¥40M respectively. Not modeled here; the
-  // base caps below are the safe/lower figures.)
+  // 住宅ローン控除 limits by type of home and the year moved in, from NTA
+  // No.1211-1 (new) and 1211-3 (used), law as of 2026-04-01. Each row:
+  // [last move-in year, loan limit in yen, years of credit]. The rate is 0.7%
+  // for move-ins from 2022; earlier homes follow older rules and are not
+  // estimated. The higher limits for young couples and families are left out.
+  // A new home without the energy certificate, and an energy-standard one from
+  // 2028, can still get ¥20M for 10 years if its building permit is early
+  // enough; that is left out too, so those rows say 0.
+  const M10K = 10000;
   const MORTGAGE_CAPS = {
-    // Uncertified general new construction acquired 2024+ → ¥0 cap →
-    // no credit. estimateMortgageCredit() returns 0 for this tier.
-    standard:         { loan_cap_jpy: 0,          label_en: 'General new construction (uncertified, 2024+ → no credit)', label_jp: '一般住宅(省エネ基準未適合・2024年〜控除対象外)' },
-    long_term:        { loan_cap_jpy: 45_000_000, label_en: 'Long-term excellent / low-carbon housing (長期優良・低炭素住宅)', label_jp: '長期優良住宅・低炭素住宅' },
-    // ZEH-level energy-efficient housing.
-    zeh:              { loan_cap_jpy: 35_000_000, label_en: 'ZEH-level energy-efficient (ZEH水準省エネ住宅)', label_jp: 'ZEH水準省エネ住宅' },
-    // Energy-efficiency-standard-conforming housing (below ZEH level).
-    energy_efficient: { loan_cap_jpy: 30_000_000, label_en: 'Energy-standard-conforming (省エネ基準適合住宅)', label_jp: '省エネ基準適合住宅' },
-    // TODO(M11c): existing/used homes (既存住宅) and the 2024-only
-    // raised caps for child-rearing/young-married households are not
-    // modeled. Used-home caps (¥30M certified / ¥20M general) differ
-    // from these new-build figures — add a separate tier before using
-    // this for pre-owned properties.
+    standard:         { rows: [[2023, 3000 * M10K, 13], [2030, 0, 0]],
+      label_en: 'New home, no energy certificate', label_jp: '新築：その他の住宅（省エネ基準の証明なし）' },
+    long_term:        { rows: [[2023, 5000 * M10K, 13], [2030, 4500 * M10K, 13]],
+      label_en: 'New home, long-life or low-carbon certified (長期優良・低炭素住宅)', label_jp: '新築：認定長期優良住宅・認定低炭素住宅' },
+    zeh:              { rows: [[2023, 4500 * M10K, 13], [2030, 3500 * M10K, 13]],
+      label_en: 'New home, ZEH-level energy saving (ZEH水準省エネ住宅)', label_jp: '新築：ZEH水準省エネ住宅' },
+    energy_efficient: { rows: [[2023, 4000 * M10K, 13], [2025, 3000 * M10K, 13], [2027, 2000 * M10K, 13], [2030, 0, 0]],
+      label_en: 'New home, meets the energy standard (省エネ基準適合住宅)', label_jp: '新築：省エネ基準適合住宅' },
+    used_certified:   { rows: [[2025, 3000 * M10K, 10], [2030, 3500 * M10K, 13]],
+      label_en: 'Used home, long-life, low-carbon or ZEH-level', label_jp: '中古：認定住宅・ZEH水準省エネ住宅' },
+    used_energy:      { rows: [[2025, 3000 * M10K, 10], [2030, 2000 * M10K, 13]],
+      label_en: 'Used home, meets the energy standard', label_jp: '中古：省エネ基準適合住宅' },
+    used_other:       { rows: [[2030, 2000 * M10K, 10]],
+      label_en: 'Used home, other', label_jp: '中古：その他の住宅' },
   };
 
-  function estimateMortgageCredit(balanceJpy, type) {
-    if (!balanceJpy || balanceJpy <= 0) return 0;
-    const cap = MORTGAGE_CAPS[type] || MORTGAGE_CAPS.standard;
-    const taxable = Math.min(balanceJpy, cap.loan_cap_jpy);
-    return Math.round(taxable * 0.007);
+  // { cap, years } for a home, or null when the year is outside the table.
+  function mortgageTerms(type, moveInYear) {
+    const y = moveInYear || new Date().getFullYear();
+    if (y < 2022) return null;
+    const row = (MORTGAGE_CAPS[type] || MORTGAGE_CAPS.standard).rows.find((r) => y <= r[0]);
+    return row ? { cap: row[1], years: row[2] } : null;
+  }
+
+  function estimateMortgageCredit(balanceJpy, type, moveInYear) {
+    const terms = mortgageTerms(type, moveInYear);
+    if (!terms) return null;
+    return Math.round(Math.min(Math.max(0, balanceJpy || 0), terms.cap) * 0.007);
   }
 
   // ====================================================================
@@ -985,22 +990,29 @@
       return card;
     }
 
-    const credit = estimateMortgageCredit(m.loan_balance_jpy, m.loan_type);
-    const yearsRemaining = m.purchase_year ? Math.max(0, 13 - (new Date().getFullYear() - m.purchase_year)) : null;
+    const terms = mortgageTerms(m.loan_type, m.purchase_year);
+    const yearsRemaining = m.purchase_year && terms
+      ? Math.max(0, terms.years - (new Date().getFullYear() - m.purchase_year)) : null;
+    // Nothing left to claim once the credit period has run out.
+    const credit = yearsRemaining === 0 ? 0 : estimateMortgageCredit(m.loan_balance_jpy, m.loan_type, m.purchase_year);
     const typeMeta = MORTGAGE_CAPS[m.loan_type] || MORTGAGE_CAPS.standard;
 
     card.appendChild(el('div', {
       style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 'var(--tb-sp-3)' },
     },
-      statBadge(t('resident.mortgage.annual_credit'), '¥' + credit.toLocaleString()),
+      statBadge(t('resident.mortgage.annual_credit'), credit == null ? '—' : '¥' + credit.toLocaleString()),
       statBadge(t('resident.mortgage.years_remaining'),
-        yearsRemaining != null ? yearsRemaining + ' / 13y' : '—'),
+        yearsRemaining != null ? yearsRemaining + ' / ' + terms.years + (lang === 'ja' ? '年' : 'y') : '—'),
       statBadge(t('resident.mortgage.type'),
         lang === 'ja' ? typeMeta.label_jp : typeMeta.label_en),
     ));
 
     card.appendChild(el('p', { class: 'tb-field-help', style: { marginTop: 'var(--tb-sp-3)' } },
       t('resident.mortgage.note')));
+    if (!terms || !terms.cap) {
+      card.appendChild(el('p', { class: 'tb-field-help' },
+        t(terms ? 'resident.mortgage.no_credit' : 'resident.mortgage.old_rules')));
+    }
     return card;
   }
 
@@ -1255,7 +1267,7 @@
   window.TB.resident = {
     actionGenerators: [genKakuteiShinkokuDeadline, genTenYearClock, genPrEligible, genFurusatoDeadline],
     yearsInJapan, tenYearClock, inheritanceStatus, estimateFurusatoLimit, prEligibilityDate,
-    estimateFurusatoLimit, estimateMortgageCredit,
+    estimateFurusatoLimit, estimateMortgageCredit, mortgageTerms,
     VISA_STATUSES, MORTGAGE_CAPS,
   };
 })();

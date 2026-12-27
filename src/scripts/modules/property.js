@@ -26,6 +26,35 @@
 
   const id = 'property';
 
+  TB.i18n.extend('en', {
+    'prop.jp': 'Japan property',
+    'prop.us': 'US property',
+    'property.us_sale.verify': 'Check the 2-of-5-year test',
+    'property.us_sale.verify_body': 'Owning the home long enough isn\'t sufficient. §121 also needs you to have lived in it as your main home for 2 of the last 5 years. Set this in the property\'s Sale planning details.',
+    'prop.genJpAcquisitionTax.title': '不動産取得税 bill coming: {{label}}',
+    'prop.genJpAcquisitionTax.body': 'The prefecture sends this one-time tax bill some months after you buy: 3% of the assessed value for land and homes, 4% for other buildings. Ask the prefectural tax office about the home deductions first, because you may have to apply for them.',
+    'prop.genUs121ClockWarning.title': '§121 exclusion not available now: {{label}}',
+    'prop.genUs121ClockWarning.body': 'You marked this home as not lived in for 2 of the last 5 years. Selling now could mean paying US tax on gain that up to $250K ($500K for a joint return) would otherwise cover. A partial exclusion may apply if you moved for work or health.',
+    'prop.genJpInheritanceRegistration.title': 'Register inherited property by March 31, 2027: {{label}}',
+    'prop.genJpInheritanceRegistration.body': 'Japan now requires inherited property to be registered in the heir\'s name (相続登記). For inheritances from before April 2024 the deadline is March 31, 2027, with a penalty of up to ¥100,000. If it is already registered, dismiss this. If the heirs haven\'t agreed yet, a simpler filing (相続人申告登記) meets the duty for now.',
+    'prop.genJpPropertyTaxSeason.title': '固定資産税 notice arrives between April and June',
+    'prop.genJpPropertyTaxSeason.body': 'Your city sends the yearly property tax notice (納税通知書) in this period; central Tokyo sends it in June. Pay in four installments or all at once. Enter the real figure in Real Estate so the estimate is replaced.',
+  });
+  TB.i18n.extend('ja', {
+    'prop.jp': '日本の不動産',
+    'prop.us': '米国の不動産',
+    'property.us_sale.verify': '「5 年中 2 年居住」を確認',
+    'property.us_sale.verify_body': '所有期間だけでは足りません。§121 には、直近 5 年のうち 2 年以上、主たる住居として住んだことも必要です。物件の売却計画の欄で設定してください。',
+    'prop.genJpAcquisitionTax.title': '不動産取得税の通知が届きます：{{label}}',
+    'prop.genJpAcquisitionTax.body': '取得から数か月後に都道府県から一度だけ届く税金です。土地と住宅は評価額の 3%、住宅以外の建物は 4%。住宅の控除は申告が必要な場合があるため、先に都道府県税事務所へ確認しましょう。',
+    'prop.genUs121ClockWarning.title': '§121 控除は現在使えません：{{label}}',
+    'prop.genUs121ClockWarning.body': '直近 5 年のうち 2 年の居住要件を満たしていないと登録されています。今売却すると、本来は最大 $25 万（夫婦合算 $50 万）まで控除できる利益に米国の税がかかる可能性があります。転勤や健康上の理由による転居なら、部分控除を使える場合があります。',
+    'prop.genJpInheritanceRegistration.title': '相続登記の期限は 2027 年 3 月 31 日：{{label}}',
+    'prop.genJpInheritanceRegistration.body': '相続した不動産は相続人の名義で登記することが義務になりました。2024 年 4 月より前の相続の期限は 2027 年 3 月 31 日で、怠ると 10 万円以下の過料の対象です。登記済みならこの通知を閉じてください。遺産分割がまとまっていない場合は、簡易な「相続人申告登記」で当面の義務を果たせます。',
+    'prop.genJpPropertyTaxSeason.title': '固定資産税の納税通知書が 4〜6 月に届きます',
+    'prop.genJpPropertyTaxSeason.body': '市区町村から年 1 回の納税通知書が届く時期です（東京 23 区は 6 月）。4 回払いか一括で納付します。実際の金額を「不動産」に入力すると、推定値と置き換わります。',
+  });
+
   // ====================================================================
   // Reference data
   // ====================================================================
@@ -62,11 +91,13 @@
     mfj:    500000,
   };
 
-  // 不動産取得税 — JP real estate acquisition tax. Approximate 2026 rates.
+  // 不動産取得税 — JP real estate acquisition tax. The 3% rate and the halved
+  // land base run to 2027-03-31; the December 2026 大綱 extends both to
+  // 2030-03-31 but is not law yet (recheck April 2027).
   const JP_ACQUISITION_TAX = {
-    standard_pct: 4.0,    // base rate
-    residential_pct: 3.0, // reduced rate for residential real estate (through 2027)
-    land_special_pct: 1.5, // half of standard for residential land
+    standard_pct: 4.0,     // non-residential buildings
+    residential_pct: 3.0,  // all land, and homes
+    land_special_pct: 1.5, // 3% on the halved base of building land
   };
 
   // ====================================================================
@@ -134,6 +165,7 @@
       }
       if (draft.current_value_native == null && ext.total_assessed_jpy != null) {
         draft.current_value_native = Number(ext.total_assessed_jpy);
+        draft.assessed_value_native = Number(ext.total_assessed_jpy);
         filled.push('assessed_value');
       }
       // Append a notes line with anything else that came back
@@ -175,14 +207,14 @@
     if (TB.assets && typeof TB.assets.toUsd === 'function') {
       return TB.assets.toUsd(jpy || 0, 'JPY');
     }
-    return (jpy || 0) / 150;
+    return (jpy || 0) / TB.utils.FX_FALLBACK.USDJPY;
   }
   function usdToJpy(usd) {
     if (TB.assets && typeof TB.assets.toUsd === 'function') {
       const oneUsdInJpy = 1 / TB.assets.toUsd(1, 'JPY');
       return (usd || 0) * oneUsdInJpy;
     }
-    return (usd || 0) * 150;
+    return (usd || 0) * TB.utils.FX_FALLBACK.USDJPY;
   }
   function nativeToUsd(value, currency) {
     if (currency === 'USD') return value || 0;
@@ -213,14 +245,16 @@
   // Standard rates: 固定資産税 1.4% on assessed value; 都市計画税 max 0.3%.
   // Assessed value (固定資産税評価額) is typically 60-70% of market value.
   // We use 65% as a default proxy when user hasn't entered explicit tax.
+  // Land under a home is taxed on 1/6 to 1/3 of its value, but the record has
+  // no land/building split, so this is an upper estimate and labelled as one.
   function estimateJpAnnualPropertyTax(rec) {
     if (rec.country !== 'JP') return 0;
     if (rec.annual_property_tax_native) {
       return (rec.annual_property_tax_native || 0) +
              (rec.annual_city_tax_native || 0);
     }
-    if (!rec.current_value_native) return 0;
-    const assessed = rec.current_value_native * 0.65;
+    // An imported tax notice gives the assessed value itself: don't cut it again.
+    const assessed = rec.assessed_value_native || (rec.current_value_native || 0) * 0.65;
     return Math.round(assessed * (0.014 + 0.003));
   }
 
@@ -281,8 +315,8 @@
       id: 'us_rental',
       label_en: 'US rental income reporting',
       label_jp: '米国賃貸収入の申告',
-      description_en: 'FEIE doesn\'t cover passive income — Form 1116 + Schedule E mechanics for JP-resident landlords.',
-      description_jp: 'FEIE は受動所得を対象外 — 日本居住の家主向け Form 1116 + Schedule E の取扱い。',
+      description_en: 'FEIE doesn\'t cover rent. Schedule E in the US, 確定申告 in Japan, and which side gives credit.',
+      description_jp: '家賃は FEIE の対象外。米国の Schedule E、日本の確定申告、税額控除をどちらで受けるか。',
       auto_show: () => hasRentals() && hasUsProperties(),
       builder: () => buildUsRentalCard(),
     },
@@ -299,8 +333,8 @@
       id: 'mortgage_credit',
       label_en: '住宅ローン控除 cross-link',
       label_jp: '住宅ローン控除への参照',
-      description_en: 'JP mortgage tax credit (0.7% × balance × 13y) — details tracked in Resident module.',
-      description_jp: 'JP 住宅ローン控除(残高 × 0.7% × 13 年) — 詳細は Resident モジュールで管理。',
+      description_en: 'JP mortgage tax credit (0.7% of the balance, 10 or 13 years) — details tracked in Resident module.',
+      description_jp: 'JP 住宅ローン控除(残高の 0.7%、10 年または 13 年) — 詳細は Resident モジュールで管理。',
       auto_show: () => hasJpProperties() && getProperties().some((p) => p.country === 'JP' && p.mortgage_balance_native > 0),
       builder: () => buildMortgageCreditCard(),
     },
@@ -904,7 +938,7 @@
         statusLabel = '⚠ ' + t('property.us_sale.not_eligible');
       } else if (eligible === 'unknown') {
         statusColor = 'var(--tb-warn)';
-        statusLabel = '⚠ Verify 2-of-5-year use test';
+        statusLabel = '⚠ ' + t('property.us_sale.verify');
       } else {
         statusColor = 'var(--tb-text-soft)';
         statusLabel = '○ ' + t('property.us_sale.na');
@@ -932,7 +966,7 @@
           : null,
         eligible === 'unknown'
           ? el('div', { class: 'tb-field-help', style: { marginTop: '4px' } },
-              'Ownership length alone doesn\'t qualify — §121 also requires living in this home as your primary residence for 2 of the last 5 years. Set this in the property\'s Sale planning details.')
+              t('property.us_sale.verify_body'))
           : null,
       ));
     });
@@ -1143,6 +1177,7 @@
   // for JP properties purchased in last 8 months without a flagged
   // payment.
   function genJpAcquisitionTax() {
+    const t = TB.i18n.t;
     const out = [];
     getProperties().forEach((p) => {
       if (p.country !== 'JP' || !p.purchase_date) return;
@@ -1154,8 +1189,8 @@
         group: 'property',
         urgency: days > 180 ? 'high' : 'medium',
         icon: '🏠',
-        title: '不動産取得税 due — ' + (p.label || 'JP property'),
-        body: 'Real estate acquisition tax bill typically arrives 3-6 months post-purchase from the prefecture. Standard rate 3% for residential (through 2027). Watch for the 納税通知書 in the mail.',
+        title: t('prop.genJpAcquisitionTax.title', { label: p.label || t('prop.jp') }),
+        body: t('prop.genJpAcquisitionTax.body'),
         module: 'property', snoozable: true,
       });
     });
@@ -1165,6 +1200,7 @@
   // §121 5-year clock approaching loss — for US primary residences
   // where user has lived in <2 of last 5 years.
   function genUs121ClockWarning() {
+    const t = TB.i18n.t;
     const out = [];
     getProperties().forEach((p) => {
       if (p.country !== 'US') return;
@@ -1175,27 +1211,47 @@
         group: 'property',
         urgency: 'medium',
         icon: '📤',
-        title: '§121 exclusion at risk — ' + (p.label || 'US property'),
-        body: 'You\'ve flagged this property as not meeting the 2-of-5-year residence test. Selling now means foregoing up to $250K ($500K MFJ) of capital-gain exclusion. Consider whether to delay sale or accept the tax hit.',
+        title: t('prop.genUs121ClockWarning.title', { label: p.label || t('prop.us') }),
+        body: t('prop.genUs121ClockWarning.body'),
         module: 'property', snoozable: true,
       });
     });
     return out;
   }
 
-  // Annual JP property tax season — March/April reminders
+  // Inheritances from before 2024-04-01 must be registered by 2027-03-31.
+  function genJpInheritanceRegistration() {
+    const t = TB.i18n.t;
+    const today = TB.utils.todayIso();
+    if (today > '2027-03-31') return [];
+    return getProperties()
+      .filter((p) => p.country === 'JP' && p.type === 'inherited' && (!p.purchase_date || p.purchase_date < '2024-04-01'))
+      .map((p) => ({
+        id: 'property_jp_touki_' + p.id,
+        group: 'property',
+        urgency: 'high',
+        icon: '📜',
+        title: t('prop.genJpInheritanceRegistration.title', { label: p.label || t('prop.jp') }),
+        body: t('prop.genJpInheritanceRegistration.body'),
+        deadline: '2027-03-31',
+        module: 'property', snoozable: true,
+      }));
+  }
+
+  // Annual JP property tax season: the notice comes April to June
   function genJpPropertyTaxSeason() {
+    const t = TB.i18n.t;
     if (!hasJpProperties()) return [];
     const today = new Date();
     const month = today.getMonth() + 1;
-    if (month < 3 || month > 5) return [];
+    if (month < 4 || month > 6) return [];
     return [{
       id: 'property_jp_annual_tax_' + today.getFullYear(),
       group: 'property',
       urgency: 'low',
       icon: '💴',
-      title: '固定資産税 quarterly bills incoming (April-June)',
-      body: 'Annual JP property tax assessment notice (固定資産税納税通知書) typically arrives April. Payment in 4 quarterly installments OR annual lump sum. Watch the mail; auto-debit available at most JP banks.',
+      title: t('prop.genJpPropertyTaxSeason.title'),
+      body: t('prop.genJpPropertyTaxSeason.body'),
       module: 'property', snoozable: true,
     }];
   }
@@ -1212,7 +1268,7 @@
   };
 
   window.TB.property = {
-    actionGenerators: [genJpAcquisitionTax, genUs121ClockWarning, genJpPropertyTaxSeason],
+    actionGenerators: [genJpAcquisitionTax, genUs121ClockWarning, genJpInheritanceRegistration, genJpPropertyTaxSeason],
     getProperties, estimateJpAnnualPropertyTax, us121Eligible, netRentalIncome,
     PROPERTY_TYPES, JP_STRUCTURE_TYPES, US_121_EXCLUSION, JP_ACQUISITION_TAX,
   };

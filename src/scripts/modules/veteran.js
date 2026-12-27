@@ -212,7 +212,7 @@
         ]},
         { label_en: 'Healthcare', label_jp: '医療', items: [
           { title: 'VA Healthcare priority groups', body: 'Priority Group 1 (50%+) → no copays. Lower groups → may have copays. JP-resident vets typically use FMP for SC conditions, not direct VA care.' },
-          { title: 'FMP (Foreign Medical Program)', body: 'Reimburses Japanese providers for treatment of YOUR specific service-connected conditions. Enroll once, then file claims via VA Manila for each visit.' },
+          { title: 'FMP (Foreign Medical Program)', body: 'Reimburses Japanese providers for treatment of YOUR specific service-connected conditions. File each claim online at va.gov or by mail, within 2 years of the visit.' },
           { title: 'Mental health support', body: 'PTSD, depression, etc. — Vet Center counseling available globally; some Japan-based providers participate in FMP.' },
         ]},
         { label_en: 'Education + employment', label_jp: '教育・雇用', items: [
