@@ -46,7 +46,8 @@ data, JP translation register, module logic beyond the documented FBAR rules.
 ### Treasury year-end JPY rates (the TREASURY_FX correction set)
 
 Live values are auto-fetched from the Fiscal Data API; the figures below are the
-corrected **offline fallback** in `TB.constants.TREASURY_FX_FALLBACK`.
+**offline fallback** in `TB.constants.TREASURY_FX_FALLBACK`. All 15 currencies for
+2019–2025 were re-pulled from the API on 2026-12-27; rows 11–18 are examples.
 
 | # | Claim | Value to use | Tier | Source URL | Verified | Recheck by | Stability | Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -63,7 +64,7 @@ corrected **offline fallback** in `TB.constants.TREASURY_FX_FALLBACK`.
 
 | # | Claim | Value to use | Tier | Source URL | Verified | Recheck by | Stability | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 19 | FEIE amount | $132,900 (2026, IRS inflation adj.); $130,000 (2025, Rev. Proc. 2024-40); $126,500 (2024) — update annually | T1 | https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion | 2026-06-08 | 2026-11-30 | Variable | `TB.constants.FEIE`. 2026 = $132,900 confirmed; matches TaiganJP guides |
+| 19 | FEIE amount | **$137,300 (2027, Rev. Proc. 2026-35, read 2026-12-26)**; $132,900 (2026, IRS inflation adj.); $130,000 (2025, Rev. Proc. 2024-40); $126,500 (2024) — update annually | T1 | https://www.irs.gov/individuals/international-taxpayers/foreign-earned-income-exclusion | 2026-06-08 | 2026-11-30 | Variable | `TB.constants.FEIE`. 2026 = $132,900 confirmed; matches TaiganJP guides |
 | 20 | Form 8938 thresholds (abroad) | Unmarried: >$200,000 year-end or >$300,000 anytime; MFJ: double both | T1 | https://www.irs.gov/instructions/i8938 | 2026-06-07 | 2027-01-15 | Semi-stable | Unchanged for years but statutory-regulatory |
 | 21 | RMD start age | 73 (SECURE 2.0, since 2023); rises to 75 for those turning 73 after 2032; first RMD deferrable to Apr 1 following year | T1 | https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs | 2026-06-07 | 2033-01-01 | Semi-stable | — |
 | 22 | WEP/GPO | Repealed — Social Security Fairness Act, signed 2025-01-05, applies to benefits payable Jan 2024+ | T1 | https://www.ssa.gov/benefits/retirement/social-security-fairness-act.html | 2026-06-07 | stable | Stable | App handles correctly |
@@ -73,7 +74,7 @@ corrected **offline fallback** in `TB.constants.TREASURY_FX_FALLBACK`.
 
 | # | Claim | Value to use | Tier | Source URL | Verified | Recheck by | Stability | Notes |
 |---|---|---|---|---|---|---|---|---|
-| 24 | Part B standard premium | **$202.90/month (2026)**; $185.00 (2025); IRMAA surcharges on top by MAGI | T1 | https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles | 2026-06-07 | 2026-11-30 | Variable | `TB.constants.PART_B_PREMIUM_MONTHLY`. CMS announces each November — v1.0.0 shipped $175+/$185+ (see Rejected R5), fixed v1.0.1 |
+| 24 | Part B standard premium | **$209.40/month (2027, CMS fact sheet 2026-11-17, read 2026-12-27; surcharge tiers from the same page are `IRMAA_TIERS_*` in projections.js)**; **$202.90/month (2026)**; $185.00 (2025); IRMAA surcharges on top by MAGI | T1 | https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles | 2026-06-07 | 2026-11-30 | Variable | `TB.constants.PART_B_PREMIUM_MONTHLY`. CMS announces each November — v1.0.0 shipped $175+/$185+ (see Rejected R5), fixed v1.0.1 |
 | 25 | Medicare abroad | Medicare generally does not cover care outside the US (narrow exceptions); Part B premiums continue if enrolled | T1 | https://www.medicare.gov/coverage/travel-outside-the-u.s. | 2026-06-07 | stable | Stable | App states correctly |
 | 26 | VGLI window | Apply within 1 year + 120 days (485 days) of separation; within 240 days no proof of good health required | T1 | https://www.va.gov/life-insurance/options-eligibility/vgli/ | 2026-06-07 | 2027-06-07 | Semi-stable | App's 485-day figure correct |
 
@@ -89,8 +90,11 @@ corrected **offline fallback** in `TB.constants.TREASURY_FX_FALLBACK`.
 | 32 | Statutory heirs | 民法 Arts. **887, 889, 890** (888 deleted 1962): spouse always heir; order = children → direct ascendants → siblings | T1 | https://laws.e-gov.go.jp/law/325AC0000000147/ | 2026-06-07 | stable | Stable | Cite as three articles, not a range — fixed v1.0.1 |
 | 33 | Inheritance tax top rate | 55% on the portion of each statutory-share amount over ¥600M (deduction ¥72M) | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm | 2026-06-07 | 2027-01-15 | Semi-stable | Rate table can move with tax reform |
 | 34 | 小規模宅地等の特例 | Residential: 80% valuation reduction up to 330㎡ (business 400㎡; combined up to 730㎡) | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm | 2026-06-07 | 2027-01-15 | Semi-stable | — |
-| 35 | 10-year rule | Foreign national is outside worldwide-asset scope only if jusho-in-Japan periods total ≤10 of the 15 years before the inheritance/gift (一時居住者 etc.) | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4138.htm | 2026-06-07 | 2027-01-15 | Semi-stable | — |
-| 36 | 暦年贈与 clawback | Gifts within 7 years of death added back to the estate (2024 reform; phased from 3 years through 2031 transition) | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm | 2026-06-07 | 2027-01-15 | Semi-stable | App states correctly |
+| 35 | Who Japan taxes on worldwide property | 相続税法 1条の3: turns on the residence status of the person who died and of each heir. 別表第一 (work, student) decedent living in Japan = 外国人被相続人 with **no year limit** since April 2021; an heir on such a visa is out only at ≤10 of the last 15 years (一時居住者). 別表第二 (PR, spouse, long-term) = in from day one. SOFA members, civilian component and family: no 住所 (Law 111 of 1952, art. 5(2)); contractors' employees are not covered | T1 | https://laws.e-gov.go.jp/law/325AC0000000073 ; https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4138.htm | 2026-12-27 | 2027-12-31 | Semi-stable | `inheritance-rules.js`. v1.0.5 and earlier used "year 6" |
+| 36 | 暦年贈与 added back | Death through 2026-12-31: 3 years. 2027–2030: gifts since 2024-01-01. From 2031: 7 years. ¥1M of the gifts older than 3 years is left out | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm | 2026-12-27 | 2030-12-31 | Semi-stable | `TB.inheritance.giftsFrom` |
+| 36a | Splitting the tax | Total on legal shares, then split by property received (art. 16–17); +20% for anyone but spouse, child, parent (art. 18); spouse credit up to the larger of the legal share and ¥160M (art. 19-2) | T1 | https://laws.e-gov.go.jp/law/325AC0000000073 | 2026-12-27 | 2027-12-31 | Semi-stable | `TB.inheritance.compute` |
+| 36b | US estate tax and expatriation, by year | Estate $15,000,000 (2026), $15,480,000 (2027). Covered expatriate: average tax more than $211,000 / $218,000; gain exclusion $910,000 / $940,000 | T1 | https://www.irs.gov/pub/irs-drop/rp-26-35.pdf | 2026-12-26 | 2027-11-30 | Variable | `TB.constants.US_ESTATE_EXEMPTION`, `.EXPATRIATION` |
+| 36c | Furusato Nozei limit | This year's salary; formula copied from the tested taiganjp.com tool | T1 | see `furusato-*` in taiganjp data/watched-facts.yaml | 2026-12-27 | 2027-11-30 | Variable | `furusato-rules.js` |
 | 37 | おしどり贈与 | ¥20M spousal gift-tax deduction for primary residence, marriage 20+ years (+¥1.1M annual exclusion) | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4452.htm | 2026-06-07 | 2027-01-15 | Semi-stable | App caps correct |
 | 38 | 教育資金一括贈与 | **Closed to new contributions 2026-03-31** (FY2026 reform did not extend); funds contributed by the deadline remain covered; ¥15M cap, recipients under 30 | T1 | https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4510.htm ; https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_02.htm | 2026-06-07 | stable | Stable | `TB.constants.GIFT_SUNSET.education`. Resolved app's "延長の可能性あり"; rendered as closed (v1.0.1) |
 | 39 | 結婚・子育て資金一括贈与 | **Available until 2027-03-31** (extended 2 years by FY2025 reform); ¥10M cap (¥3M of it for marriage costs), recipients 18–50 | T1 | https://www.cfa.go.jp/policies/shoushika/zouyozei | 2026-06-07 | 2026-12-31 | Variable | `TB.constants.GIFT_SUNSET.marriageChildrearing`. Watch FY2027 reform 大綱 (Dec 2026) — v1.0.0 showed it dead (see Rejected R6), fixed v1.0.1 |

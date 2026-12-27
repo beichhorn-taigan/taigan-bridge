@@ -523,7 +523,7 @@
       'property.inherited_jp.point.us_estate_situs': 'For US persons: JP-situs property is OUTSIDE the US estate tax base (foreign asset). But it\'s INSIDE the JP inheritance tax base regardless of your residency. See Estate situs analysis.',
       'property.inherited_jp.point.deed_transfer': '相続登記 (inheritance deed transfer) became MANDATORY in April 2024 — must register inheritance transfer within 3 years of becoming aware, or face ¥100K fine. Engage a 司法書士 (judicial scrivener).',
 
-      'property.situs_link.intro':     'Each property\'s SITUS (location) determines which inheritance tax regime applies. JP-situs is always JP-taxable. US-situs is US-taxable AND JP-taxable once you cross 永住者 (year 6+).',
+      'property.situs_link.intro':     'Where a property is decides part of the inheritance tax. Property in Japan is always taxed by Japan. Property in the US can be taxed by both, depending on your visa and on who inherits. See Estate.',
       'property.situs_link.jp_situs':  'JP-situs property',
       'property.situs_link.us_situs':  'US-situs property',
       'property.situs_link.open_estate': 'Open Estate → Asset situs analysis',
@@ -908,7 +908,7 @@
       'decum.healthcare_bridge.point.aca_marketplace': 'ACA Marketplace: only available when residing in the US. Subsidies based on income; Premium Tax Credit (PTC) can substantially reduce cost.',
       'decum.healthcare_bridge.point.private_intl': 'Private international (CIGNA Global, Aetna International, GeoBlue): primary option for JP-resident pre-65 retirees. $400-$1500+/mo per person depending on age + tier.',
       'decum.healthcare_bridge.point.jp_nhi': 'JP NHI: cheap (income-based premium) and covers JP medical care well. Only requires you to be a JP resident — non-SOFA expats can enroll.',
-      'decum.healthcare_bridge.point.medicare_then_tfl': 'At 65: Medicare A (free if 40+ work credits) + Part B ($202.90/mo, paid even abroad). For TRICARE-eligible retirees, this unlocks TFL — which DOES cover overseas care.',
+      'decum.healthcare_bridge.point.medicare_then_tfl': 'At 65: Medicare A (free if 40+ work credits) + Part B ($209.40/mo in 2027, paid even abroad). For TRICARE-eligible retirees, this unlocks TFL — which DOES cover overseas care.',
       'decum.healthcare_bridge.see_healthcare': 'Open Healthcare module to set Medicare + private intl + LTC',
 
       'decum.resources.ssa.title':     'SSA — my Social Security',
@@ -1893,7 +1893,7 @@
       'health.fmp.point.no_iu':        'IU/TDIU veterans rated 100% can use VA FMP same as 100% SC; sub-100% can only use it for SC conditions.',
 
       'health.medicare.reality_label': 'Medicare in Japan: a paid-for-but-unused service?',
-      'health.medicare.reality_body':  'Medicare doesn\'t cover medical care abroad (with narrow exceptions). Yet Part B premium ($202.90/mo in 2026) is owed in full whether you use it or not. The question: keep it as creditable coverage / for future repatriation, or drop it and save ~$2,400/yr? The answer is asymmetric — late-enrollment penalty (10% per 12 months delayed, FOR LIFE) makes re-enrollment expensive. Document your decision and revisit annually.',
+      'health.medicare.reality_body':  'Medicare doesn\'t cover medical care abroad (with narrow exceptions). Yet Part B premium ($202.90/mo in 2026, $209.40 in 2027) is owed in full whether you use it or not. The question: keep it as creditable coverage / for future repatriation, or drop it and save ~$2,400/yr? The answer is asymmetric — late-enrollment penalty (10% per 12 months delayed, FOR LIFE) makes re-enrollment expensive. Document your decision and revisit annually.',
       'health.medicare.enrolled':      'Enrolled',
       'health.medicare.not_enrolled':  'Not enrolled',
       'health.medicare.part_a_hint':   'Hospital insurance — usually free if you have 40+ work credits. Keep it.',
@@ -1903,7 +1903,7 @@
       'health.medicare.enrolled_b':    'Enrolled in Part B (outpatient)',
       'health.medicare.enrolled_d':    'Enrolled in Part D (prescription)',
       'health.medicare.part_b_premium': 'Part B premium (USD/month)',
-      'health.medicare.part_b_premium.help': 'Defaults to ~$202.90/mo for 2026; higher if IRMAA tier applies (high earners pay surcharges). Find your actual premium on your SSA statement.',
+      'health.medicare.part_b_premium.help': 'Defaults to the standard premium: $202.90/mo in 2026, $209.40 in 2027; higher if IRMAA tier applies (high earners pay surcharges). Find your actual premium on your SSA statement.',
       'health.medicare.decision_select': 'Part B decision',
       'health.medicare.decision.enrolled':  'Enrolled',
       'health.medicare.decision.declined':  'Declined / dropping',
@@ -2112,7 +2112,7 @@
       'ask.how_to_use':                'How to use',
       'ask.how_intro':                 'Taigan reads your full state every time you ask a question — it knows your roster, accounts, tracks, action items, gift history, will status, projection inputs, and more. Three things to know:',
       'ask.what_knows.title':          'What Taigan knows',
-      'ask.what_knows.body':           'Your tracks, family roster (names + ages + citizenships), Asset totals + situs, FBAR summary (no PII), top action items, will / POA presence, gift log within the 7y clawback window, projection assumptions, residency status + 10-year clock, vet status, applicable tax forms.',
+      'ask.what_knows.body':           'Your tracks, family roster (names + ages + citizenships), Asset totals + situs, FBAR summary (no PII), top action items, will / POA presence, gift log in the add-back period, projection assumptions, residency status + 10-year clock, vet status, applicable tax forms.',
       'ask.what_ask.title':            'Best things to ask',
       'ask.what_ask.body':             'Cross-cutting questions that span modules ("how does X interact with Y?"), upcoming-deadline reminders, scenario reasoning ("what if I…?"), checklists for situations you haven\'t hit yet, plain-English explanations of Japanese terms in your context.',
       'ask.what_cant.title':           'What it can\'t do',
@@ -2208,20 +2208,30 @@
       'estate.heirs.role.sibling':     'Sibling (兄弟姉妹)',
       'estate.heirs.code_ref':         'Civil Code §887 (descendants), §889 (ascendants and siblings), §890 (spouse), §900 (statutory shares).',
 
-      'estate.jp_tax.intro':           'Live computation using current brackets, your asset situs, and the 配偶者控除. Estimates only — actual filing requires a 税理士 within 10 months of death.',
-      'estate.jp_tax.pr_active':       'You\'re in 永住者 status ({{years}}y resident) — JP estate tax applies to your WORLDWIDE assets, not just JP-situs.',
-      'estate.jp_tax.pre_pr':          'You\'re in 非永住者 status ({{years}}y resident; {{remaining}}y until 永住者). Currently only JP-situs assets are taxable.',
-      'estate.jp_tax.gross':           'Gross estate (in scope)',
+      'estate.jp_tax.intro':           'An estimate from the assets and family you entered. It assumes each heir takes their share by law. A real return is due within 10 months of death, prepared with a 税理士.',
+      'estate.jp_tax.pr_active':       'Japan can tax everything you leave, wherever it is. The reason: {{why}}',
+      'estate.jp_tax.pre_pr':          '{{why}} Heirs counted on everything: {{n}} of {{of}}. The others count only property in Japan.',
+      'estate.jp_tax.why.settled':     'you hold a permanent, spouse or long-term resident visa.',
+      'estate.jp_tax.why.japanese':    'you are a Japanese citizen living in Japan.',
+      'estate.jp_tax.why.contractor':  'you are a contractor on SOFA status. The SOFA rule that treats people as living outside Japan covers members, civilian component and family only.',
+      'estate.jp_tax.why.assumed':     'you live in Japan and haven’t told the app your visa. On a work or student visa this can be lower. Set it in Long-Term Resident.',
+      'estate.jp_tax.why.short':       'You are on a work or student visa, so it depends on who inherits, not on your years here.',
+      'estate.jp_tax.why.sofa':        'While you are on SOFA status, it depends on who inherits. This changes the day your status ends.',
+      'estate.jp_tax.why.abroad':      'You live outside Japan, so it depends on who inherits. If you lived in Japan as a Japanese citizen in the last 10 years, everything can be taxed.',
+      'estate.jp_tax.why.unset':       'Set where you live and your visa in Long-Term Resident for a better estimate.',
+      'estate.jp_tax.heirs_note':      'The app takes the higher-tax answer where it doesn’t know: a Japanese citizen living abroad is counted on everything, which is right if they lived in Japan in the last 10 years.',
+      'estate.jp_tax.extra':           '20% extra for brothers and sisters',
+      'estate.jp_tax.gross':           'Property Japan counts',
       'estate.jp_tax.shotaku':         '小規模宅地等の特例 (residential land 80% reduction)',
-      'estate.jp_tax.clawback':        '7y clawback (gifts to heirs added back)',
+      'estate.jp_tax.clawback':        'Past gifts added back',
       'estate.jp_tax.base_deduction':  'Base deduction (¥30M + ¥6M × heirs)',
       'estate.jp_tax.taxable_estate':  'Taxable estate',
       'estate.jp_tax.total_tax':       'Total tax (before spouse credit)',
-      'estate.jp_tax.spouse_credit':   '配偶者控除',
+      'estate.jp_tax.spouse_credit':   'Spouse’s credit (only if a return is filed)',
       'estate.jp_tax.net':             'Net estate tax owed',
       'estate.jp_tax.per_heir_label':  'Per-heir breakdown',
 
-      'estate.situs.intro':            'Each account from your Asset tracker categorized by jurisdiction. JP estate tax scope: JP-situs always; worldwide once you cross 永住者 (year 6+).',
+      'estate.situs.intro':            'Your accounts by country. Japan always taxes property in Japan. Whether it taxes the rest depends on your visa and on each heir, not on how many years you have lived here.',
       'estate.situs.jp':               'JP-situs',
       'estate.situs.us':               'US-situs',
       'estate.situs.total':            'Total',
@@ -2287,7 +2297,7 @@
       'estate.secondary.tip1':          'Run the math both ways: spouse-takes-all vs splitting the estate at the first death between spouse + children. The split usually wins on combined two-step tax even though it pays more upfront.',
       'estate.secondary.tip2':          'Use 暦年贈与 from the surviving spouse to children DURING their remaining life — reduces the second-inheritance estate.',
       'estate.secondary.tip3':          '小規模宅地等の特例 timing: residential property gets 80% valuation reduction at the first death IF the heir continues to live there. Plan whether the surviving spouse or a child should inherit the home.',
-      'estate.secondary.tip4':          'Life-stage timing matters: if the surviving spouse is elderly, the second inheritance may come within 7 years — which means clawback erodes any 暦年贈与 made too late.',
+      'estate.secondary.tip4':          'Life-stage timing matters: if the surviving spouse is elderly, the second inheritance may come soon, and yearly gifts made shortly before it are added back.',
 
       'estate.loi.intro':               'A Letter of Instruction stitches together heirs, accounts, beneficiaries, gifts, will locations, funeral wishes, and a 30-day survivor checklist into one Markdown document. Generate, print, and store with your will. NOT a will — informational guidance for survivors.',
       'estate.loi.last_generated':      'Last generated',
@@ -2431,10 +2441,10 @@
 
       'family.pre_positioning.intro':  'JP inheritance tax is among the world\'s heaviest (max 55%). Lifetime gifting to children + grandchildren before death materially reduces the eventual estate tax bill. Each vehicle below has its own cap, eligibility, and pitfalls.',
       'family.pre_positioning.sunset': 'Sunset',
-      'family.pre_positioning.clawback_label': '7-year clawback (2024 reform)',
-      'family.pre_positioning.clawback_body':  'Gifts via 暦年贈与 within 7 YEARS of the donor\'s death are pulled back into the inheritance estate (was 3y pre-2024). For elderly donors this severely limits the value of last-minute gifting; the strategy works best when started 10+ years out. Lump-sum vehicles (教育資金一括贈与, 結婚・子育て) are NOT subject to this clawback.',
+      'family.pre_positioning.clawback_label': 'Gifts before death are added back',
+      'family.pre_positioning.clawback_body':  'Yearly gifts to someone who also inherits are added back to the estate if made shortly before death. Three years for a death through 2026, everything since January 1, 2024 for 2027 to 2030, seven years from 2031. ¥1M of the gifts older than three years is left out. Lump sums already in an education or marriage account follow their own rules.',
 
-      'family.gift_log.intro':         'Annual record of gifts. Use this for 暦年贈与 tracking (¥1.1M cap per recipient per year) and to document the basis for the 7-year clawback calculation.',
+      'family.gift_log.intro':         'Record gifts here each year. Each person can receive ¥1.1M a year free of gift tax, counting gifts from everyone. The estate estimate uses this list to add back gifts made shortly before death.',
       'family.gift_log.empty':         'No gifts logged. Click "Add gift" to start a year-by-year record.',
       'family.gift.year':              'Year',
       'family.gift.recipient':         'Recipient',
@@ -2449,7 +2459,7 @@
       'family.renunciation.estimated_net_worth': 'Estimated net worth (USD)',
       'family.renunciation.estimated_net_worth.help': 'Includes everything: real estate, retirement, brokerage, business interests, cash. ≥ $2M = covered expatriate.',
       'family.renunciation.estimated_avg_tax': 'Avg US net income tax, last 5y (USD)',
-      'family.renunciation.estimated_avg_tax.help': '5-year average of your US federal income tax NET of credits. ≥ $206,000 (2025) = covered expatriate.',
+      'family.renunciation.estimated_avg_tax.help': 'Average US income tax for the last 5 years, after credits. You count as a covered expatriate above $211,000 if you leave in 2026, or $218,000 in 2027.',
       'family.renunciation.consultation_complete': 'Consultation with specialist completed',
       'family.renunciation.is_covered':     'Likely covered expatriate — exit tax applies',
       'family.renunciation.not_covered':    'Below covered expatriate thresholds',
@@ -2574,7 +2584,7 @@
 
       // Long-Term Resident module
       'resident.title':                'Long-Term Resident',
-      'resident.subtitle':             'Japan-side tracking for non-SOFA US residents — 確定申告 prep, 永住権 eligibility, 10-year worldwide-asset clock, Furusato Nozei, mortgage credit, NHI awareness.',
+      'resident.subtitle':             'Japan-side tracking for non-SOFA US residents — 確定申告 prep, 永住権 eligibility, inheritances from abroad, Furusato Nozei, mortgage credit, NHI awareness.',
       'resident.badge':                'LONG-TERM RESIDENT',
       'resident.edit':                 'Edit',
       'resident.save':                 'Save',
@@ -2582,7 +2592,7 @@
 
       'resident.section.residency':    'Residency status',
       'resident.section.pr':           '永住権 (Permanent Residency) tracker',
-      'resident.section.tenyear':      '10-year worldwide-asset clock',
+      'resident.section.tenyear':      '10-year rule for what you inherit',
       'resident.section.kakutei':      '確定申告 prep (annual tax return)',
       'resident.section.furusato':     'Furusato Nozei (ふるさと納税) calculator',
       'resident.section.mortgage':     '住宅ローン控除 (mortgage tax credit)',
@@ -2599,7 +2609,7 @@
 
       'resident.residency.empty':      'No residency info yet. Click Edit to add your arrival date, visa type, and 住民票 status.',
       'resident.field.arrival':        'Arrival in Japan',
-      'resident.field.arrival.help':   'When you first established residency in Japan. Drives the 10-year worldwide-asset clock and PR eligibility math.',
+      'resident.field.arrival.help':   'When you first established residency in Japan. Used for the 10-year rule on inheritances from abroad and for PR eligibility.',
       'resident.field.juminhyo':       '住民票 registration date',
       'resident.field.juminhyo.help':  'Exact date 住民票 was filed (optional). May be later than arrival if you came on SOFA first.',
       'resident.field.juminhyo_status': '住民票 status',
@@ -2623,13 +2633,16 @@
       'resident.pr.eligible_apply':    'You\'re eligible. Application is paper-based at your local immigration office. Gather: 5y of tax records, 住民票 + 戸籍 (or equivalent), employment records, passport + residence card scans, and 2-3 character references.',
       'resident.pr.reference':         'Application requirements:',
 
-      'resident.tenyear.intro':        'Japan inheritance tax expands from JP-situs only → WORLDWIDE assets at year 10 of residency. This is a binary line — there\'s no graduation. Plan well before year 10.',
+      'resident.tenyear.intro':        'On a work or student visa, an inheritance or gift from outside Japan is taxed here once you have lived in Japan more than 10 of the last 15 years. On a permanent, spouse or long-term resident visa it is taxed from the first day.',
+      'resident.tenyear.status.all':   'On your status, an inheritance or gift from anywhere in the world is taxed in Japan now. There is no waiting period.',
+      'resident.tenyear.status.sofa':  'While you are here on SOFA status as a member, civilian component or family, these years don’t count. The rule starts the day your status ends.',
+      'resident.tenyear.status.unset': 'Set your visa in the Residency section above to see how this applies to you.',
       'resident.tenyear.empty':        'Set your arrival date in the Residency section above to see the countdown.',
-      'resident.tenyear.until':        'until 10-year mark',
+      'resident.tenyear.until':        'until the 10-year mark',
       'resident.tenyear.date':         'Year-10 anniversary',
       'resident.tenyear.past':         'You\'ve been in Japan {{years}}+ years',
-      'resident.tenyear.past.body':    'JP inheritance tax now applies to your WORLDWIDE assets — US 401(k), IRA, brokerage, real estate. Mitigation strategies (gifting, life insurance, real estate valuation, spouse deduction) all still work, just need to be planned. See the Inheritance Tax Mitigation section in Projections → Tax Strategy.',
-      'resident.tenyear.future.body':  'Before year 10: JP inheritance tax applies ONLY to JP-situs assets (your JP bank, JP real estate). After year 10: WORLDWIDE. Plan transfers to non-JP-resident heirs, restructure, or leave Japan before the clock runs out.',
+      'resident.tenyear.past.body':    'An inheritance or gift you receive from outside Japan is now taxed here. This is about what you receive. What you leave depends on your visa and your heirs: see Estate.',
+      'resident.tenyear.future.body':  'Until then, an inheritance or gift from someone who lives outside Japan is taxed here only on property in Japan. Changing to a permanent, spouse or long-term resident visa ends that at once.',
       'resident.tenyear.see_strategies': 'See full inheritance tax mitigation strategies in Projections → Tax Strategy',
 
       'resident.kakutei.intro':        '確定申告 window: Feb 16 — Mar 15 each year. Required for: self-employed, multi-employer, foreign-source income (most US persons), or claiming deductions outside year-end adjustment.',
@@ -2639,20 +2652,23 @@
       'resident.kakutei.checklist':    'Documents to gather',
       'resident.kakutei.us_person_note': 'US persons: you must ALSO file your US 1040 with worldwide income. JP tax paid is claimed on US Form 1116 as Foreign Tax Credit. Coordinate timing with your US CPA — 確定申告 typically files BEFORE the US April 15 deadline so you have JP tax info for the FTC math.',
 
-      'resident.furusato.intro':       'Annual JP tax-deductible donation system. Donate to JP municipalities, deduct from JP resident tax (above ¥2K floor), receive ~30% gift value back as 返礼品 (rice, wagyu, sake, etc.). Available to US persons — no PFIC issue (it\'s a charitable contribution).',
-      'resident.furusato.empty':       'Enter your prior-year income to see your estimated annual limit.',
+      'resident.furusato.intro':       'Give to a town in Japan and the donation above ¥2,000 comes off your Japanese taxes, up to a limit. The town can send a gift worth up to 30%. The US side can cancel the benefit: a smaller Japanese tax bill means a smaller Foreign Tax Credit, and the donation isn’t deductible on a US return.',
+      'resident.furusato.empty':       'Enter this year’s salary to see your limit.',
       'resident.furusato.estimated_limit': 'Estimated annual limit',
       'resident.furusato.planned':     'Planned donations',
       'resident.furusato.headroom':    'Remaining headroom',
-      'resident.furusato.over_limit':  'You\'re over the estimated limit. Excess donations don\'t qualify for the deduction — verify with the official calculator before donating more.',
-      'resident.furusato.estimate_note': 'Estimate based on simplified formula (~2-3% of income). For exact figure use the official calculator at',
-      'resident.furusato.calculator':  'simulator',
-      'resident.furusato.prior_income': 'Prior-year income (¥)',
-      'resident.furusato.prior_income.help': 'Total taxable income for the prior calendar year. From your 源泉徴収票 if employed, or your 確定申告 calculation.',
-      'resident.furusato.dependents':  'Number of dependents',
-      'resident.furusato.dependents.help': 'Spouse + qualifying children. Reduces your limit by ~8% per dependent.',
+      'resident.furusato.over_limit':  'You are over the limit. The part above it comes out of your own pocket.',
+      'resident.furusato.estimate_note': 'For salary only, with social insurance taken as 15% of pay. Before you give, check the US side at',
+      'resident.furusato.calculator':  'Furusato Nozei for US persons',
+      'resident.furusato.prior_income': 'This year’s salary before tax (¥)',
+      'resident.furusato.prior_income.help': 'The limit uses the year you donate, January to December, not last year. Add your bonus. It’s 支払金額 on a 源泉徴収票.',
+      'resident.furusato.dependents':  'Dependents 16–18, or 23–69',
+      'resident.furusato.dependents.help': 'Not your spouse. Children under 16 don’t change the limit.',
+      'resident.furusato.students':    'Dependents 19–22',
+      'resident.furusato.spouse':      'My spouse earns little or nothing (I claim the spouse deduction)',
+      'resident.furusato.child':       'I have a child or other dependent under 23',
       'resident.furusato.donations_planned': 'Donations planned this year (¥)',
-      'resident.furusato.donations_planned.help': 'Track your running total. If you go over the limit, the excess won\'t be deductible.',
+      'resident.furusato.donations_planned.help': 'Everything you have given or plan to give this year.',
 
       'resident.mortgage.intro':       '住宅ローン控除 — annual JP income tax credit of 0.7% of year-end home loan balance, for the first 13 years of a primary-residence mortgage.',
       'resident.mortgage.empty':       'Mark "I have a JP mortgage" in the Edit modal to see your estimated annual credit.',
@@ -2673,7 +2689,7 @@
       'resident.resources.moj.title':  'Immigration Services Agency (出入国在留管理庁)',
       'resident.resources.moj.body':   'Official 永住権 application requirements + forms. Visa renewal procedures.',
       'resident.resources.furusato.title': 'Furusato Tax Portal',
-      'resident.resources.furusato.body': 'Largest aggregator of municipality donations. Includes the official limit simulator (better accuracy than our quick estimate above).',
+      'resident.resources.furusato.body': 'The largest site for choosing a town and a gift. It doesn’t cover the US side.',
       'resident.resources.zeirishi.title': 'Find a 税理士 (zeirishi / JP tax accountant)',
       'resident.resources.zeirishi.body': 'For complex situations — inheritance pre-planning, mixed-income filings, real estate transactions — engage a 税理士. Many handle US-Japan dual filings; expect ¥100K-¥500K+ for a full annual filing depending on complexity.',
 
@@ -3520,7 +3536,7 @@
       'proj.tax.niit.body':                '3.8% on investment income above MAGI thresholds ($200K single / $250K MFJ). Stacks on top of regular tax + LTCG. NOT offsetable by foreign tax credit. Currently your projection stays below the threshold — you have headroom for Roth conversions / LTCG harvesting before triggering NIIT.',
       'proj.tax.niit.applies':             '⚠ Your projection triggers NIIT in distribution years — total {{total}} over the horizon. Time large Roth conversions and LTCG realizations to keep MAGI below the threshold.',
       'proj.tax.irmaa.title':              'IRMAA — Medicare premium surcharges (age 65+)',
-      'proj.tax.irmaa.body':               'Medicare Part B + D premiums increase based on MAGI from 2 years prior. Below the threshold ($109K single / $218K MFJ, 2026) you pay only the standard premium. Above, tiered surcharges kick in. Your projection stays under the threshold.',
+      'proj.tax.irmaa.body':               'Medicare Part B and D premiums go up with your income from two years before. At or below $112,000 single or $224,000 joint (2027) you pay only the standard premium. Your projection stays under that.',
       'proj.tax.irmaa.applies':            '⚠ IRMAA kicks in at year {{year}} (age {{age}}) — total {{total}} of Medicare premium surcharges over the horizon. A big income year (Roth conversion) at 63 affects 65 premiums.',
       'proj.tax.state.title':              'State tax',
       'proj.tax.state.body':               'You\'ve set a {{pct}}% state tax rate. Applied to all taxable income (working salary + retirement distributions + Roth conversions). For US persons in Japan claiming non-resident status, this is usually 0.',
@@ -3617,11 +3633,11 @@
       'proj.tax.nisa.title':         '⚠ NISA / iDeCo — PFIC poison for US persons',
       'proj.tax.nisa.body':          'NISA was expanded in 2024 (¥3.6M/yr, ¥18M lifetime) and iDeCo offers JP tax deductions, BUT both vehicles invest in Japanese mutual funds → PFIC treatment under US tax law. Punitive QEF/MTM elections, $1500-3000/yr to a CPA for 8621 forms per fund, no LTCG rates, no step-up at death. The JP tax savings are NEVER worth the US tax cost. Available only to non-US-person spouses.',
 
-      'proj.tax.furusato.title':     '✓ Furusato Nozei (ふるさと納税) — actually works',
-      'proj.tax.furusato.body':      'Hometown-tax donations to JP municipalities reduce your JP resident tax dollar-for-dollar (above a ¥2K floor) and you get rice/wagyu/sake gifts ~30% of the donation value. Unlike NISA/iDeCo, this is a charitable contribution — no investment, no PFIC issue. Useful for any JP tax resident; calculate your limit at furusato-tax.jp based on prior-year income.',
+      'proj.tax.furusato.title':     'Furusato Nozei (ふるさと納税): check the US side first',
+      'proj.tax.furusato.body':      'The donation above ¥2,000 comes off your Japanese taxes, up to a limit based on this year’s income, and the town can send a gift worth up to 30%. It isn’t an investment, so there is no PFIC problem. But it lowers the Japanese tax you can credit on a US return. If you still owe US tax after the credit, your US tax goes up by about what you saved, and it can cost more than the gift is worth. It works when you have Foreign Tax Credit to spare, or when the income exclusion covers all your pay. Check yours at taiganjp.com/tools/furusato-nozei-us/.',
 
-      'proj.tax.jpinheritance.title': '⚠ Japan inheritance tax — 10-year worldwide-asset clock',
-      'proj.tax.jpinheritance.body': 'Once you\'ve been a JP resident 10+ years, JP inheritance tax (10-55% progressive) applies to your WORLDWIDE assets when you die — including US 401(k), IRA, brokerage, real estate. The US-Japan estate tax treaty does not eliminate this. Plan well before year 10: gift to non-JP-resident heirs, set up trust structures, or leave Japan before the clock runs out. Year 10 is the binary line.',
+      'proj.tax.jpinheritance.title': '⚠ Japan inheritance tax can reach your US assets',
+      'proj.tax.jpinheritance.body': 'With a permanent, spouse or long-term resident visa, Japan can tax everything you leave, including a 401(k), IRA or US home, from the first day. On a work visa your own years here don’t matter: it depends on who inherits. A Japanese citizen, or a family member settled in Japan, is taxed on everything. Rates run from 10% to 55% after ¥30M plus ¥6M per heir. See Estate for your own estimate.',
 
       // Phase 4 audit — Inheritance tax mitigation strategies
       'proj.tax.jpinhmitigation.section.title':
@@ -3633,7 +3649,7 @@
       'proj.tax.jpinhmit.gifting.title':
         '1. Annual gifting (暦年贈与) — ¥1.1M/year tax-free per recipient',
       'proj.tax.jpinhmit.gifting.body':
-        'Each donor-recipient pair gets ¥1.1M tax-free per calendar year, indefinitely. A couple gifting to 2 children = ¥4.4M/yr removed from the eventual estate. Over 20 years = ¥88M removed, potentially saving ¥20M+ in inheritance tax. Caveat: gifts made within 7 years of donor\'s death are pulled back into the estate (recently extended from 3 years), so START EARLY — at least 8 years before expected death. Annual gifts above ¥1.1M trigger 10-55% gift tax on the excess.',
+        'Each person can receive ¥1.1M a year free of gift tax, counting gifts from everyone. A couple giving to 2 children can move ¥2.2M a year this way, or ¥44M over 20 years. Gifts made shortly before death are added back: three years for a death through 2026, everything since January 1, 2024 for 2027 to 2030, and seven years from 2031. Above ¥1.1M, gift tax is 10–55% of the excess.',
 
       'proj.tax.jpinhmit.spouse.title':
         '2. Spouse deduction (配偶者控除) — up to ¥160M tax-free',
@@ -3651,9 +3667,9 @@
         'If a child or co-resident heir continues to live in the inherited family home (up to 330m² of land), its taxable valuation drops 80%. A ¥200M Tokyo home becomes ¥40M for inheritance tax — potentially saving ¥40-60M in tax. Conditions: heir must be the spouse, a co-resident child, OR a non-homeowner child ("家なき子" — homeless child rule). Property must be the deceased\'s primary residence. Heir must hold until tax filing deadline.',
 
       'proj.tax.jpinhmit.education.title':
-        '5. Education lump sum gift (教育資金一括贈与) — up to ¥15M to grandchildren',
+        '5. Education lump sum gift (教育資金一括贈与) — closed to new gifts',
       'proj.tax.jpinhmit.education.body':
-        'A grandparent can gift up to ¥15M (¥5M for non-school education) to a grandchild for educational use, tax-free. Funds held in a designated bank trust account, drawn down with receipts as the grandchild incurs education costs. Unused funds at age 30 (or grandchild\'s death) revert and are taxed. Useful for accelerating wealth transfer to skipping a generation.',
+        'This closed to new money on March 31, 2026. Money put in by then keeps its tax-free treatment for school costs. Paying a grandchild’s school costs directly, as they come due, is still free of gift tax.',
 
       'proj.tax.jpinhmit.marriage.title':
         '6. Marriage / child-rearing lump sum gift (結婚・子育て資金一括贈与) — up to ¥10M',
@@ -3681,14 +3697,14 @@
         'Optional system for ≥60-year-old donors gifting to ≥18-year-old recipients: ¥25M lifetime gift exemption with the asset added back to the estate at death (at gift-time valuation). Best for transferring growth assets EARLY — locks in today\'s lower valuation. WARNING: once elected for a donor-recipient pair, you cannot revert to the annual ¥1.1M exemption with that pair. After 2024 reform, ¥1.1M/year additional exemption stacks alongside (NOT added back).',
 
       'proj.tax.jpinhmit.preten.title':
-        '11. ⚠ Pre-10-year window — your most powerful (and time-limited) lever',
+        '11. Your visa changes what Japan can tax',
       'proj.tax.jpinhmit.preten.body':
-        'For non-Japanese nationals, JP inheritance tax applies ONLY to JP-situs assets during the first 10 years of residency. Worldwide assets become taxable in year 11. If you have substantial US/Cayman/etc. assets and you\'re approaching year 10, OPTIONS: (a) gift to non-JP-resident heirs while you still have non-resident-asset status, (b) leave Japan before year 10 and re-enter later under a new residency clock, (c) for assets you intend to keep, accept the worldwide-tax exposure but front-load gifting and other strategies above. Year 10 is binary — there\'s no graduation.',
+        'On a work or student visa, assets outside Japan that go to heirs living abroad who aren’t Japanese citizens stay outside Japanese tax, however long you have lived here. That ends the day you take a permanent, spouse or long-term resident visa. If you have large assets abroad, ask a 税理士 before you change visa. The 10-of-15-years rule is a different one: it covers what you receive.',
 
       'proj.tax.jpinhmit.ustreaty.title':
         '12. US-Japan Estate Tax Treaty — limited foreign tax credit',
       'proj.tax.jpinhmit.ustreaty.body':
-        'The US-Japan estate tax treaty provides a credit for US estate tax against JP inheritance tax (and vice versa) — but the credit is limited and complex. US estate tax exemption is currently $13.6M (2024, set to halve in 2026 if Congress doesn\'t extend); for most US persons in Japan, the JP burden FAR exceeds the US burden so the treaty credit is rarely useful. Don\'t plan around it.',
+        'The treaty lets one country’s tax count against the other’s, within limits. The US taxes only estates above $15,000,000 for deaths in 2026 and $15,480,000 in 2027, so for most Americans here the Japanese tax is the real bill and there is little US tax to credit.',
 
       'proj.tax.jpinhmit.notrust.title':
         '13. ⚠ Trusts: US trusts are NOT effective for JP inheritance tax planning',
@@ -4603,7 +4619,7 @@
 
       // 長期居住者モジュール
       'resident.title':                '長期居住者',
-      'resident.subtitle':             '非 SOFA の米国人居住者向け日本側トラッキング。確定申告準備・永住権・10 年全世界資産時計・ふるさと納税・住宅ローン控除・国民健康保険のタイミングを一元管理します。',
+      'resident.subtitle':             '非 SOFA の米国人居住者向け日本側トラッキング。確定申告準備・永住権・海外からの相続・ふるさと納税・住宅ローン控除・国民健康保険のタイミングを一元管理します。',
       // Sharing & Backup module
       'share.title':                   '共有・バックアップ',
       'share.subtitle':                'データを実際に必要とする人々向けの共有ビュー生成:配偶者(読み取り専用 HTML)・遺族(拡張版遺言補足書)・CPA / アドバイザー(税務専用 JSON)。完全状態のバックアップ・復元も。アクティブに共有しない限りデバイス外には出ません。',
@@ -4866,7 +4882,7 @@
       'property.inherited_jp.point.us_estate_situs': '米国人:日本所在地不動産は米国相続税の対象外(外国資産)。ただし日本相続税の対象は居住有無問わず。Estate 所在地分析参照。',
       'property.inherited_jp.point.deed_transfer': '相続登記が 2024 年 4 月から義務化 — 認知から 3 年以内に登録、未登記は ¥10 万罰金。司法書士に依頼を。',
 
-      'property.situs_link.intro':     '各不動産の所在地が適用される相続税制度を決定。日本所在地は常に日本課税。米国所在地は米国課税で、永住者(6 年目以降)に達すると日本課税も追加。',
+      'property.situs_link.intro':     '相続税は不動産の所在地でも変わります。日本の不動産は常に日本の課税対象です。米国の不動産は、あなたの在留資格と相続する人によって日米両方の対象になり得ます。Estate を参照。',
       'property.situs_link.jp_situs':  '日本所在地不動産',
       'property.situs_link.us_situs':  '米国所在地不動産',
       'property.situs_link.open_estate': 'Estate → 資産所在地分析を開く',
@@ -5251,7 +5267,7 @@
       'decum.healthcare_bridge.point.aca_marketplace': 'ACA マーケットプレイス:米国居住時のみ利用可能。所得ベースの補助金;Premium Tax Credit(PTC)で大幅にコスト削減可能。',
       'decum.healthcare_bridge.point.private_intl': '民間海外保険(CIGNA Global・Aetna International・GeoBlue):65 歳前の日本居住退職者の主要選択肢。年齢・階層により $400-$1500+/月/人。',
       'decum.healthcare_bridge.point.jp_nhi': '日本 NHI:安価(所得ベース保険料)で日本での医療を十分カバー。日本居住者であることのみ要件 — 非 SOFA 駐在員は加入可能。',
-      'decum.healthcare_bridge.point.medicare_then_tfl': '65 歳:Medicare A(40 単位以上の労働歴で無料)+ Part B($202.90/月、海外でも支払)。TRICARE 対象退役者は TFL 解除 — TFL は海外医療をカバー。',
+      'decum.healthcare_bridge.point.medicare_then_tfl': '65 歳:Medicare A(40 単位以上の労働歴で無料)+ Part B(2027 年は $209.40/月、海外でも支払)。TRICARE 対象退役者は TFL 解除 — TFL は海外医療をカバー。',
       'decum.healthcare_bridge.see_healthcare': 'Medicare + 民間海外 + LTC 設定は医療モジュールで',
 
       'decum.resources.ssa.title':     'SSA — my Social Security',
@@ -6221,7 +6237,7 @@
       'health.fmp.point.no_iu':        '100% 認定の IU/TDIU 退役者は 100% SC と同じく FMP を全面利用可。100% 未満は SC 症状のみ。',
 
       'health.medicare.reality_label': '日本の Medicare:支払うが使わないサービス?',
-      'health.medicare.reality_body':  'Medicare は海外医療をカバーしない(狭い例外あり)。しかし Part B 保険料(2026 年 $202.90/月)は使用有無にかかわらず全額支払。継続(クレジタブル・カバレッジ・将来の帰国)か中止(年間 ~$2,400 節約)の判断は非対称 — 遅延加入罰則(12 ヶ月遅れごとに 10%、終身)で再加入は高額。判断を文書化し、毎年見直しを。',
+      'health.medicare.reality_body':  'Medicare は海外医療をカバーしない(狭い例外あり)。しかし Part B 保険料(2026 年 $202.90/月、2027 年 $209.40/月)は使用有無にかかわらず全額支払。継続(クレジタブル・カバレッジ・将来の帰国)か中止(年間 ~$2,400 節約)の判断は非対称 — 遅延加入罰則(12 ヶ月遅れごとに 10%、終身)で再加入は高額。判断を文書化し、毎年見直しを。',
       'health.medicare.enrolled':      '加入済み',
       'health.medicare.not_enrolled':  '未加入',
       'health.medicare.part_a_hint':   '入院保険 — 40 単位以上の労働歴があれば通常無料。継続を。',
@@ -6231,7 +6247,7 @@
       'health.medicare.enrolled_b':    'Part B(外来)加入',
       'health.medicare.enrolled_d':    'Part D(処方)加入',
       'health.medicare.part_b_premium': 'Part B 保険料(USD/月)',
-      'health.medicare.part_b_premium.help': '2026 年は ~$202.90/月が標準;IRMAA 階層対象(高所得者)は割増。SSA 明細書で実際の保険料を確認。',
+      'health.medicare.part_b_premium.help': '標準額は 2026 年 $202.90/月、2027 年 $209.40/月;IRMAA 階層対象(高所得者)は割増。SSA 明細書で実際の保険料を確認。',
       'health.medicare.decision_select': 'Part B 判断',
       'health.medicare.decision.enrolled':  '加入',
       'health.medicare.decision.declined':  '中止',
@@ -6440,7 +6456,7 @@
       'ask.how_to_use':                '使い方',
       'ask.how_intro':                 'Taigan は質問のたびに全状態を読み取ります — 家族構成・口座・トラック・アクション項目・贈与履歴・遺言ステータス・予測前提などすべて把握。3 つのポイント:',
       'ask.what_knows.title':          'Taigan が把握していること',
-      'ask.what_knows.body':           'トラック、家族構成(氏名・年齢・国籍)、Asset 合計と所在地、FBAR サマリー(個人情報なし)、上位アクション項目、遺言・POA の有無、7 年持ち戻し期間内の贈与記録、予測前提、居住ステータスと 10 年時計、退役軍人ステータス、適用税務フォーム。',
+      'ask.what_knows.body':           'トラック、家族構成(氏名・年齢・国籍)、Asset 合計と所在地、FBAR サマリー(個人情報なし)、上位アクション項目、遺言・POA の有無、加算対象期間内の贈与記録、予測前提、居住ステータスと 10 年時計、退役軍人ステータス、適用税務フォーム。',
       'ask.what_ask.title':            '最適な質問',
       'ask.what_ask.body':             'モジュール横断の質問(「X と Y の相互作用は?」)、期限のリマインダー、シナリオ推論(「もし〜なら?」)、未経験状況のチェックリスト、あなたのコンテキストでの日本語用語の平易な説明。',
       'ask.what_cant.title':           'できないこと',
@@ -6536,20 +6552,30 @@
       'estate.heirs.role.sibling':     '兄弟姉妹',
       'estate.heirs.code_ref':         '民法 §887(子)・§889(直系尊属・兄弟姉妹)・§890(配偶者)・§900(法定相続分)。',
 
-      'estate.jp_tax.intro':           '現行税率・資産所在地・配偶者控除を用いたリアルタイム試算です。あくまで試算であり、実際の申告は死亡から 10 ヶ月以内に税理士へご相談ください。',
-      'estate.jp_tax.pr_active':       '永住者ステータス({{years}}年居住) — 全世界資産が相続税対象(日本所在地のみではない)。',
-      'estate.jp_tax.pre_pr':          '非永住者ステータス({{years}}年居住、永住者まで {{remaining}} 年)。現在は日本所在地資産のみ課税対象。',
-      'estate.jp_tax.gross':           '相続財産総額(対象範囲)',
+      'estate.jp_tax.intro':           '入力した資産と家族からの試算です。各相続人が法定相続分どおりに取得すると仮定しています。実際の申告は死亡から 10 ヶ月以内に、税理士と行ってください。',
+      'estate.jp_tax.pr_active':       '遺す財産は、所在地にかかわらずすべて日本の課税対象になります。理由:{{why}}',
+      'estate.jp_tax.pre_pr':          '{{why}} 全財産が対象の相続人:{{of}} 人中 {{n}} 人。ほかの相続人は日本国内の財産のみが対象です。',
+      'estate.jp_tax.why.settled':     '永住者・配偶者・定住者の在留資格をお持ちのため。',
+      'estate.jp_tax.why.japanese':    '日本国籍で日本にお住まいのため。',
+      'estate.jp_tax.why.contractor':  'SOFA ステータスの契約業者のため。日本に住所がないとみなす SOFA の特例は、軍人・軍属・その家族だけが対象です。',
+      'estate.jp_tax.why.assumed':     '日本にお住まいで、在留資格が未入力のため。就労・留学などの在留資格なら少なくなる場合があります。「長期居住者」で設定してください。',
+      'estate.jp_tax.why.short':       '就労・留学などの在留資格のため、居住年数ではなく、誰が相続するかで決まります。',
+      'estate.jp_tax.why.sofa':        'SOFA ステータスの間は、誰が相続するかで決まります。ステータスが終わる日に変わります。',
+      'estate.jp_tax.why.abroad':      '日本国外にお住まいのため、誰が相続するかで決まります。日本国籍で過去 10 年以内に日本に住んでいた場合は、全財産が対象になり得ます。',
+      'estate.jp_tax.why.unset':       '「長期居住者」で居住地と在留資格を設定すると、より正確に試算できます。',
+      'estate.jp_tax.heirs_note':      '不明な点は税額が多くなる方で計算しています。海外に住む日本国籍の相続人は全財産を対象としていますが、これは過去 10 年以内に日本に住んでいた場合に当てはまります。',
+      'estate.jp_tax.extra':           '兄弟姉妹の 2 割加算',
+      'estate.jp_tax.gross':           '日本が対象とする財産',
       'estate.jp_tax.shotaku':         '小規模宅地等の特例(居住用宅地 80% 減)',
-      'estate.jp_tax.clawback':        '7 年持ち戻し(相続人への贈与加算)',
+      'estate.jp_tax.clawback':        '加算される過去の贈与',
       'estate.jp_tax.base_deduction':  '基礎控除(¥3,000 万 + ¥600 万 × 法定相続人数)',
       'estate.jp_tax.taxable_estate':  '課税相続財産',
       'estate.jp_tax.total_tax':       '相続税総額(配偶者控除前)',
-      'estate.jp_tax.spouse_credit':   '配偶者控除',
+      'estate.jp_tax.spouse_credit':   '配偶者の税額軽減(申告が条件)',
       'estate.jp_tax.net':             '純相続税額',
       'estate.jp_tax.per_heir_label':  '相続人別内訳',
 
-      'estate.situs.intro':            'Asset 一覧を所在地別に分類。相続税対象範囲:日本所在地は常に対象、永住者(6 年目以降)は全世界。',
+      'estate.situs.intro':            '口座を国別に分類しています。日本国内の財産は常に日本の課税対象です。それ以外が対象になるかは、居住年数ではなく、あなたの在留資格と各相続人の状況で決まります。',
       'estate.situs.jp':               '日本所在地',
       'estate.situs.us':               '米国所在地',
       'estate.situs.total':            '合計',
@@ -6615,7 +6641,7 @@
       'estate.secondary.tip1':          '両方を計算:配偶者全額 vs 一次相続で配偶者+子に分割。後者が前払い税は多いが、2 段階合計では通常勝つ。',
       'estate.secondary.tip2':          '生存配偶者から子への 暦年贈与 を残りの生涯に活用 — 二次相続財産を圧縮。',
       'estate.secondary.tip3':          '小規模宅地等の特例 のタイミング:相続人が居住継続する場合、一次相続で居住用不動産は 80% 減額。配偶者が継ぐべきか子が継ぐべきか計画を。',
-      'estate.secondary.tip4':          'ライフステージのタイミング:生存配偶者が高齢の場合、二次相続が 7 年以内に来る可能性 — その場合、遅すぎる 暦年贈与 は持ち戻しで効果が消える。',
+      'estate.secondary.tip4':          'ライフステージのタイミング:生存配偶者が高齢の場合、二次相続が早く来る可能性があり、直前の暦年贈与は相続財産に加算されます。',
 
       'estate.loi.intro':               '遺言補足書は、相続人・口座・受取人・贈与・遺言保管場所・葬儀希望・遺族向け 30 日チェックリストを 1 つの Markdown 文書に統合します。生成して印刷し、遺言と一緒に保管してください。遺言そのものではなく、遺族向けの情報指針としてお使いください。',
       'estate.loi.last_generated':      '最終生成',
@@ -6759,10 +6785,10 @@
 
       'family.pre_positioning.intro':  '日本の相続税は世界最高水準(最大 55%)。生前の子・孫への贈与は最終的な相続税負担を大幅に削減。各制度に独自の上限・要件・落とし穴があります。',
       'family.pre_positioning.sunset': '適用期限',
-      'family.pre_positioning.clawback_label': '7 年持ち戻し(2024 年改正)',
-      'family.pre_positioning.clawback_body':  '暦年贈与は贈与者死亡前 7 年以内のものが相続財産に持ち戻し対象(2024 年以前は 3 年)。高齢者の駆け込み贈与の効果が大幅減 — 戦略は 10 年以上前から開始すべき。一括贈与制度(教育資金一括贈与・結婚・子育て)は持ち戻し対象外。',
+      'family.pre_positioning.clawback_label': '死亡前の贈与は加算されます',
+      'family.pre_positioning.clawback_body':  '相続人への暦年贈与は、死亡の直前に行われた分が相続財産に加算されます。2026 年までの死亡は 3 年分、2027〜2030 年は 2024 年 1 月 1 日以降の分、2031 年以降は 7 年分です。3 年より前の贈与は合計 100 万円まで加算されません。教育資金・結婚子育て資金の一括贈与は別のルールです。',
 
-      'family.gift_log.intro':         '年次贈与記録。暦年贈与の追跡(受取人ごとに ¥110 万まで)と 7 年持ち戻し計算の根拠資料として使用。',
+      'family.gift_log.intro':         '毎年の贈与を記録します。受け取る人 1 人につき、全員からの合計で年 110 万円まで贈与税がかかりません。相続税の試算では、この記録をもとに死亡前の贈与を加算します。',
       'family.gift_log.empty':         '贈与記録なし。「贈与記録」から年次記録を開始してください。',
       'family.gift.year':              '年',
       'family.gift.recipient':         '受取人',
@@ -6777,7 +6803,7 @@
       'family.renunciation.estimated_net_worth': '推定純資産(米ドル)',
       'family.renunciation.estimated_net_worth.help': 'すべて含む:不動産・年金・証券・事業持分・現金。$200 万以上 = 対象拡大者。',
       'family.renunciation.estimated_avg_tax': '過去 5 年の米国所得税平均(米ドル)',
-      'family.renunciation.estimated_avg_tax.help': '過去 5 年の連邦所得税(税額控除後)の平均。$206,000(2025 年)以上 = 対象拡大者。',
+      'family.renunciation.estimated_avg_tax.help': '過去 5 年の連邦所得税(税額控除後)の平均。2026 年の離脱は 211,000 ドル、2027 年は 218,000 ドルを超えると対象拡大者になります。',
       'family.renunciation.consultation_complete': '専門家相談完了',
       'family.renunciation.is_covered':     '対象拡大者の可能性 — 出国税が適用',
       'family.renunciation.not_covered':    '対象拡大者の閾値以下',
@@ -6907,7 +6933,7 @@
 
       'resident.section.residency':    '居住ステータス',
       'resident.section.pr':           '永住権 取得トラッカー',
-      'resident.section.tenyear':      '10年全世界資産時計',
+      'resident.section.tenyear':      '相続する側の 10 年ルール',
       'resident.section.kakutei':      '確定申告準備',
       'resident.section.furusato':     'ふるさと納税 計算機',
       'resident.section.mortgage':     '住宅ローン控除',
@@ -6924,7 +6950,7 @@
 
       'resident.residency.empty':      '居住情報なし。「編集」で来日日・在留資格・住民票登録状況を入力してください。',
       'resident.field.arrival':        '来日日',
-      'resident.field.arrival.help':   '日本居住開始日。10年全世界資産時計と永住権資格計算の基準。',
+      'resident.field.arrival.help':   '日本居住開始日。海外からの相続の 10 年ルールと、永住権の資格計算に使います。',
       'resident.field.juminhyo':       '住民票登録日',
       'resident.field.juminhyo.help':  '住民票を登録した正確な日付(任意)。SOFA 開始の場合は来日日より遅いことがあります。',
       'resident.field.juminhyo_status': '住民票登録状況',
@@ -6948,13 +6974,16 @@
       'resident.pr.eligible_apply':    '申請可能です。地方入国管理局で書面申請。準備物:5年分の納税記録、住民票・戸籍(または同等)、雇用記録、パスポート・在留カード写し、身元保証人 2-3 名。',
       'resident.pr.reference':         '申請要件:',
 
-      'resident.tenyear.intro':        '日本相続税の対象が「日本国内資産のみ」→「全世界資産」に拡大するのは居住 10 年目。閾値式で経過措置なし。10 年目より前に対策を。',
+      'resident.tenyear.intro':        '就労・留学などの在留資格の人は、過去 15 年のうち日本に住んだ期間が 10 年を超えると、海外からの相続・贈与も日本の課税対象になります。永住者・配偶者・定住者の在留資格では初日から対象です。',
+      'resident.tenyear.status.all':   '現在の在留資格では、世界のどこからの相続・贈与も、すでに日本の課税対象です。待機期間はありません。',
+      'resident.tenyear.status.sofa':  '軍人・軍属・その家族として SOFA ステータスで滞在している間は、この年数に数えません。ステータスが終わる日からルールが始まります。',
+      'resident.tenyear.status.unset': '上の「居住ステータス」で在留資格を設定すると、適用されるルールが表示されます。',
       'resident.tenyear.empty':        '上の「居住ステータス」で来日日を設定するとカウントダウンが表示されます。',
-      'resident.tenyear.until':        '10 年目まで',
+      'resident.tenyear.until':        '10 年まで',
       'resident.tenyear.date':         '10 年目記念日',
       'resident.tenyear.past':         '日本居住 {{years}} 年以上',
-      'resident.tenyear.past.body':    '日本相続税は全世界資産に適用 — 米国 401(k)・IRA・証券・不動産も対象。軽減策(贈与・生命保険・不動産評価減・配偶者控除)はすべて有効ですが計画が必要。Projections → Tax Strategy の相続税対策セクション参照。',
-      'resident.tenyear.future.body':  '10 年目までは日本相続税は日本国内資産(日本銀行口座・日本不動産)のみに適用。10 年目以降は全世界。非居住相続人への移転、再構成、または 10 年到達前の出国を計画。',
+      'resident.tenyear.past.body':    '海外から受け取る相続・贈与も、日本の課税対象です。これは受け取る側のルールです。遺す財産の扱いは、あなたの在留資格と相続人によって決まります。Estate を参照。',
+      'resident.tenyear.future.body':  'それまでは、海外に住む人からの相続・贈与は日本国内の財産だけが対象です。永住者・配偶者・定住者の在留資格に変わると、その時点で終わります。',
       'resident.tenyear.see_strategies': '相続税の完全な軽減策は Projections → Tax Strategy で確認',
 
       'resident.kakutei.intro':        '確定申告期間: 毎年 2/16 〜 3/15。対象:自営業・複数雇用主・海外源泉所得(米国人ほぼ該当)・年末調整外の控除申請者。',
@@ -6964,20 +6993,23 @@
       'resident.kakutei.checklist':    '準備書類',
       'resident.kakutei.us_person_note': '米国人:全世界所得を米国 1040 でも申告必須。日本側で支払った税金は米国 Form 1116 で外国税額控除として請求。米国 4/15 締切前に確定申告を完了させて、FTC 計算用の日本税情報を確保するのが標準。',
 
-      'resident.furusato.intro':       '日本の年次寄附控除制度です。日本の自治体に寄附すると、住民税から控除(¥2,000 を除く)を受けられ、寄附額の約 30% 相当の返礼品(米・和牛・酒など)が届きます。寄附行為のため PFIC 問題はなく、米国人にも有効です。',
-      'resident.furusato.empty':       '前年の所得を入力すると年間限度額が表示されます。',
+      'resident.furusato.intro':       '日本の自治体に寄附すると、2,000 円を超える部分が限度額まで日本の税金から差し引かれ、寄附額の 3 割までの返礼品を受け取れます。ただし米国側で効果が消えることがあります。日本の税金が減ると外国税額控除も減り、この寄附は米国の申告では控除できません。',
+      'resident.furusato.empty':       '今年の給与を入力すると限度額が表示されます。',
       'resident.furusato.estimated_limit': '推定年間限度額',
       'resident.furusato.planned':     '計画寄附額',
       'resident.furusato.headroom':    '残り余地',
-      'resident.furusato.over_limit':  '推定限度額を超えています。超過分は控除対象外 — 追加寄附前に公式計算ツールで確認を。',
-      'resident.furusato.estimate_note': '簡易計算式での推定(所得の 2-3%)。正確な金額は公式計算ツールで',
-      'resident.furusato.calculator':  'シミュレーター',
-      'resident.furusato.prior_income': '前年所得(¥)',
-      'resident.furusato.prior_income.help': '前年の課税所得合計。給与所得者は源泉徴収票、それ以外は確定申告計算結果から。',
-      'resident.furusato.dependents':  '扶養人数',
-      'resident.furusato.dependents.help': '配偶者 + 適格扶養親族。1 人につき限度額が約 8% 減少。',
+      'resident.furusato.over_limit':  '限度額を超えています。超えた分は自己負担になります。',
+      'resident.furusato.estimate_note': '給与収入のみ、社会保険料を給与の 15% とした計算です。寄附の前に米国側の影響を確認:',
+      'resident.furusato.calculator':  '米国人向けふるさと納税ツール',
+      'resident.furusato.prior_income': '今年の給与収入(税引前・¥)',
+      'resident.furusato.prior_income.help': '限度額は前年ではなく、寄附する年(1〜12 月)の収入で決まります。賞与も含めてください。源泉徴収票の「支払金額」にあたります。',
+      'resident.furusato.dependents':  '扶養親族(16〜18 歳、23〜69 歳)',
+      'resident.furusato.dependents.help': '配偶者は含めません。16 歳未満の子は限度額に影響しません。',
+      'resident.furusato.students':    '扶養親族(19〜22 歳)',
+      'resident.furusato.spouse':      '配偶者控除を受けている(配偶者の収入がないか少ない)',
+      'resident.furusato.child':       '23 歳未満の子や扶養親族がいる',
       'resident.furusato.donations_planned': '今年計画している寄附額(¥)',
-      'resident.furusato.donations_planned.help': '累計を記録。限度額超過分は控除対象外。',
+      'resident.furusato.donations_planned.help': '今年すでに寄附した分と予定分の合計。',
 
       'resident.mortgage.intro':       '住宅ローン控除は、年末ローン残高の 0.7% を所得税から控除する制度です。新築の主たる住居を取得してから 13 年間適用されます。',
       'resident.mortgage.empty':       '「編集」で日本のローンありにチェックすると年間控除額の試算が表示されます。',
@@ -6998,7 +7030,7 @@
       'resident.resources.moj.title':  '出入国在留管理庁',
       'resident.resources.moj.body':   '永住権申請の公式要件・申請書類。在留資格更新手続き。',
       'resident.resources.furusato.title': 'ふるさと納税ポータル',
-      'resident.resources.furusato.body': '自治体寄附の最大級アグリゲーター。公式限度額シミュレーター(本ツールの簡易推定より正確)。',
+      'resident.resources.furusato.body': '自治体と返礼品を選べる最大級のサイト。米国側の影響は扱っていません。',
       'resident.resources.zeirishi.title': '税理士検索',
       'resident.resources.zeirishi.body': '複雑な状況(相続事前計画・多源泉所得・不動産取引)は税理士へ。米日デュアル申告対応者多数;年次申告で複雑度に応じ ¥10 万-50 万円程度。',
 
@@ -7843,7 +7875,7 @@
       'proj.tax.niit.body':                'MAGI 閾値($20万単身 / $25万 MFJ)超過分の投資所得に 3.8%。通常税 + LTCG に上乗せ。外国税額控除では相殺不可。現状の予測は閾値以下 — Roth 変換 / LTCG 実現の余地あり。',
       'proj.tax.niit.applies':             '⚠ 退職後の年で NIIT が発生 — 予測期間合計 {{total}}。MAGI を閾値以下に保つよう Roth 変換と LTCG 実現タイミングを調整。',
       'proj.tax.irmaa.title':              'IRMAA(メディケア保険料加算・65 歳〜)',
-      'proj.tax.irmaa.body':               'メディケア Part B+D 保険料は 2 年前の MAGI に基づき上昇。閾値($10.3万単身 / $20.6万 MFJ、2024)以下なら標準保険料のみ。現状の予測は閾値以下。',
+      'proj.tax.irmaa.body':               'メディケア Part B・D の保険料は 2 年前の所得に応じて上がります。単身 112,000 ドル、夫婦合算 224,000 ドル(2027 年)以下なら標準保険料のみです。現状の予測は閾値以下です。',
       'proj.tax.irmaa.applies':            '⚠ {{year}}年(年齢 {{age}})から IRMAA 発生 — 予測期間合計 {{total}}。63歳の大型所得イベント(Roth 変換)は 65歳の保険料に影響。',
       'proj.tax.state.title':              '州税',
       'proj.tax.state.body':               '{{pct}}% の州税レートを設定中。全課税所得(就労給与 + 退職分配 + Roth 変換)に適用。日本居住・非居住者扱いの米国人は通常 0%。',
@@ -7936,11 +7968,11 @@
       'proj.tax.nisa.title':         '⚠ NISA / iDeCo:米国人には PFIC リスク',
       'proj.tax.nisa.body':          'NISA は 2024 年に拡充(年 ¥3.6M、生涯 ¥18M)、iDeCo は日本側で所得控除あり。しかし両者とも日本籍投資信託で運用 → 米国税法上 PFIC 扱い。QEF/MTM 選択は懲罰的、ファンドごと年間 $1,500-3,000 の 8621 申告費用、LTCG レート不適用、相続時の取得価額ステップアップなし。日本側の節税効果が米国側のコストを上回ることはありません。米国人ではない配偶者のみ利用可。',
 
-      'proj.tax.furusato.title':     '✓ ふるさと納税:米国人にも有効',
-      'proj.tax.furusato.body':      'ふるさと納税は日本住民税からの控除(¥2,000 を除く)+ 寄附額の約30%相当の返礼品。NISA/iDeCo と異なり寄附行為のため PFIC 問題なし。日本居住者全員に有効。前年所得から limit を furusato-tax.jp 等で算出。',
+      'proj.tax.furusato.title':     'ふるさと納税:先に米国側を確認',
+      'proj.tax.furusato.body':      '2,000 円を超える寄附額は、今年の収入で決まる限度額まで日本の税金から差し引かれ、寄附額の 3 割までの返礼品を受け取れます。投資ではないため PFIC の問題はありません。ただし、米国の申告で控除できる日本の税金が減ります。外国税額控除を使っても米国税が残る人は、節税分とほぼ同じだけ米国税が増え、返礼品の価値を超える負担になることがあります。効果があるのは、外国税額控除に余りがある場合か、給与全額が海外勤労所得控除の範囲に収まる場合です。taiganjp.com/tools/furusato-nozei-us/ で確認できます。',
 
-      'proj.tax.jpinheritance.title': '⚠ 相続税:居住 10 年で全世界資産が対象に',
-      'proj.tax.jpinheritance.body': '日本居住 10 年以上で日本相続税(10-55% 累進)の対象が全世界資産に拡大 — 米国 401(k)・IRA・証券口座・不動産も含む。米日相続税条約でも完全には消えません。10 年経過前の対策が肝要:非居住の相続人への生前贈与、信託の活用、または 10 年以内の出国検討。10 年目が決定的な分岐点。',
+      'proj.tax.jpinheritance.title': '⚠ 日本の相続税は米国資産にも及びます',
+      'proj.tax.jpinheritance.body': '永住者・配偶者・定住者の在留資格では、401(k)・IRA・米国の自宅を含め、遺す財産すべてが初日から日本の課税対象になります。就労ビザの場合、あなた自身の居住年数は関係なく、誰が相続するかで決まります。日本国籍の人や日本に定住する家族は全財産が対象です。基礎控除(3,000 万円+相続人 1 人 600 万円)を超えた部分に 10〜55% の税率がかかります。試算は Estate を参照。',
 
       // Phase 4 監査 — 相続税対策
       'proj.tax.jpinhmitigation.section.title':
@@ -7952,7 +7984,7 @@
       'proj.tax.jpinhmit.gifting.title':
         '1. 暦年贈与 — 受贈者一人あたり年 ¥110 万まで非課税',
       'proj.tax.jpinhmit.gifting.body':
-        '贈与者・受贈者ペアごとに暦年あたり ¥110 万まで非課税(無期限)。夫婦から子 2 人へ = 年間 ¥440 万を将来の遺産から除外。20 年で ¥8,800 万、相続税で ¥2,000 万以上の節税可能性。注意:贈与から 7 年以内に贈与者が死亡した場合は遺産に持ち戻し(2024 年改正で 3 年→ 7 年に延長)。死亡予測の 8 年以上前から開始が望ましい。¥110 万超は 10-55% の贈与税。',
+        '受け取る人 1 人につき、全員からの合計で年 110 万円まで贈与税がかかりません。夫婦から子 2 人なら年 220 万円、20 年で 4,400 万円を移せます。死亡前の贈与は加算されます。2026 年までの死亡は 3 年分、2027〜2030 年は 2024 年 1 月 1 日以降の分、2031 年以降は 7 年分です。110 万円を超える部分には 10〜55% の贈与税がかかります。',
 
       'proj.tax.jpinhmit.spouse.title':
         '2. 配偶者控除 — ¥1.6 億円(または相続財産の 50%)まで非課税',
@@ -7970,9 +8002,9 @@
         '配偶者または同居する相続人が引き継いで居住する場合、自宅敷地(330m² まで)の課税評価額が 80% 減。¥2 億の東京の自宅 → 相続税評価額 ¥4,000 万、相続税で ¥4,000-6,000 万の節税可能。条件:相続人が配偶者・同居の子、または持ち家のない子(「家なき子」ルール)。被相続人の居住用住宅であること。申告期限まで保有継続。',
 
       'proj.tax.jpinhmit.education.title':
-        '5. 教育資金一括贈与 — 孫等への ¥1,500 万まで非課税',
+        '5. 教育資金一括贈与 — 新規受付は終了',
       'proj.tax.jpinhmit.education.body':
-        '祖父母から孫への教育資金贈与:¥1,500 万(学校外教育は ¥500 万)まで非課税。指定金融機関の信託口座で管理、教育費発生時に領収書で引き出し。30 歳到達(または受贈者死亡)時に未使用残額が課税対象に。世代飛ばしによる相続税圧縮に有効。',
+        '2026 年 3 月 31 日で新規の拠出は終了しました。それまでに拠出した資金は、教育費に使う限り非課税のままです。必要な都度、孫の教育費を直接支払う場合は、今も贈与税がかかりません。',
 
       'proj.tax.jpinhmit.marriage.title':
         '6. 結婚・子育て資金一括贈与 — ¥1,000 万まで非課税',
@@ -8000,14 +8032,14 @@
         '60 歳以上の贈与者から 18 歳以上の受贈者への選択制度:累計 ¥2,500 万までの贈与は贈与税ゼロ、ただし死亡時に贈与時の評価額で遺産に持ち戻し。値上がり予想資産の早期移転に有効(現在の低い評価額をロックイン)。注意:一度選択すると当該贈与者・受贈者ペアでは暦年贈与に戻せない。2024 年改正後、年 ¥110 万の追加非課税枠が併用可能(こちらは持ち戻し対象外)。',
 
       'proj.tax.jpinhmit.preten.title':
-        '11. ⚠ 居住 10 年前の窓口 — 最も強力で時間限定の手段',
+        '11. 在留資格で課税範囲が変わる',
       'proj.tax.jpinhmit.preten.body':
-        '日本国籍以外の方は、日本居住 10 年未満の間は日本国内資産のみが相続税対象。11 年目から全世界資産が対象に。米国・ケイマン等の海外資産が多く 10 年目が近い場合の選択肢:(a) 非居住相続人への贈与で資産移転、(b) 10 年到達前に出国し、後日新たな居住期間で再入国、(c) 残す資産は全世界課税を受け入れつつ前述の対策を前倒し実行。10 年は閾値式 — 経過措置なし。',
+        '就労・留学などの在留資格の間は、日本国籍がなく海外に住む相続人に渡る海外資産は、居住年数にかかわらず日本の課税対象外です。永住者・配偶者・定住者の在留資格になった日に終わります。海外資産が大きい場合は、在留資格を変更する前に税理士へ相談してください。「15 年のうち 10 年」は別のルールで、受け取る財産に関するものです。',
 
       'proj.tax.jpinhmit.ustreaty.title':
         '12. 米日相続税条約 — 限定的な外国税額控除',
       'proj.tax.jpinhmit.ustreaty.body':
-        '米日相続税条約は米国遺産税を日本相続税から控除可(逆も同様)— ただし限定的かつ複雑。米国遺産税の基礎控除は現在 $13.6M(2024、2026 年に半減予定)で、日本居住の米国人にとっては日本相続税の負担が米国を遥かに上回るため条約控除は実用的にあまり役立たない。これに依存した計画は避けてください。',
+        '条約により、一方の国の税を他方の税から一定の範囲で控除できます。米国の遺産税がかかるのは、2026 年の死亡で 1,500 万ドル、2027 年で 1,548 万ドルを超える遺産だけです。日本に住む米国人の多くにとって実際の負担は日本の相続税で、控除できる米国税はほとんどありません。',
 
       'proj.tax.jpinhmit.notrust.title':
         '13. ⚠ 信託:米国信託は日本相続税対策には機能しない',

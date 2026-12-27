@@ -253,7 +253,7 @@
   function isPrForTax() {
     if (TB.resident && typeof TB.resident.yearsInJapan === 'function') {
       const yrs = TB.resident.yearsInJapan();
-      return yrs != null && yrs >= 6;
+      return yrs != null && yrs >= 5; // income tax: over 5 of the last 10 years
     }
     return false;
   }

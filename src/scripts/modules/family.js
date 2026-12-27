@@ -92,8 +92,8 @@
       cap_unit_en: 'per recipient per year',
       cap_unit_jp: '受取人一人あたり年間',
       sunset: null,
-      notes_en: '¥1.1M tax-free gift per recipient per year. Multiple recipients (kids + grandkids + spouse) compound. ⚠ 7-year clawback (expanded from 3y in 2024): gifts within 7y of death pulled back into estate.',
-      notes_jp: '受取人一人あたり年間 ¥110 万まで贈与税非課税。複数の受取人(子・孫・配偶者)に対して並列適用可能。⚠ 2024 年改正で持ち戻し期間が 3 年→7 年に延長:死亡前 7 年以内の贈与は相続財産に加算。',
+      notes_en: '¥1.1M tax-free gift per recipient per year. Multiple recipients (kids + grandkids + spouse) compound. ⚠ Gifts made shortly before death are added back to the estate (3 years now, growing to 7 by 2031).',
+      notes_jp: '受取人一人あたり年間 ¥110 万まで贈与税非課税。複数の受取人(子・孫・配偶者)に対して並列適用可能。⚠ 死亡前の贈与は相続財産に加算されます(現在 3 年、2031 年までに 7 年へ段階的に延長)。',
     },
     {
       id: '教育資金一括贈与',
@@ -234,13 +234,13 @@
       ],
       cons_en: [
         'Locked to education spending — non-education use = gift tax retroactively',
-        'Sunset Mar 31, 2026 (last extension was 2023 reform; further extension uncertain — verify current status with NTA)',
+        'Closed to new money since March 31, 2026. Only money put in by then keeps the tax-free treatment',
         'Unused balance on the beneficiary\'s 30th birthday or donor\'s death is taxed',
         'Indirect: a US-person grandchild beneficiary should not personally control the account — foreign-account reporting exposure (FBAR / 8938)',
       ],
       cons_jp: [
         '教育費使用に限定 — 教育目的以外に使うと遡って贈与税が課税される',
-        '2026年3月31日で終了予定(前回の延長は2023年度改正。さらなる延長は未定 — 国税庁で最新状況を要確認)',
+        '2026年3月31日で新規の拠出は終了。それまでに拠出した資金のみ非課税が続きます',
         '受益者の30歳到達時または贈与者死亡時の残額は課税対象',
         '間接的な論点:米国人である孫の受益者が口座を自ら管理すべきではない — 外国口座報告義務(FBAR/8938)の対象になり得る',
       ],
@@ -279,10 +279,10 @@
   // Renunciation thresholds — covered expatriate test (any of three).
   // Sourced from IRC §877A. Inflation-adjusted annually.
   //   - net_worth_usd       : $2M (statutory, NOT inflation-adjusted)
-  //   - avg_tax_5y_usd      : ~$201K (2024) → $206K (2025) → ~$212K (2026)
+  //   - avg_tax_5y_usd      : $206K (2025) → $211K (2026) → $218K (2027)
   //                           IRS Rev. Proc. each year sets the figure
   //   - exclusion_usd       : §877A gain-exclusion amount, inflation-adj
-  //                           ($821K in 2024, $890K in 2025, ~$916K in 2026)
+  //                           ($890K in 2025, $910K in 2026, $940K in 2027)
   //   - fee_dos_usd         : DOS administrative fee for CLN processing.
   //                           $450 effective Apr 13, 2026 (final rule
   //                           in Fed Reg 2026-04931, published Mar 13,
@@ -295,8 +295,9 @@
   //                           jp.usembassy.gov fees page.)
   const COVERED_EXPATRIATE = {
     net_worth_usd: 2_000_000,
-    avg_tax_5y_usd: 206_000,
-    exclusion_usd: 890_000,
+    // By the year you expatriate: TB.constants.EXPATRIATION.
+    avg_tax_5y_usd: TB.constants.EXPATRIATION.avg_tax_5y_usd,
+    exclusion_usd: TB.constants.EXPATRIATION.exclusion_usd,
     fee_dos_usd: 450,
     fee_dos_effective_date: '2026-04-13',
     fee_dos_prior_usd: 2_350,
@@ -517,8 +518,8 @@
       id: 'gift_log',
       label_en: 'Gift log',
       label_jp: '贈与記録',
-      description_en: 'Year-by-year record of gifts. Used for 7y clawback computation.',
-      description_jp: '年次贈与記録。7 年持ち戻し計算に使用。',
+      description_en: 'Year-by-year record of gifts. Used to add back gifts made shortly before death.',
+      description_jp: '年次贈与記録。死亡前の贈与の加算計算に使用。',
       auto_show: () => true,
       builder: () => buildGiftLogCard(),
     },
@@ -1149,7 +1150,7 @@
       card.appendChild(wrap);
     });
 
-    // 7-year clawback emphasis
+    // Gifts added back to the estate
     card.appendChild(el('div', {
       style: {
         padding: 'var(--tb-sp-2) var(--tb-sp-3)', borderLeft: '3px solid var(--tb-warn)',
@@ -1360,7 +1361,7 @@
     const nw = r.estimated_net_worth_usd || 0;
     const tx = r.estimated_avg_tax_5y_usd || 0;
     const isCoveredByWorth = nw >= COVERED_EXPATRIATE.net_worth_usd;
-    const isCoveredByTax = tx >= COVERED_EXPATRIATE.avg_tax_5y_usd;
+    const isCoveredByTax = tx > COVERED_EXPATRIATE.avg_tax_5y_usd;
     const isCovered = isCoveredByWorth || isCoveredByTax;
 
     const analysis = el('div', {

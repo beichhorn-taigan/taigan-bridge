@@ -475,8 +475,8 @@
                   || a.veteran === 'retired',
       question_en: 'Where are you with Medicare?',
       question_jp: 'Medicare(米国の高齢者医療保険)の状況は?',
-      helpText_en: 'Medicare eligibility starts at age 65. Part A is free with 40 quarters of work history; Part B has a monthly premium ($202.90/mo in 2026, with IRMAA surcharges based on MAGI). Living abroad doesn\'t exempt you from Part B premiums if you\'re enrolled, and the late-enrollment penalty is permanent. The Healthcare module surfaces what to do based on this.',
-      helpText_jp: 'Medicare の受給開始は 65 歳。Part A は 40 単位以上の労働歴で無料、Part B は月額保険料($202.90/月 2026 年)+ MAGI ベースの IRMAA 加算あり。海外居住でも加入中は Part B 保険料は支払い必要、加入遅延ペナルティは永続。Healthcare モジュールでこの回答に基づき対応を案内します。',
+      helpText_en: 'Medicare eligibility starts at age 65. Part A is free with 40 quarters of work history; Part B has a monthly premium ($202.90/mo in 2026, $209.40 in 2027, with IRMAA surcharges based on MAGI). Living abroad doesn\'t exempt you from Part B premiums if you\'re enrolled, and the late-enrollment penalty is permanent. The Healthcare module surfaces what to do based on this.',
+      helpText_jp: 'Medicare の受給開始は 65 歳。Part A は 40 単位以上の労働歴で無料、Part B は月額保険料(2026 年 $202.90/月、2027 年 $209.40/月)+ MAGI ベースの IRMAA 加算あり。海外居住でも加入中は Part B 保険料は支払い必要、加入遅延ペナルティは永続。Healthcare モジュールでこの回答に基づき対応を案内します。',
       options: [
         { value: 'enrolled_a_b',   label_en: 'Enrolled in both Part A and Part B',           label_jp: 'Part A・Part B 両方に加入済み' },
         { value: 'enrolled_a_only', label_en: 'Enrolled in Part A only (deferring Part B)',   label_jp: 'Part A のみ加入(Part B 据え置き)' },

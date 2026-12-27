@@ -184,11 +184,11 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
     }
     const giftsLog = TB.state.get('family.gifts_log') || [];
     if (giftsLog.length > 0) {
-      const cutoff = new Date().getFullYear() - 7;
+      const cutoff = TB.inheritance.giftsFrom(new Date().getFullYear());
       const inWindow = giftsLog.filter((g) => g.year >= cutoff);
       if (inWindow.length > 0) {
         const total = inWindow.reduce((s, g) => s + (g.amount_jpy || 0), 0);
-        lines.push('## Gifts in 7y Clawback Window');
+        lines.push('## Gifts recent enough to be added back to the estate');
         lines.push('- ' + inWindow.length + ' gifts, ¥' + total.toLocaleString() + ' total');
         lines.push('');
       }
@@ -217,19 +217,20 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
         if (residency.visa_status) lines.push('- Visa: ' + residency.visa_status);
         if (residency.juminhyo_status) lines.push('- 住民票: ' + residency.juminhyo_status);
         if (residency.permanent_residency) lines.push('- 永住者 (PR) granted: yes');
-        if (yrs != null && yrs >= 6) lines.push('- 永住者 tax status: ACTIVE (worldwide assets in JP scope)');
+        if (yrs != null && yrs >= 5) lines.push('- Income tax: over 5 of the last 10 years in Japan, so worldwide income is taxed');
+        lines.push('- Inheritance tax position: ' + TB.resident.inheritanceStatus().basis);
         lines.push('');
       }
       try {
         const clock = TB.resident.tenYearClock();
         if (clock) {
-          lines.push('## 10-year Worldwide-Asset Clock');
+          lines.push('## 10-year rule for inheritances and gifts RECEIVED from abroad (work-type visa)');
           if (clock.days < 0) {
-            lines.push('- PAST: worldwide-asset scope already active for ' +
+            lines.push('- PAST: taxed in Japan already for ' +
               Math.abs(Math.round(clock.days / 365)) + 'y');
           } else {
             lines.push('- ' + Math.floor(clock.days / 365) + 'y ' +
-              Math.round((clock.days % 365) / 30) + 'mo until JP estate scope expands to worldwide');
+              Math.round((clock.days % 365) / 30) + 'mo until what the user receives from abroad is taxed in Japan');
           }
           lines.push('');
         }
@@ -628,8 +629,8 @@ Tone: direct, knowledgeable, respectful of the user's time. You're talking to so
         cat: 'estate',
       });
       out.push({
-        en: 'What\'s the 10-year worldwide-asset clock and how does it affect me?',
-        jp: '10 年全世界資産時計とは何で、私にどう影響しますか?',
+        en: 'How do my visa and my heirs change what Japan can tax when I die?',
+        jp: '在留資格と相続人によって、私の死亡時に日本が課税できる範囲はどう変わりますか?',
         cat: 'estate',
       });
     }

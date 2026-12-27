@@ -12,14 +12,14 @@
  *
  *   Family.members            →  法定相続人 (statutory heirs) + shares
  *                                per Civil Code §887, §889, §890
- *   Family.gifts_log          →  7-year clawback addition to estate
+ *   Family.gifts_log          →  gifts added back to the estate
  *   Family.renunciation       →  §2801 transfer-tax warnings
  *   Assets.accounts           →  situs analysis (JP vs US-taxable scope),
  *                                beneficiary inventory, JP/US estate-tax
  *                                exposure
  *   Document Vault.items      →  will / POA / advance-directive presence
  *                                + expiry tracking
- *   Resident.residency        →  10-year worldwide-asset clock determines
+ *   Resident.residency        →  visa and status decide
  *                                whether worldwide or JP-situs-only is
  *                                the JP estate base
  *   Veteran.survivor          →  SBP coordination
@@ -63,37 +63,10 @@
   // JP inheritance tax brackets — applied per-heir on their statutory
   // share. Each entry: { upper_jpy, rate, deduction_jpy }.
   // Tax = share × rate − deduction.
-  const JP_BRACKETS = [
-    { upper:    10_000_000, rate: 0.10, ded:           0 },
-    { upper:    30_000_000, rate: 0.15, ded:     500_000 },
-    { upper:    50_000_000, rate: 0.20, ded:   2_000_000 },
-    { upper:   100_000_000, rate: 0.30, ded:   7_000_000 },
-    { upper:   200_000_000, rate: 0.40, ded:  17_000_000 },
-    { upper:   300_000_000, rate: 0.45, ded:  27_000_000 },
-    { upper:   600_000_000, rate: 0.50, ded:  42_000_000 },
-    { upper:   Infinity,    rate: 0.55, ded:  72_000_000 },
-  ];
-
-  // Constants used throughout the module.
-  const BASE_DEDUCTION_FIXED = 30_000_000;       // ¥30M fixed
-  const BASE_DEDUCTION_PER_HEIR = 6_000_000;     // ¥6M per statutory heir
-  const SPOUSE_DEDUCTION_MIN = 160_000_000;      // ¥160M floor
+  // The brackets, deductions and credits are in inheritance-rules.js.
   const SHOTAKU_LAND_REDUCTION_PCT = 0.80;       // 小規模宅地等の特例 80%
-  const SHOTAKU_AREA_LIMIT_M2 = 330;             // up to 330㎡
 
-  // 7-year clawback effective date (2024 reform). Pre-2024 gifts
-  // remain on 3-year clawback. We use this to filter Family.gifts_log
-  // when computing addition-back to estate.
-  const CLAWBACK_YEARS = 7;
-
-  // US estate tax (informational — most US persons abroad never reach it).
-  //   - 2025 unified credit equivalent: $13.99M
-  //   - 2026: $15.0M — OBBBA made the higher exemption PERMANENT (then
-  //     inflation-indexed); the old TCJA "sunset to ~$7M" did NOT happen.
-  //   - US-Japan estate tax treaty allows pro-rata deduction; less
-  //     useful than treaty's gift-tax provisions.
-  const US_ESTATE_EXEMPTION_2025 = 13_990_000;
-  const US_ESTATE_EXEMPTION_2026 = 15_000_000;
+  // US estate tax: TB.constants.US_ESTATE_EXEMPTION, by year of death.
 
   // ====================================================================
   // Action Center i18n — hardcoded English literals in the gen*()
@@ -117,9 +90,6 @@
     'est.genJpTaxExposure.body': 'Your projected JP inheritance tax. Consider mitigation: lifetime 暦年贈与 to heirs (¥1.1M/yr each), {{eduClause}}residential 小規模宅地等の特例 if heir continues to live in the home. Open Family → Inheritance Pre-Positioning to track.',
     'est.genJpTaxExposure.eduClause.open': '教育資金一括贈与 to grandkids (¥15M lump sum), ',
     'est.genJpTaxExposure.eduClause.closed': '(note: 教育資金一括贈与 has closed to new lump-sum contributions — existing funds remain covered) ',
-
-    'est.genTenYearClockApproaching.title': 'JP worldwide-asset clock — estate scope expanding in {{years}}y {{months}}mo',
-    'est.genTenYearClockApproaching.body': 'When you cross 永住者 status (year 6+ as JP tax resident), your WORLDWIDE assets — US 401(k), IRA, brokerage, real estate — become subject to JP inheritance tax. Review Asset Situs in Estate to see the scope shift. Plan now: structured gifting, trust strategies, situs reorganization.',
 
     'est.genPostRenunciationTransferTax.title': '§2801 transfer tax — covered-expat gifts to US-person heirs',
     'est.genPostRenunciationTransferTax.body': 'You\'re considering renunciation AND have US-citizen family members. Post-renunciation, future gifts/bequests from a covered expatriate to a US-person heir trigger IRC §2801 — a 40% transfer tax PAID BY THE RECIPIENT (your kids). For estates intended for US-person heirs, this can dwarf the exit tax. Discuss alternatives with a specialist BEFORE filing DS-4079.',
@@ -145,9 +115,6 @@
     'est.genJpTaxExposure.body': '推定される日本の相続税額です。軽減策の検討を:相続人への暦年贈与(受贈者ごとに年 ¥110 万)、{{eduClause}}相続人が居住継続する場合は居住用宅地の小規模宅地等の特例。Family → 相続前ポジショニング で追跡できます。',
     'est.genJpTaxExposure.eduClause.open': '孫への教育資金一括贈与(¥1,500 万の一括贈与)、',
     'est.genJpTaxExposure.eduClause.closed': '(注:教育資金一括贈与は新規の一括拠出を締め切りました — 既存の拠出分は引き続き対象です)',
-
-    'est.genTenYearClockApproaching.title': '日本の全世界資産時計 — 相続税の対象範囲が {{years}}年{{months}}ヶ月後に拡大',
-    'est.genTenYearClockApproaching.body': '永住者ステータス(日本の税務居住 6 年目以降)に達すると、米国 401(k)・IRA・証券口座・不動産などの全世界資産が日本の相続税対象になります。Estate の資産所在地分析で範囲の変化を確認してください。今のうちに計画を:計画的な贈与、信託戦略、所在地の再構成。',
 
     'est.genPostRenunciationTransferTax.title': '§2801 移転税 — 対象拡大者から米国人相続人への贈与',
     'est.genPostRenunciationTransferTax.body': '米国市民権の放棄を検討中で、かつ米国市民のご家族がいます。放棄後、対象拡大者から米国人相続人への将来の贈与・遺贈には IRC §2801 が適用され、40% の移転税が「受取人」(お子様など)に課されます。米国人相続人向けの遺産では、これが出国税を上回る負担になる場合があります。DS-4079 提出前に専門家に代替案を相談してください。',
@@ -311,17 +278,18 @@
   // Asset situs analysis (cross-references Assets + Resident 10y clock)
   // ====================================================================
 
-  // Determines JP-taxable scope based on 永住者 status (year 6+ of JP
-  // tax residency = worldwide assets in scope; pre-永住者 = JP-situs only).
-  // Returns { is_pr_for_tax, years_in_japan, jp_situs_jpy, us_situs_jpy,
+  // Property by country, and which heirs Japan taxes on everything. The rule is
+  // in inheritance-rules.js: it turns on the user's visa and on each heir.
+  // Returns { status, heirs, taxed_on_all, jp_situs_jpy, us_situs_jpy,
   //   total_jpy, jp_taxable_estate_jpy, by_account }
   function deriveAssetSitusBase() {
     const accounts = (TB.assets && typeof TB.assets.getActiveAccounts === 'function')
       ? TB.assets.getActiveAccounts() : [];
-    const yearsInJp = (TB.resident && typeof TB.resident.yearsInJapan === 'function')
-      ? TB.resident.yearsInJapan() : null;
-    // 永住者 (tax-permanent) status = year 6+ in Japan
-    const is_pr_for_tax = yearsInJp != null && yearsInJp >= 6;
+    const status = TB.resident.inheritanceStatus();
+    const heirs = deriveStatutoryHeirs().all_heirs.map((h) =>
+      Object.assign({}, h, { all: TB.inheritance.heirTaxedOnAll(h.member, status) }));
+    const taxed_on_all = heirs.filter((h) => h.all).length;
+    const reaches_all = heirs.length ? taxed_on_all > 0 : status.all;
 
     let jp_situs_jpy = 0;
     let us_situs_jpy = 0;
@@ -334,7 +302,7 @@
       by_account.push({
         account: a, jpy,
         situs: isJp ? 'JP' : 'US',
-        jp_taxable: isJp || is_pr_for_tax,
+        jp_taxable: isJp || reaches_all,
       });
     });
 
@@ -346,26 +314,13 @@
     }
 
     const total_jpy = jp_situs_jpy + us_situs_jpy;
-    const jp_taxable_estate_jpy = is_pr_for_tax ? total_jpy : jp_situs_jpy;
-
-    // 7-year clawback addition: gifts to statutory heirs in last 7y.
-    const giftsLog = (TB.state.get('family.gifts_log') || []);
-    const heirs = deriveStatutoryHeirs();
-    const heirIds = new Set(heirs.all_heirs.map((h) => h.member.id));
-    const cutoff_year = new Date().getFullYear() - CLAWBACK_YEARS;
-    let clawback_jpy = 0;
-    giftsLog.forEach((g) => {
-      if (g.year < cutoff_year) return;
-      if (g.vehicle !== '暦年贈与') return;  // lump-sum vehicles excluded
-      if (!heirIds.has(g.recipient_id)) return;
-      clawback_jpy += g.amount_jpy || 0;
-    });
+    const jp_taxable_estate_jpy = heirs.length
+      ? heirs.reduce((s, h) => s + h.share * (h.all ? total_jpy : jp_situs_jpy), 0)
+      : (status.all ? total_jpy : jp_situs_jpy);
 
     return {
-      is_pr_for_tax, years_in_japan: yearsInJp,
-      jp_situs_jpy, us_situs_jpy, total_jpy,
-      jp_taxable_estate_jpy: jp_taxable_estate_jpy + clawback_jpy,
-      clawback_jpy,
+      status, heirs, taxed_on_all,
+      jp_situs_jpy, us_situs_jpy, total_jpy, jp_taxable_estate_jpy,
       by_account,
     };
   }
@@ -374,102 +329,32 @@
   // JP 相続税 calculation
   // ====================================================================
 
-  // Tax owed by an heir on a given share amount, using the bracket table.
-  function bracketTax(jpy) {
-    if (jpy <= 0) return 0;
-    for (const b of JP_BRACKETS) {
-      if (jpy <= b.upper) return jpy * b.rate - b.ded;
-    }
-    return 0;
-  }
-
-  // Full estate-tax computation per the Japanese 法定相続分課税方式:
-  //   1. Taxable estate = gross − base deduction
-  //   2. Allocate by statutory share to each heir
-  //   3. Apply bracket tax to each heir's allocated amount
-  //   4. Sum → total estate tax
-  //   5. Apportion back to actual recipients (we use statutory shares
-  //      since we don't model wills here)
-  //   6. 配偶者控除: subtract spouse's portion entirely (capped at
-  //      greater of ¥160M or spouse's legal share)
-  //   7. Apply 小規模宅地等の特例 to residential land (if eligible)
-  //
-  // Returns { gross_jpy, base_deduction, taxable_estate, total_tax,
-  //   spouse_credit, net_tax, per_heir: [...] }
+  // The estimate, assuming each heir takes their share by law (the app doesn't
+  // model wills). The working is TB.inheritance.compute.
+  // Returns { gross_jpy, clawback_jpy, shotaku_reduction, base_deduction,
+  //   taxable_estate, total_tax, extra_tax, spouse_credit, net_tax,
+  //   taxed_on_all, status, per_heir: [...] }
   function computeJpInheritanceTax() {
-    const heirs = deriveStatutoryHeirs();
     const situs = deriveAssetSitusBase();
     const ja = getJpAssumptions();
-
-    let gross = situs.jp_taxable_estate_jpy;
-
-    // 小規模宅地等の特例 (rough): if user flags JP residential
-    // real-estate residence, reduce the JP-situs portion by 80%
-    // up to a cap. We don't have land-area data, so we assume the
-    // entire residential value qualifies; that's an overstatement
-    // but OK for a planning estimate.
-    let shotaku_reduction = 0;
-    if (ja.has_jp_real_estate_residence) {
-      // Estimate the residential portion as half of JP-situs (rough).
-      const residential = (situs.jp_situs_jpy + (ja.estimated_other_jp_assets_jpy || 0)) * 0.5;
-      shotaku_reduction = residential * SHOTAKU_LAND_REDUCTION_PCT;
-      gross -= shotaku_reduction;
-    }
-    if (gross < 0) gross = 0;
-
-    const base_deduction = BASE_DEDUCTION_FIXED +
-      BASE_DEDUCTION_PER_HEIR * (heirs.heir_count_for_tax || 1);
-
-    const taxable_estate = Math.max(0, gross - base_deduction);
-
-    // No taxable estate → no tax. Return early but include heirs view.
-    if (taxable_estate === 0 || heirs.all_heirs.length === 0) {
-      return {
-        gross_jpy: gross, base_deduction, taxable_estate,
-        shotaku_reduction, total_tax: 0, spouse_credit: 0, net_tax: 0,
-        per_heir: heirs.all_heirs.map((h) => ({
-          ...h, allocated: 0, tax: 0, after_credit: 0,
-        })),
-        clawback_jpy: situs.clawback_jpy,
-        is_pr_for_tax: situs.is_pr_for_tax,
-        years_in_japan: situs.years_in_japan,
-      };
-    }
-
-    // Step 2-4: allocate by statutory share, compute per-heir bracket tax,
-    // sum to total.
-    const per_heir = heirs.all_heirs.map((h) => {
-      const allocated = taxable_estate * h.share;
-      const tax = bracketTax(allocated);
-      return { ...h, allocated, tax, after_credit: tax };
+    const year = new Date().getFullYear();
+    // 小規模宅地等の特例, roughly: treats half of what is in Japan as the home's
+    // land and takes 80% off. The app has no land area to do better.
+    const landCut = ja.has_jp_real_estate_residence
+      ? situs.jp_situs_jpy * 0.5 * SHOTAKU_LAND_REDUCTION_PCT : 0;
+    const gifts = (TB.state.get('family.gifts_log') || []).filter((g) => g.vehicle === '暦年贈与');
+    const r = TB.inheritance.compute({
+      total: situs.total_jpy, jp: situs.jp_situs_jpy, landCut, year,
+      heirs: situs.heirs.map((h) => ({ share: h.share, role: h.role, all: h.all,
+        gifts: gifts.filter((g) => g.recipient_id === h.member.id).map((g) => ({ year: g.year, amount: g.amount_jpy })) })),
     });
-    const total_tax = per_heir.reduce((s, h) => s + h.tax, 0);
-
-    // 配偶者控除: spouse's tax fully eliminated up to greater of
-    // ¥160M legal share OR spouse's share of taxable estate.
-    let spouse_credit = 0;
-    const spouseEntry = per_heir.find((h) => h.role === 'spouse');
-    if (spouseEntry) {
-      // Spouse's tax-free amount cap
-      const spouseCapAmt = Math.max(SPOUSE_DEDUCTION_MIN, spouseEntry.allocated);
-      // Spouse's pro-rata of total tax
-      const spouseProRataTax = spouseEntry.tax;
-      // The portion of spouse's allocated within the cap is fully tax-free
-      const taxFreePortion = Math.min(spouseEntry.allocated, spouseCapAmt);
-      const fractionTaxFree = spouseEntry.allocated > 0
-        ? taxFreePortion / spouseEntry.allocated : 0;
-      spouse_credit = spouseProRataTax * fractionTaxFree;
-      spouseEntry.after_credit = spouseProRataTax - spouse_credit;
-    }
-    const net_tax = total_tax - spouse_credit;
-
     return {
-      gross_jpy: gross, base_deduction, taxable_estate,
-      shotaku_reduction, total_tax, spouse_credit, net_tax,
-      per_heir,
-      clawback_jpy: situs.clawback_jpy,
-      is_pr_for_tax: situs.is_pr_for_tax,
-      years_in_japan: situs.years_in_japan,
+      gross_jpy: r.property, clawback_jpy: r.gifts, shotaku_reduction: r.heirs.length ? landCut : 0,
+      base_deduction: r.deduction, taxable_estate: r.net,
+      total_tax: r.total_tax, extra_tax: r.extra, spouse_credit: r.credit, net_tax: r.owed,
+      taxed_on_all: situs.taxed_on_all, status: situs.status,
+      per_heir: situs.heirs.map((h, i) => Object.assign({}, h, {
+        allocated: r.heirs[i].taxable, tax: r.heirs[i].tax, after_credit: r.heirs[i].after_credit })),
     };
   }
 
@@ -565,10 +450,8 @@
         || fam.indexOf('third_spouse') !== -1;
   }
   function hasJpExposure() {
-    // 永住者 (year 6+) OR JP-situs assets present
-    const yrs = (TB.resident && typeof TB.resident.yearsInJapan === 'function')
-      ? TB.resident.yearsInJapan() : null;
-    if (yrs != null && yrs >= 6) return true;
+    // Lives in Japan, or has property here.
+    if (['unset', 'abroad'].indexOf(TB.resident.inheritanceStatus().basis) === -1) return true;
     const accounts = (TB.assets && typeof TB.assets.getActiveAccounts === 'function')
       ? TB.assets.getActiveAccounts() : [];
     return accounts.some((a) => a.country === 'JP');
@@ -925,27 +808,15 @@
     ));
     card.appendChild(el('p', { class: 'tb-card-meta' }, t('estate.jp_tax.intro')));
 
-    // 永住者 status banner
-    if (tax.is_pr_for_tax) {
-      card.appendChild(el('div', {
-        style: { padding: 'var(--tb-sp-2) var(--tb-sp-3)',
-          borderLeft: '3px solid var(--tb-warn)', background: 'rgba(185,122,26,0.06)',
-          borderRadius: 'var(--tb-radius-1)', marginBottom: 'var(--tb-sp-3)',
-          fontSize: 'var(--tb-fs-14)' },
-      }, '⚠ ' + t('estate.jp_tax.pr_active', {
-        years: tax.years_in_japan != null ? tax.years_in_japan : '?',
-      })));
-    } else if (tax.years_in_japan != null) {
-      card.appendChild(el('div', {
-        style: { padding: 'var(--tb-sp-2) var(--tb-sp-3)',
-          borderLeft: '3px solid var(--tb-track-estate)', background: 'var(--tb-bg)',
-          borderRadius: 'var(--tb-radius-1)', marginBottom: 'var(--tb-sp-3)',
-          fontSize: 'var(--tb-fs-14)' },
-      }, 'ℹ ' + t('estate.jp_tax.pre_pr', {
-        years: tax.years_in_japan,
-        remaining: Math.max(0, 6 - tax.years_in_japan),
-      })));
-    }
+    // What Japan can tax, and why.
+    const why = t('estate.jp_tax.why.' + tax.status.basis);
+    card.appendChild(el('div', {
+      style: { padding: 'var(--tb-sp-2) var(--tb-sp-3)',
+        borderLeft: '3px solid ' + (tax.taxed_on_all ? 'var(--tb-warn)' : 'var(--tb-track-estate)'),
+        background: 'var(--tb-bg)', borderRadius: 'var(--tb-radius-1)',
+        marginBottom: 'var(--tb-sp-3)', fontSize: 'var(--tb-fs-14)' },
+    }, tax.status.all ? '⚠ ' + t('estate.jp_tax.pr_active', { why })
+      : 'ℹ ' + (tax.per_heir.length ? t('estate.jp_tax.pre_pr', { why, n: tax.taxed_on_all, of: tax.per_heir.length }) : why)));
 
     // Tax breakdown
     function row(label, valueJpy, color) {
@@ -973,6 +844,9 @@
     card.appendChild(row('  – ' + t('estate.jp_tax.base_deduction'), -tax.base_deduction, 'var(--tb-success)'));
     card.appendChild(row(t('estate.jp_tax.taxable_estate'), tax.taxable_estate));
     card.appendChild(row(t('estate.jp_tax.total_tax'), tax.total_tax, 'var(--tb-warn)'));
+    if (tax.extra_tax > 0) {
+      card.appendChild(row('  + ' + t('estate.jp_tax.extra'), tax.extra_tax, 'var(--tb-warn)'));
+    }
     if (tax.spouse_credit > 0) {
       card.appendChild(row('  – ' + t('estate.jp_tax.spouse_credit'), -tax.spouse_credit, 'var(--tb-success)'));
     }
@@ -1016,6 +890,9 @@
             '¥' + Math.round(h.allocated).toLocaleString() + ' → ¥' + Math.round(h.after_credit).toLocaleString()),
         ));
       });
+      if (!tax.status.all && tax.per_heir.some((h) => h.all)) {
+        innerList.appendChild(el('p', { class: 'tb-field-help' }, t('estate.jp_tax.heirs_note')));
+      }
       details.appendChild(innerList);
       card.appendChild(details);
     }
@@ -1053,7 +930,7 @@
     tiles.appendChild(tile(t('estate.situs.us'), situs.us_situs_jpy, 'var(--tb-track-tax)'));
     tiles.appendChild(tile(t('estate.situs.total'), situs.total_jpy, 'var(--tb-track-estate)'));
     tiles.appendChild(tile(t('estate.situs.jp_taxable'), situs.jp_taxable_estate_jpy,
-      situs.is_pr_for_tax ? 'var(--tb-warn)' : 'var(--tb-success)'));
+      situs.taxed_on_all ? 'var(--tb-warn)' : 'var(--tb-success)'));
     card.appendChild(tiles);
 
     // Per-account breakdown (collapsible)
@@ -1638,16 +1515,16 @@
     lines.push('*This is a planning estimate, not a tax filing. Engage a 税理士 (Japanese tax accountant) within 10 months of death to file the actual 相続税申告書.*');
     lines.push('');
 
-    // 5. Recent gifts (7y clawback awareness)
+    // 5. Recent gifts (added back if made shortly before death)
     if (giftsLog.length > 0) {
-      lines.push('## 5. Recent Gifts (7-Year Clawback Window)');
+      lines.push('## 5. Recent Gifts That Can Be Added Back');
       lines.push('');
-      lines.push('*Gifts made within 7 years of death are added back to the estate for tax purposes. Below is the recorded gift history:*');
+      lines.push('*Yearly gifts to an heir are added back to the estate if made shortly before death: three years for a death through 2026, everything since January 1, 2024 for 2027 to 2030, and seven years from 2031. On record:*');
       lines.push('');
-      const cutoff = new Date().getFullYear() - 7;
+      const cutoff = TB.inheritance.giftsFrom(new Date().getFullYear());
       const inWindow = giftsLog.filter((g) => g.year >= cutoff);
       if (inWindow.length === 0) {
-        lines.push('*No gifts in the past 7 years.*');
+        lines.push('*No gifts recent enough to count.*');
       } else {
         inWindow.forEach((g) => {
           lines.push('- **' + g.year + '** — ¥' + (g.amount_jpy || 0).toLocaleString() +
@@ -1710,7 +1587,7 @@
     lines.push('- [ ] Notify all banks, brokerages, retirement plan administrators');
     lines.push('- [ ] If decedent was Japan tax resident: engage 税理士 (10-month clock starts)');
     lines.push('- [ ] If US-citizen decedent: engage CPA for final 1040 + 706 (if estate >$' +
-      (US_ESTATE_EXEMPTION_2026 / 1_000_000).toFixed(1) + 'M)');
+      TB.constants.US_ESTATE_EXEMPTION.toLocaleString('en-US') + ')');
     lines.push('- [ ] Cancel/transfer credit cards, utilities, subscriptions');
     lines.push('- [ ] Update beneficiaries on surviving spouse\'s accounts');
     lines.push('');
@@ -1965,28 +1842,6 @@
     }];
   }
 
-  function genTenYearClockApproaching() {
-    const t = TB.i18n.t;
-    if (!TB.resident || typeof TB.resident.tenYearClock !== 'function') return [];
-    const clock = TB.resident.tenYearClock();
-    if (!clock) return [];
-    if (clock.days < 0) return [];        // already past
-    if (clock.days > 365 * 2) return [];  // not yet
-    return [{
-      id: 'estate_tenyear_warning',
-      group: 'estate',
-      urgency: clock.days < 365 ? 'high' : 'medium',
-      icon: '⏳',
-      title: t('est.genTenYearClockApproaching.title', {
-        years: Math.floor(clock.days / 365),
-        months: Math.round((clock.days % 365) / 30),
-      }),
-      body: t('est.genTenYearClockApproaching.body'),
-      deadline: clock.date,
-      module: 'estate', snoozable: true,
-    }];
-  }
-
   function genPostRenunciationTransferTax() {
     const t = TB.i18n.t;
     const r = TB.state.get('family.renunciation') || {};
@@ -2049,7 +1904,7 @@
   window.TB.estate = {
     actionGenerators: [
       genBeneficiaryReviewOverdue, genWillMissing, genDualWillIncomplete,
-      genJpTaxExposure, genTenYearClockApproaching,
+      genJpTaxExposure,
       genPostRenunciationTransferTax, genLoiStale,
     ],
     deriveStatutoryHeirs,
@@ -2057,10 +1912,5 @@
     computeJpInheritanceTax,
     deriveBeneficiaries,
     deriveWillStatus,
-    JP_BRACKETS,
-    BASE_DEDUCTION_FIXED,
-    BASE_DEDUCTION_PER_HEIR,
-    SPOUSE_DEDUCTION_MIN,
-    CLAWBACK_YEARS,
   };
 })();

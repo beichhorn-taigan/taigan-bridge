@@ -73,10 +73,10 @@
                'Drawing Social Security since FRA, taking RMDs from Traditional IRA, paid-off ' +
                'JP home, both US + JP wills executed. Surfaces Decumulation deeply (RMD + SS + ' +
                'JP pension), Medicare Part A enrolled / Part B declined, IRMAA tracking, and ' +
-               'urgent Estate planning given the 10-year worldwide-asset clock.',
+               'urgent Estate planning given that Japan can tax the whole estate.',
       desc_jp: '鎌倉在住の退職した米国人エンジニア、73 歳、日本居住 18 年、永住者。FRA から社会保障受給開始、' +
                'Traditional IRA で RMD 中、住宅ローン完済、日米両方の遺言執行済み。Decumulation モジュール' +
-               '(RMD・SS・年金)、Medicare A 加入/B 辞退、IRMAA 追跡、10 年全世界資産時計に伴う緊急の相続計画を' +
+               '(RMD・SS・年金)、Medicare A 加入/B 辞退、IRMAA 追跡、全財産が日本の課税対象になることを踏まえた相続計画を' +
                '確認できます。',
     },
     {
@@ -1685,7 +1685,7 @@
         consultations: [{
           id: uuid('cns'), professional_id: 'pro-zeirishi',
           date: isoDateMonthsAhead(-9).slice(0, 10),
-          topic: '相続税 simulation under 10-year worldwide-asset rule',
+          topic: '相続税 simulation under permanent-resident status',
           summary: 'Confirmed worldwide assets in scope. Estimated 相続税 burden + recommended 暦年贈与 to spouse over remaining years.',
           follow_up_needed: true, follow_up_date: isoDateMonthsAhead(3),
           related_module: 'estate', notes: '',
@@ -2084,7 +2084,7 @@
         project_to_age: 95, roth_conversions: [],
         filing_status: filingStatus, state_tax_pct: 0,
         niit_enabled: true, irmaa_enabled: true,
-        medicare_part_b_base_monthly: 202.90,
+        medicare_part_b_base_monthly: 209.40,
         ss_cola_pct: 2.5,
         bonus_month: 3, bonus_pct_of_salary: 8,
         rsu_vest_months: [],

@@ -254,7 +254,7 @@
     },
     'Medicare': {
       expansion: 'US Medicare program',
-      short: 'US federal health insurance for age 65+ and certain disabilities. Part A (hospital) typically free; Part B (medical) $202.90/month (2026, standard); Part D (drugs) varies.',
+      short: 'US federal health insurance for age 65+ and certain disabilities. Part A (hospital) typically free; Part B (medical) $202.90/month (2026) or $209.40 (2027), standard; Part D (drugs) varies.',
       short_jp: '65歳以上および特定の障害を持つ人向けの米国連邦健康保険制度。Part A（入院）は通常無料、Part B（通院医療）は月額$202.90（2026年、標準額）、Part D（処方薬）は状況により異なる。',
       long: 'Eligibility at 65 if you have 40+ quarters of Medicare-covered employment. Coordinates with US-Japan Totalization Agreement. Premiums increase via IRMAA for higher-income retirees. Does NOT cover medical care abroad except in specific border situations.',
       long_jp: 'Medicare対象就労期間が40四半期（10年）以上あれば65歳から受給資格を得る。米日社会保障協定（totalization agreement）と連動する。所得が高いリタイア世代はIRMAAにより保険料が引き上げられる。特定の国境地域の状況を除き、海外での医療は対象外。',
@@ -638,8 +638,8 @@
     'ふるさと納税': {
       expansion: 'Furusato Nozei — Hometown Tax Donation',
       short: 'Japanese tax-deductible donation system. Donate to a JP municipality, get rice/wagyu/sake gifts, deduct from JP resident tax.',
-      long: 'Donations to participating municipalities reduce your 住民税 + 所得税 dollar-for-dollar above a ¥2,000 floor. You receive a "thank-you gift" worth ~30% of the donation. Annual limit depends on your prior-year income (calculator at furusato-tax.jp). Available to US persons — it\'s a charitable contribution, not an investment, so no PFIC issue.',
-      why: 'One of the few traditional Japanese tax-saving strategies that works cleanly for US-person residents.',
+      long: 'Donations to participating municipalities reduce your 住民税 + 所得税 above a ¥2,000 floor, up to a limit based on this year\'s income. You can receive a gift worth up to 30% of the donation. It isn\'t an investment, so there is no PFIC issue. For US persons it also lowers the Japanese tax you can credit on a US return, so it can cost more than the gift is worth unless you have Foreign Tax Credit to spare.',
+      why: 'Works for US persons with spare Foreign Tax Credit. Check the US side before you give.',
       category: 'jp-tax',
       related: ['住民税'],
     },
@@ -784,7 +784,7 @@
     'FICA': {
       expansion: 'Federal Insurance Contributions Act',
       short: 'US payroll tax: 6.2% Social Security + 1.45% Medicare. Employer matches.',
-      long: 'Social Security portion capped at $184,500 (2026) wage base. Medicare uncapped + additional 0.9% for high earners ($200K+ single, $250K+ MFJ).',
+      long: 'Social Security portion capped at $184,500 (2026) or $192,300 (2027) wage base. Medicare uncapped + additional 0.9% for high earners ($200K+ single, $250K+ MFJ).',
       category: 'us-tax',
       related: ['Social Security', 'Medicare'],
     },
@@ -826,15 +826,15 @@
     '生前贈与': {
       expansion: 'seizen zoyo — Lifetime Gifting',
       short: 'Transferring assets during your lifetime to reduce the eventual inheritance tax base.',
-      long: 'The two main paths in Japan: (1) 暦年贈与 — annual ¥1.1M tax-free per donor-recipient pair, indefinite duration. (2) 相続時精算課税 — elect the "settlement at inheritance" system: ¥25M lifetime gift tax-free, but those gifts are added back to the estate at death. The annual exemption typically wins for long-horizon planning; settlement system wins for one-time large gifts to a specific heir.',
-      why: 'The most powerful "I have time" mitigation: a couple gifting ¥1.1M to each of 2 children annually for 20 years removes ¥44M from the estate, potentially saving ¥10M+ in inheritance tax. Subject to a 7-year lookback rule (gifts within 7 years of death are pulled back) — start early.',
+      long: 'The two main paths in Japan: (1) 暦年贈与 — up to ¥1.1M a year tax-free per person receiving, counting gifts from everyone. (2) 相続時精算課税 — elect the "settlement at inheritance" system: ¥25M lifetime gift tax-free, but those gifts are added back to the estate at death. The annual exemption typically wins for long-horizon planning; settlement system wins for one-time large gifts to a specific heir.',
+      why: 'The most powerful "I have time" mitigation: a couple gifting ¥1.1M to each of 2 children annually for 20 years removes ¥44M from the estate, potentially saving ¥10M+ in inheritance tax. Gifts made shortly before death are added back (three years for a death through 2026, growing to seven from 2031), so start early.',
       category: 'jp-tax',
       related: ['相続税', '暦年贈与', '相続時精算課税'],
     },
     '暦年贈与': {
       expansion: 'rekinen zoyo — Annual Gift Tax Exemption',
-      short: 'Each donor-recipient pair gets ¥1.1M/year of tax-free gift transfer in Japan.',
-      long: 'No reporting required if under ¥1.1M. Above ¥1.1M, gift tax of 10-55% applies (similar to inheritance tax bands). Couple gifting to a child = ¥2.2M/year tax-free. To grandchildren = additional ¥1.1M each. Critical caveat: gifts within 7 years of donor\'s death are pulled back into the estate (extended from 3 years by 2024 reform). Start gifting at least 8 years before expected death.',
+      short: 'Each person can receive up to ¥1.1M a year in gifts, counting everyone who gives, with no gift tax in Japan.',
+      long: 'No reporting required if under ¥1.1M. Above ¥1.1M, gift tax of 10-55% applies (similar to inheritance tax bands). Two parents giving to one child share the same ¥1.1M. Each grandchild has their own. Gifts to an heir made shortly before death are added back to the estate: three years for a death through 2026, everything since January 1, 2024 for 2027 to 2030, and seven years from 2031.',
       category: 'jp-tax',
       related: ['生前贈与', '相続時精算課税'],
     },

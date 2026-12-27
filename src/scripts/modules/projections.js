@@ -136,32 +136,32 @@
   }
 
   // IRMAA — Medicare Part B + D income-related surcharge tiers.
-  // Tiers from 2024 (single/MFJ); we estimate a per-person monthly
-  // surcharge that grows with MAGI. Lookup uses MAGI from 2 years
-  // prior (real IRS lag).
+  // 2027 tiers, Part B + Part D added together, per person per month (CMS fact
+  // sheet, November 17, 2026). Lookup uses MAGI from 2 years prior.
+  // Later years grow 2.5% a year. The top threshold is fixed by law until 2028.
   // Returns annual surcharge dollars (12 × monthly).
+  const IRMAA_YEAR = 2027;
   const IRMAA_TIERS_SINGLE = [
-    { magi:        0, surcharge: 0 },     // standard premium only
-    { magi:   103000, surcharge: 69 },    // tier 1
-    { magi:   129000, surcharge: 173 },   // tier 2
-    { magi:   161000, surcharge: 277 },   // tier 3
-    { magi:   193000, surcharge: 381 },   // tier 4
-    { magi:   500000, surcharge: 416 },   // tier 5 (cap)
+    { magi: 112000, surcharge: 99.10 },
+    { magi: 141000, surcharge: 249.10 },
+    { magi: 177000, surcharge: 399.00 },
+    { magi: 212000, surcharge: 548.90 },
+    { magi: 500000, surcharge: 598.80, top: true },
   ];
   const IRMAA_TIERS_MFJ = [
-    { magi:        0, surcharge: 0 },
-    { magi:   206000, surcharge: 69 },
-    { magi:   258000, surcharge: 173 },
-    { magi:   322000, surcharge: 277 },
-    { magi:   386000, surcharge: 381 },
-    { magi:  1000000, surcharge: 416 },
+    { magi: 224000, surcharge: 99.10 },
+    { magi: 282000, surcharge: 249.10 },
+    { magi: 354000, surcharge: 399.00 },
+    { magi: 424000, surcharge: 548.90 },
+    { magi: 750000, surcharge: 598.80, top: true },
   ];
   function irmaaSurcharge(magi, filingStatus, year) {
     const tiers = (filingStatus === 'mfj') ? IRMAA_TIERS_MFJ : IRMAA_TIERS_SINGLE;
-    const inflation = Math.pow(1.025, Math.max(0, year - 2024));
+    const inflation = Math.pow(1.025, Math.max(0, year - IRMAA_YEAR));
     let monthly = 0;
     for (const t of tiers) {
-      if (magi >= t.magi * inflation) monthly = t.surcharge * inflation;
+      const limit = t.magi * inflation;
+      if (t.top ? magi >= limit : magi > limit) monthly = t.surcharge * inflation;
       else break;
     }
     return monthly * 12;
@@ -2899,9 +2899,10 @@
     }
     // IRMAA Medicare premium — paid monthly when 65+.
     const irmaaMo = (row.irmaa || 0) / 12;
-    // Medicare base premium ($202.90/mo standard 2026; see constants.js /
-    // CLAIM-LEDGER) — only when 65+.
-    const medicareBaseMo = row.age >= 65 ? (inputs.medicare_part_b_base_monthly || 202.90) : 0;
+    // Medicare base premium (constants.js) — only when 65+. A saved 202.90 is
+    // the 2026 default from before 1.0.6, so it moves to the current figure.
+    const medicareBaseMo = row.age >= 65 ? (inputs.medicare_part_b_base_monthly && inputs.medicare_part_b_base_monthly !== 202.90
+      ? inputs.medicare_part_b_base_monthly : TB.constants.PART_B_PREMIUM_MONTHLY) : 0;
 
     const fmt = (v) => v ? TB.utils.formatUSD(v, { maximumFractionDigits: 0 }) : '—';
 
