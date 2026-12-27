@@ -178,7 +178,43 @@ Cross-checked the tool against the TaiganJP guides + their `watched-facts.yaml`.
 
 A pass over the yearly figures, not a full re-audit. Read again: the rows dated
 2026-12-26 and 2026-12-27. Not re-read: medical wording in the Health Tracker,
-and the property and National Health Insurance figures.
+and the property and National Health Insurance figures. (Done in v1.1.1, below.)
+
+### 2026-12-27 — health, property and NHI pass (v1.1.1)
+
+Read on the source's own page unless marked. "Secondary" means the official text
+was not readable and the figure rests on other sites that agree.
+
+| Claim | Value | Source |
+|---|---|---|
+| Screening ages and intervals | see `PREVENTIVE_SCREENINGS_LIBRARY` | uspreventiveservicestaskforce.org, A and B list; prostate 2018; skin 2023 |
+| Vaccines: flu, shingles, Td/Tdap | yearly from 6 months; 2 doses from 50; every 10 years | cdc.gov adult schedule |
+| LDL goals (US, 2026) | <100 / <70 / <55 by risk | secondary: acc.org summaries of the 2026 ACC/AHA guideline |
+| Blood pressure and HDL cutoffs, Japan | 140/90 clinic, 135/85 home; HDL under 40 | kennet.mhlw.go.jp |
+| Vitamin D 30 ng/mL target dropped | 2024 | endocrine.org guideline |
+| NHI yearly cap, household, FY2026 | ¥670k + 260k + 170k + 30k = ¥1.13M | 国立市 国民健康保険税; watched fact `nhi-premium-structure` |
+| 高額療養費 from 2026-08-01, 年収約370-770万円, under 70 | ¥85,800 + 1%; ¥530,000 a year | mhlw.go.jp 001661792.pdf |
+| Clinic share by age | 30%; 20% / 10% with income tests | mhlw.go.jp |
+| 介護保険 share | 10 / 20 / 30% | 福岡市 |
+| TRICARE Young Adult 2027 | $394 Select, $893 Prime | tricare.mil/Costs/Compare |
+| VA Foreign Medical Program | service-connected only; 2 years to file | va.gov; 38 CFR 17.35 |
+| 固定資産税 home-land relief, Tokyo installments | 1/6, 1/3; Jun, Sep, Dec, Feb | tax.metro.tokyo.lg.jp |
+| 不動産取得税 | 3% / 4%, land base halved, to 2027-03-31 | tax.metro.tokyo.lg.jp |
+| … extension to 2030-03-31 | in the December 2026 大綱, not law | secondary: tax-firm summaries |
+| 住宅ローン控除 limits and years | see `MORTGAGE_CAPS` | nta.go.jp No.1211-1, 1211-3 |
+| Foreign real estate tax, own home | not deductible | irs.gov, Schedule A instructions |
+| Credit for tax on US-source income | Japan's side, not Form 1116 | irs.gov Pub. 514 |
+| 非永住者 test | no Japanese nationality, 5 years or less of the last 10 | nta.go.jp No.2010 |
+| Used buildings abroad, loss limit | from 2021 | nta.go.jp No.1391 |
+| Rental outside the US, depreciation | 30 / 40 years | 26 U.S.C. 168(g) |
+| Long-term gain: over 5 years on January 1 | | nta.go.jp No.3208 |
+| US estate tax is worldwide for citizens | | 26 U.S.C. 2031; irs.gov |
+| 相続登記, older inheritances | by 2027-03-31; up to ¥100,000 | moj.go.jp |
+| Name or address change | within 2 years, since 2026-04-01 | moj.go.jp |
+
+Not confirmed on an official page: how often adults should have an eye exam (the
+app says so), and how long VA takes to repay a claim (no figure given).
+Recheck in April 2027: the NHI cap, 不動産取得税, 高額療養費 from August 2027.
 
 ## Source notes
 

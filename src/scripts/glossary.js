@@ -679,7 +679,7 @@
     'NHI': {
       expansion: '国民健康保険 — National Health Insurance',
       short: 'Japan\'s public health insurance for non-employee residents. Premiums calculated on prior-year income.',
-      long: 'JP-resident workers in companies enroll in 健康保険; everyone else (self-employed, retirees, freelancers) enrolls in NHI via their municipality. NHI premium calculated annually each June from prior-year income — capped around ¥1M/year per person but the cap is reached at modest income levels. Non-residents (SOFA included) are exempt.',
+      long: 'JP-resident workers in companies enroll in 健康保険; everyone else (self-employed, retirees, freelancers) enrolls in NHI via their municipality. The premium is worked out each year, usually in June, from last year\'s income, up to a yearly cap for the whole household (¥1.13M in FY2026). From 75 everyone moves to a separate scheme, 後期高齢者医療制度. Non-residents (SOFA included) are exempt.',
       why: 'A big income year (Roth conversion, RSU vest) drives the following year\'s NHI premium up. Time large income events to minimize NHI cliff effects.',
       category: 'jp-tax',
       related: ['住民票', '住民税', 'Medicare'],
@@ -977,8 +977,8 @@
     'FMP': {
       expansion: 'VA Foreign Medical Program',
       short: 'VA program that pays foreign providers (or reimburses you) for treatment of VA-rated service-connected conditions outside the US.',
-      long: 'Only covers conditions the VA has rated as service-connected. Doesn\'t cover non-SC conditions, dependents, or routine care. You can use any qualified Japanese provider — no network restriction. Submit claims via VA Manila or by mail. Reimbursement, not direct billing.',
-      why: 'For Japan-resident vets with even a single SC condition: enroll in FMP. Most providers won\'t bill the VA directly, so you pay cash and submit reimbursement claims yourself.',
+      long: 'Only covers conditions the VA has rated as service-connected. Doesn\'t cover non-SC conditions, dependents, or routine care. You can use any qualified Japanese provider — no network restriction. File claims online at va.gov or by mail, within 2 years of the care. A provider can also bill VA directly, but most don\'t.',
+      why: 'For Japan-resident vets with even a single SC condition: you are already eligible, with no registration. Get your FMP benefits letter from VA.gov. Most providers won\'t bill the VA directly, so you pay cash and submit reimbursement claims yourself.',
       category: 'sofa',
       related: ['VA', 'TRICARE'],
       refs: [
@@ -1163,8 +1163,8 @@
     },
     '介護保険': {
       expansion: 'Long-term Care Insurance (Japan)',
-      short: 'Japan\'s universal long-term care insurance system. Mandatory at age 40+; premium auto-deducted via NHI/SHI.',
-      long: 'Two enrollee categories: (1) ages 40-64, premium-only, eligible only for specific aging-related conditions; (2) ages 65+, full eligibility. Care levels assigned by 介護認定審査会 (municipal LTC certification committee): 要支援1-2 (lighter support) and 要介護1-5 (heavier care). Services include home help, day care, residential care, assistive devices. 10% copay (20% for higher-income); no copay for poverty-level enrollees. JP-resident US persons typically skip US private LTC insurance because 介護保険 covers most needs.',
+      short: 'Japan\'s universal long-term care insurance system. Mandatory at age 40+; premium collected with health insurance until 64, then by your city.',
+      long: 'Two enrollee categories: (1) ages 40-64, premium-only, eligible only for specific aging-related conditions; (2) ages 65+, full eligibility. Care levels assigned by 介護認定審査会 (municipal LTC certification committee): 要支援1-2 (lighter support) and 要介護1-5 (heavier care). Services include home help, day care, residential care, assistive devices. You pay 10% of the cost, or 20% or 30% from 65 with higher income, up to a monthly cap. JP-resident US persons typically skip US private LTC insurance because 介護保険 covers most needs.',
       category: 'jp',
       related: ['NHI', '高額療養費'],
     },

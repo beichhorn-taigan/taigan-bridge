@@ -169,20 +169,20 @@
       const oneUsd = 1 / TB.assets.toUsd(1, 'JPY');
       return oneUsd; // returns USD-per-JPY. Used as multiplier.
     }
-    return 1 / 150;  // sensible default
+    return 1 / TB.utils.FX_FALLBACK.USDJPY;
   }
   function jpyToUsd(jpy) {
     if (TB.assets && typeof TB.assets.toUsd === 'function') {
       return TB.assets.toUsd(jpy || 0, 'JPY');
     }
-    return (jpy || 0) / 150;
+    return (jpy || 0) / TB.utils.FX_FALLBACK.USDJPY;
   }
   function usdToJpy(usd) {
     if (TB.assets && typeof TB.assets.toUsd === 'function') {
       const oneUsdInJpy = 1 / (TB.assets.toUsd(1, 'JPY'));
       return (usd || 0) * oneUsdInJpy;
     }
-    return (usd || 0) * 150;
+    return (usd || 0) * TB.utils.FX_FALLBACK.USDJPY;
   }
 
   function ageInYears(birth_date) {

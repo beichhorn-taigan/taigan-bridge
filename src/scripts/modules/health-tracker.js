@@ -60,12 +60,12 @@
 
   TB.i18n.extend('en', {
     'ht.genAnnualPhysicalDue.none.title': 'No annual physical on file',
-    'ht.genAnnualPhysicalDue.none.body': 'Add your most recent physical to the Health Tracker so we can track preventive screenings + the 1-year cadence.',
+    'ht.genAnnualPhysicalDue.none.body': 'Add your most recent check-up so the Health Tracker can follow your screenings and remind you after a year.',
     'ht.genAnnualPhysicalDue.due.title': 'Annual physical: {{days}} days since last',
-    'ht.genAnnualPhysicalDue.due.body': 'Last physical was {{date}}. USPSTF recommends annual for ages 30+; SOFA / TRICARE / NHI annual coverage. Book your next.',
+    'ht.genAnnualPhysicalDue.due.body': 'Your last check-up was {{date}}. A yearly check-up is common, and employers in Japan must offer one. Check what your plan covers, then book the next one.',
 
     'ht.genDentalCleaningDue.title': 'Dental cleaning: {{days}} days since last',
-    'ht.genDentalCleaningDue.body': 'Last cleaning was {{date}}. Standard cadence is 6 months; insurance typically covers two per year.',
+    'ht.genDentalCleaningDue.body': 'Your last cleaning was {{date}}. Every 6 months is common, but your dentist may suggest a different interval. Check how many visits your plan pays for.',
 
     'ht.genMedRefillDue.title.overdue': '{{name}} refill overdue',
     'ht.genMedRefillDue.title.upcoming': '{{name}} refill in {{days}}d',
@@ -73,7 +73,7 @@
     'ht.genMedRefillDue.body.refillsSuffix': ' · {{n}} refills left',
 
     'ht.genScreeningsOverdue.title': '{{label}} overdue by {{days}} days',
-    'ht.genScreeningsOverdue.body': 'Last done: {{lastDone}}. Recommended cadence: every {{years}} year(s). Open Health Tracker → Care Plan to log when completed.',
+    'ht.genScreeningsOverdue.body': 'Last done: {{lastDone}}. Interval in your list: every {{years}} year(s). Ask your doctor if you still need it. Open Health Tracker → Care Plan to log it.',
 
     'ht.genActiveEpisodeEmpty.title': 'Episode "{{title}}" has no attached records',
     'ht.genActiveEpisodeEmpty.body': 'Started {{date}}. Attach the related exams, medications, or invoices in Health Tracker → Care Episodes.',
@@ -104,12 +104,12 @@
 
   TB.i18n.extend('ja', {
     'ht.genAnnualPhysicalDue.none.title': '健康診断の記録がありません',
-    'ht.genAnnualPhysicalDue.none.body': '直近の健康診断をヘルストラッカーに追加すると、予防検診と1年サイクルを追跡できます。',
+    'ht.genAnnualPhysicalDue.none.body': '直近の健康診断を追加すると、検診の記録と 1 年後のお知らせができます。',
     'ht.genAnnualPhysicalDue.due.title': '健康診断:前回から{{days}}日経過',
-    'ht.genAnnualPhysicalDue.due.body': '前回の健康診断は{{date}}でした。USPSTF は30歳以上に年1回を推奨;SOFA / TRICARE / NHI も年1回カバー。次回の予約を。',
+    'ht.genAnnualPhysicalDue.due.body': '前回の健康診断は{{date}}でした。年 1 回の健診が一般的で、日本の雇用主には実施義務があります。保険の対象を確認して、次回を予約しましょう。',
 
     'ht.genDentalCleaningDue.title': '歯科クリーニング:前回から{{days}}日経過',
-    'ht.genDentalCleaningDue.body': '前回のクリーニングは{{date}}でした。標準サイクルは6ヶ月;保険は通常年2回までカバー。',
+    'ht.genDentalCleaningDue.body': '前回のクリーニングは{{date}}でした。6 か月ごとが一般的ですが、歯科医が別の間隔を勧めることもあります。保険の対象回数を確認しましょう。',
 
     'ht.genMedRefillDue.title.overdue': '{{name}}の補充期限超過',
     'ht.genMedRefillDue.title.upcoming': '{{name}}の補充まであと{{days}}日',
@@ -117,7 +117,7 @@
     'ht.genMedRefillDue.body.refillsSuffix': ' · 残り{{n}}回分',
 
     'ht.genScreeningsOverdue.title': '{{label}}が{{days}}日超過しています',
-    'ht.genScreeningsOverdue.body': '前回実施:{{lastDone}}。推奨サイクル:{{years}}年ごと。ヘルストラッカー → ケアプランで実施日を記録してください。',
+    'ht.genScreeningsOverdue.body': '前回実施：{{lastDone}}。一覧の間隔：{{years}} 年ごと。引き続き必要かは医師に確認してください。ヘルストラッカー → ケアプランで記録できます。',
 
     'ht.genActiveEpisodeEmpty.title': 'エピソード「{{title}}」に紐づく記録がありません',
     'ht.genActiveEpisodeEmpty.body': '開始日:{{date}}。ヘルストラッカー → ケアエピソードで関連する受診・処方・請求書を紐付けてください。',
@@ -179,23 +179,64 @@
   // force-shows via custom entries. For users who haven't set their
   // sex preference yet, ALL screenings are shown with a setup banner
   // nudging them to filter.
+  // Checked 2026-12-27 against the USPSTF A and B list, its prostate (2018)
+  // and skin (2023) statements, and the CDC adult vaccine schedule.
+  //   end_age    — last age the routine advice covers (null = no upper age)
+  //   ask_first  — true, or the sex it applies to: the advice is not "everyone
+  //                this age", so it is never listed as something to schedule
+  //                until a date has been recorded
   const PREVENTIVE_SCREENINGS_LIBRARY = [
-    { id: 'colonoscopy',     label_en: 'Colonoscopy',            label_jp: '大腸内視鏡', start_age: 45, interval_years: 10, sex_applicable: 'all' },
-    { id: 'mammogram',       label_en: 'Mammogram',              label_jp: '乳がん検診', start_age: 40, interval_years: 1, sex_applicable: 'female' },
-    { id: 'pap_smear',       label_en: 'Pap smear / cervical',   label_jp: '子宮頸がん検診', start_age: 21, interval_years: 3, sex_applicable: 'female' },
-    { id: 'prostate_psa',    label_en: 'PSA / prostate',          label_jp: '前立腺(PSA)', start_age: 50, interval_years: 1, sex_applicable: 'male' },
-    { id: 'skin_check',      label_en: 'Full-body skin check',    label_jp: '皮膚科スクリーニング', start_age: 30, interval_years: 1, sex_applicable: 'all' },
-    { id: 'eye_exam',        label_en: 'Eye exam',                label_jp: '眼科検診', start_age: 18, interval_years: 2, sex_applicable: 'all' },
-    { id: 'lipid_panel',     label_en: 'Lipid panel',             label_jp: '脂質パネル', start_age: 35, interval_years: 5, sex_applicable: 'all' },
-    { id: 'bone_density',    label_en: 'Bone density / DEXA',     label_jp: '骨密度', start_age: 65, interval_years: 2, sex_applicable: 'all' },
-    { id: 'a1c',             label_en: 'A1C (diabetes screen)',   label_jp: 'A1C(糖尿病)', start_age: 35, interval_years: 3, sex_applicable: 'all' },
-    { id: 'lung_ct',         label_en: 'Low-dose lung CT',        label_jp: '低線量肺 CT', start_age: 50, interval_years: 1, sex_applicable: 'all' },
-    { id: 'hep_c',           label_en: 'Hepatitis C screen',      label_jp: 'C 型肝炎スクリーニング', start_age: 18, interval_years: 999, sex_applicable: 'all' },
-    { id: 'tdap_booster',    label_en: 'Tdap booster',            label_jp: 'Tdap 追加接種', start_age: 19, interval_years: 10, sex_applicable: 'all' },
-    { id: 'flu_shot',        label_en: 'Influenza vaccine',       label_jp: 'インフルエンザワクチン', start_age: 6, interval_years: 1, sex_applicable: 'all' },
-    { id: 'shingles',        label_en: 'Shingles vaccine',        label_jp: '帯状疱疹ワクチン', start_age: 50, interval_years: 999, sex_applicable: 'all' },
-    { id: 'aaa_screen',      label_en: 'AAA ultrasound (one-time)', label_jp: '腹部大動脈瘤エコー(1 回)', start_age: 65, interval_years: 999, sex_applicable: 'male' },
+    { id: 'colonoscopy', label_en: 'Colonoscopy', label_jp: '大腸内視鏡', start_age: 45, end_age: 75, interval_years: 10, sex_applicable: 'all', ask_first: false,
+      note_en: '45-75. At 76-85 it is a personal decision with your doctor. A yearly stool test is another accepted way to screen.',
+      note_jp: '45〜75 歳。76〜85 歳は医師と相談して個別に判断。毎年の便潜血検査も有効な方法です。' },
+    { id: 'mammogram', label_en: 'Mammogram', label_jp: '乳がん検診（マンモグラフィ）', start_age: 40, end_age: 74, interval_years: 2, sex_applicable: 'female', ask_first: false,
+      note_en: 'Women 40-74, every 2 years.',
+      note_jp: '40〜74 歳の女性、2 年ごと。' },
+    { id: 'pap_smear', label_en: 'Pap smear / cervical', label_jp: '子宮頸がん検診', start_age: 21, end_age: 65, interval_years: 3, sex_applicable: 'female', ask_first: false,
+      note_en: 'Women 21-65: a Pap test every 3 years. From 30, an HPV test every 5 years is another option.',
+      note_jp: '21〜65 歳の女性：細胞診を 3 年ごと。30 歳からは HPV 検査を 5 年ごとに受ける方法もあります。' },
+    { id: 'prostate_psa', label_en: 'PSA / prostate', label_jp: '前立腺（PSA）', start_age: 55, end_age: 69, interval_years: 2, sex_applicable: 'male', ask_first: true,
+      note_en: 'A personal choice at 55-69 after talking with your doctor; not advised from 70. USPSTF sets no interval, so 2 years is only a starting value.',
+      note_jp: '55〜69 歳は医師と相談のうえ個人で判断。70 歳以上は推奨されていません。USPSTF は間隔を定めておらず、2 年は仮の値です。' },
+    { id: 'skin_check', label_en: 'Full-body skin check', label_jp: '皮膚の全身チェック', start_age: 18, end_age: null, interval_years: 1, sex_applicable: 'all', ask_first: true,
+      note_en: 'No routine schedule: USPSTF finds too little evidence for people without symptoms. See a doctor about a new or changing spot.',
+      note_jp: '定期的な検診の推奨はありません（症状のない人では USPSTF が証拠不十分と判断）。新しい、または変化するほくろ等は受診を。' },
+    { id: 'eye_exam', label_en: 'Eye exam', label_jp: '眼科検診', start_age: 18, end_age: null, interval_years: 2, sex_applicable: 'all', ask_first: false,
+      note_en: 'Not a USPSTF item, and 2 years is only a starting value. Ask your eye doctor how often, especially with diabetes or glaucoma in the family.',
+      note_jp: 'USPSTF の項目ではなく、2 年は仮の値です。糖尿病の方や緑内障の家族歴がある方は特に、頻度を眼科医に確認してください。' },
+    { id: 'lipid_panel', label_en: 'Lipid panel', label_jp: '脂質検査', start_age: 35, end_age: null, interval_years: 5, sex_applicable: 'all', ask_first: false,
+      note_en: 'A common default. Your doctor may want it more often if you have risk factors or take a statin.',
+      note_jp: '一般的な目安です。リスク要因がある方やスタチン服用中の方は、より頻繁に行うことがあります。' },
+    { id: 'bone_density', label_en: 'Bone density / DEXA', label_jp: '骨密度（DEXA）', start_age: 65, end_age: null, interval_years: 2, sex_applicable: 'all', ask_first: 'male',
+      note_en: 'Women from 65, or earlier after menopause with risk factors. For men the evidence is unclear, so ask first. Timing of repeat tests is up to your doctor.',
+      note_jp: '65 歳以上の女性。閉経後でリスク要因があればより早く。男性は証拠が不十分なため、まず医師に相談を。再検査の時期は医師の判断です。' },
+    { id: 'a1c', label_en: 'A1C (diabetes screen)', label_jp: 'HbA1c（糖尿病）', start_age: 35, end_age: 70, interval_years: 3, sex_applicable: 'all', ask_first: false,
+      note_en: '35-70 with a BMI of 25 or more. Your doctor may test earlier if diabetes runs in the family.',
+      note_jp: '35〜70 歳で BMI 25 以上の方。糖尿病の家族歴があれば、より早く検査することがあります。' },
+    { id: 'lung_ct', label_en: 'Low-dose lung CT', label_jp: '低線量肺 CT', start_age: 50, end_age: 80, interval_years: 1, sex_applicable: 'all', ask_first: true,
+      note_en: 'Only for 50-80 with a heavy smoking history (20 pack-years, for example a pack a day for 20 years) who smoke now or quit within 15 years.',
+      note_jp: '50〜80 歳で喫煙歴が 20 パック年以上（例：1 日 1 箱を 20 年）、かつ現在喫煙中または禁煙 15 年以内の方だけが対象です。' },
+    { id: 'hep_c', label_en: 'Hepatitis C screen', label_jp: 'C 型肝炎検査', start_age: 18, end_age: 79, interval_years: 999, sex_applicable: 'all', ask_first: false,
+      note_en: 'Once at 18-79 for most people.',
+      note_jp: 'ほとんどの方は 18〜79 歳の間に 1 回。' },
+    { id: 'tdap_booster', label_en: 'Tetanus booster (Td/Tdap)', label_jp: '破傷風などの追加接種（Td/Tdap）', start_age: 19, end_age: null, interval_years: 10, sex_applicable: 'all', ask_first: false,
+      note_en: 'One Tdap as an adult, then Td or Tdap every 10 years.',
+      note_jp: '成人で Tdap を 1 回、その後 10 年ごとに Td または Tdap。' },
+    { id: 'flu_shot', label_en: 'Influenza vaccine', label_jp: 'インフルエンザワクチン', start_age: 0, end_age: null, interval_years: 1, sex_applicable: 'all', ask_first: false,
+      note_en: 'Every season from 6 months of age.',
+      note_jp: '生後 6 か月から毎シーズン。' },
+    { id: 'shingles', label_en: 'Shingles vaccine', label_jp: '帯状疱疹ワクチン', start_age: 50, end_age: null, interval_years: 999, sex_applicable: 'all', ask_first: false,
+      note_en: 'Two doses, 2-6 months apart, from 50. Log the date of the second.',
+      note_jp: '50 歳から、2〜6 か月あけて 2 回接種。2 回目の日付を記録してください。' },
+    { id: 'aaa_screen', label_en: 'AAA ultrasound (one-time)', label_jp: '腹部大動脈瘤エコー（1 回）', start_age: 65, end_age: 75, interval_years: 999, sex_applicable: 'male', ask_first: true,
+      note_en: 'Once, for men 65-75 who have ever smoked.',
+      note_jp: '喫煙歴のある 65〜75 歳の男性が 1 回。' },
   ];
+
+  // Older versions copied the library interval into the saved entry whenever
+  // the editor was opened. These two were wrong, so a saved value equal to
+  // the old default follows the new one unless the user has set it since.
+  const OLD_DEFAULT_INTERVALS = { mammogram: 1, prostate_psa: 1 };
 
   // Keyword / lab-name signals that identify a screening as completed
   // when an exam record contains them. Used by `inferScreeningsFromExam`
@@ -1353,12 +1394,12 @@
     'γ-GTP': {
       en: {
         what: 'γ-GTP (gamma-glutamyl transferase) is an enzyme in liver and bile-duct cells.',
-        why: 'Most sensitive routine marker for alcohol use and bile-duct issues. Often the first liver value to rise with regular drinking.',
+        why: 'Sensitive to alcohol use and bile-duct problems, and often the first liver value to rise with regular drinking. Many other things raise it too, so it can\'t show the cause by itself.',
         high: 'Regular alcohol consumption, bile-duct obstruction, fatty liver, certain medications (anti-seizure drugs, NSAIDs). Returns toward normal within weeks of stopping alcohol.',
       },
       jp: {
         what: 'γ-GTP(γ-グルタミルトランスフェラーゼ)は肝臓・胆道系に含まれる酵素です。',
-        why: '飲酒や胆道系異常に最も敏感な肝機能マーカー。常習飲酒で最初に上昇することが多い指標です。',
+        why: '飲酒や胆道系の異常に敏感で、常習飲酒で最初に上がることが多い指標です。ほかの原因でも上がるため、これだけでは原因を特定できません。',
         high: '飲酒・胆道閉塞・脂肪肝・抗てんかん薬や NSAIDs の影響など。禁酒で数週間以内に低下します。',
       },
     },
@@ -1452,12 +1493,12 @@
     'eGFR': {
       en: {
         what: 'eGFR (estimated Glomerular Filtration Rate) estimates how much blood the kidneys filter per minute, normalized to body surface area.',
-        why: 'The clinical headline number for kidney function. CKD stages: ≥90 normal, 60-89 mild ↓, 30-59 moderate ↓ (CKD 3), <30 severe (CKD 4-5).',
+        why: 'The main number for kidney function. Below 60 for 3 months or more means chronic kidney disease (30-59 stage 3, 15-29 stage 4, under 15 stage 5). 60 or above counts as kidney disease only with other signs of damage, such as protein in the urine.',
         low: 'Chronic kidney disease, acute kidney injury, dehydration. Steady year-over-year decline > 5 mL/min/yr warrants follow-up.',
       },
       jp: {
         what: 'eGFR(推算糸球体濾過量)は腎臓が 1 分間に濾過する血液量を体表面積で補正した推定値です。',
-        why: '腎機能の代表的な数値。慢性腎臓病(CKD)のステージ:≥90 正常、60-89 軽度低下、30-59 中等度低下(CKD 3)、<30 重度(CKD 4-5)。',
+        why: '腎機能の代表的な数値。60 未満が 3 か月以上続くと慢性腎臓病（CKD）です（30〜59 がステージ 3、15〜29 が 4、15 未満が 5）。60 以上は、たんぱく尿など腎障害の所見がある場合だけ CKD とされます。',
         low: '慢性腎臓病・急性腎障害・脱水。年間 5 mL/min 以上の低下は精査が必要。',
       },
     },
@@ -1479,7 +1520,7 @@
     'HDL Cholesterol': {
       en: {
         what: 'HDL ("good cholesterol") carries cholesterol from tissues back to the liver for disposal.',
-        why: 'Higher HDL is generally protective against heart disease. Targets: men > 40, women > 50 mg/dL.',
+        why: 'Higher HDL generally goes with less heart disease. Low is under 40 mg/dL for men and under 50 for women in the US; Japan uses under 40 for everyone.',
         high: 'Usually favorable. Very high (>90) can occasionally signal genetic or alcohol-related conditions.',
         low: 'Low HDL is a cardiovascular risk factor. Linked to obesity, sedentary lifestyle, smoking, type 2 diabetes, certain genetics.',
       },
@@ -1493,12 +1534,12 @@
     'LDL Cholesterol': {
       en: {
         what: 'LDL ("bad cholesterol") carries cholesterol from the liver to tissues; excess builds up in artery walls.',
-        why: 'The primary lipid target for cardiovascular risk reduction. Optimal < 100; <70 for high-risk patients (prior heart attack, diabetes).',
+        why: 'The main cholesterol number for heart risk. The right goal depends on your overall risk. US guidance from 2026: under 100 mg/dL for many people at moderate risk, under 70 at high risk or with heart or artery disease, and under 55 for the highest-risk disease. Japanese goals are set differently.',
         high: 'Atherosclerosis, heart disease risk. Drivers: saturated fat intake, genetics (familial hypercholesterolemia), hypothyroidism, certain medications.',
       },
       jp: {
         what: 'LDL(悪玉コレステロール)は肝臓から組織にコレステロールを運び、過剰分は動脈壁に蓄積します。',
-        why: '心血管リスク低減の最重要指標。目標値:< 100、高リスク者(心筋梗塞既往・糖尿病)は < 70。',
+        why: '心血管リスクを見る主要な指標。目標値は全体のリスクで変わります。2026 年の米国指針では、中程度のリスクで 100 mg/dL 未満、高リスクや心臓・動脈の病気がある方で 70 未満、最もリスクの高い方で 55 未満。日本の目標値は別に定められています。',
         high: '動脈硬化・心疾患リスク。飽和脂肪酸の過剰摂取・遺伝(家族性高コレステロール血症)・甲状腺機能低下症・薬剤の影響。',
       },
     },
@@ -1734,12 +1775,12 @@
     'PSA': {
       en: {
         what: 'PSA (Prostate-Specific Antigen) is a protein produced by the prostate gland.',
-        why: 'Screens for prostate cancer in men ≥50 (≥45 with risk factors). Normal range varies by age; a rising trend matters more than a single value.',
+        why: 'Used to look for prostate cancer. For men 55-69, US guidance makes testing a personal choice to discuss with a doctor, and advises against routine testing from 70. The normal range varies by age; a rising trend tells more than one value.',
         high: 'Prostate cancer (most concerning), benign prostatic enlargement, prostatitis, recent DRE, ejaculation within 48h, or prostate biopsy can transiently elevate values.',
       },
       jp: {
         what: 'PSA(前立腺特異抗原)は前立腺で産生されるタンパクです。',
-        why: '50 歳以上(リスクありで 45 歳以上)の男性の前立腺がんスクリーニング。基準値は年齢別、単発の値より経時変化が重要。',
+        why: '前立腺がんを調べる検査。米国の指針では、55〜69 歳は医師と相談のうえ個人で判断し、70 歳以上の定期検査は推奨されていません。基準値は年齢で異なり、1 回の値より経時変化が重要です。',
         high: '前立腺がん(最も注意)・良性前立腺肥大・前立腺炎・直腸診後・48 時間以内の射精・生検後でも一時的に上昇。',
       },
     },
@@ -1771,12 +1812,12 @@
     'Vitamin D': {
       en: {
         what: '25-hydroxyvitamin D — the storage form of vitamin D, made in skin from sunlight + diet.',
-        why: 'Essential for calcium absorption and bone health; also linked to immune function. Targets: ≥30 ng/mL (some labs ≥20).',
+        why: 'Essential for calcium absorption and bone health; also linked to immune function. 20 ng/mL is generally seen as enough for bone health. Many labs still print 30, a target the Endocrine Society dropped in 2024.',
         low: 'Vitamin D deficiency. Common in indoor lifestyles, dark skin, northern latitudes, winter, sunscreen use, malabsorption.',
       },
       jp: {
         what: '25-水酸化ビタミン D — 皮膚での日光暴露+食事で作られるビタミン D の貯蔵型です。',
-        why: 'カルシウム吸収と骨健康に必須、免疫機能とも関連。目標値:≥30 ng/mL(検査機関により ≥20)。',
+        why: 'カルシウム吸収と骨健康に必須、免疫機能とも関連。骨の健康には 20 ng/mL で概ね十分とされます。30 を基準とする検査機関も多いですが、米国内分泌学会は 2024 年にこの目標値を取り下げました。',
         low: 'ビタミン D 不足。屋内生活・色素の濃い肌・高緯度地域・冬季・日焼け止め使用・吸収不良。',
       },
     },
@@ -1797,22 +1838,22 @@
       en: {
         what: 'BMI (Body Mass Index) = weight (kg) ÷ height (m)². A rough screening number for body size.',
         why: 'Useful for population studies but limited for individuals — doesn\'t distinguish muscle from fat. A muscular person can have a "high" BMI without health risk.',
-        high: 'WHO categories: 25-29.9 overweight, 30-34.9 obese class I, ≥35 obese class II/III. Asian populations use lower thresholds (23/25/30).',
+        high: 'WHO categories: 25-29.9 overweight, 30-34.9 obese class I, ≥35 obese class II/III. Japan counts 25 or more as obese, and 35 or more as severe.',
       },
       jp: {
         what: 'BMI(体格指数)= 体重(kg)÷ 身長(m)²。体格の簡易スクリーニング指標。',
         why: '集団統計には有用ですが個人では限界あり — 筋肉と脂肪を区別できません。筋肉質な人は健康でも高 BMI になります。',
-        high: 'WHO 基準:25-29.9 過体重、30-34.9 肥満度 I、≥35 肥満度 II/III。アジア人基準では 23/25/30 と低めに設定。',
+        high: 'WHO 基準:25-29.9 過体重、30-34.9 肥満度 I、≥35 肥満度 II/III。日本では 25 以上を肥満、35 以上を高度肥満とします。',
       },
     },
     'Body Fat %': {
       en: {
         what: 'Body fat percentage — proportion of body mass that\'s fat tissue (vs muscle, bone, organ, water).',
-        why: 'More direct measure of body composition than BMI. Healthy ranges depend on sex and age — typical adult: men 10-22%, women 20-32%.',
+        why: 'More direct measure of body composition than BMI. Healthy ranges depend on sex and age, and there is no single official cutoff. Rough adult range: men 10-22%, women 20-32%. Home scales can be off by several points.',
       },
       jp: {
         what: '体脂肪率 — 体重に占める脂肪組織の割合(筋肉・骨・臓器・水分を除く)。',
-        why: 'BMI より体組成を直接的に評価。基準値は性別と年齢で異なる:成人男性 10-22%、女性 20-32% 程度。',
+        why: 'BMI より体組成を直接的に評価。基準は性別と年齢で異なり、統一された公式の基準はありません。成人の目安は男性 10〜22%、女性 20〜32%。家庭用の体組成計では数ポイントの誤差があります。',
       },
     },
     'Waist Circumference': {
@@ -1855,12 +1896,12 @@
       jp: { what: '安静時の心拍数(回/分)。', why: '心血管系の体力と自律神経バランスを反映。正常:60〜100。アスリートでは 40〜60 が一般的。', high: 'ストレス・カフェイン・脱水・貧血・甲状腺機能亢進症・感染症。', low: '体力(健康的)・β 遮断薬・甲状腺機能低下症・房室ブロック。' },
     },
     'Systolic BP': {
-      en: { what: 'The higher blood pressure number — pressure during heart contraction.', why: 'Primary cardiovascular risk indicator. Target <120 ideal; 120-129 elevated; ≥130 stage 1 hypertension; ≥140 stage 2.', high: 'Hypertension, stress, salt sensitivity, kidney disease, certain medications. Often "silent" until complications appear.' },
-      jp: { what: '上の血圧 — 心臓収縮時の動脈圧。', why: '心血管リスクの主要指標。理想 <120、120-129 高値正常、≥130 高血圧 I 度、≥140 II 度。', high: '高血圧・ストレス・食塩感受性・腎疾患・薬剤性。合併症が出るまで「沈黙の疾患」と呼ばれます。' },
+      en: { what: 'The higher blood pressure number — pressure during heart contraction.', why: 'Primary cardiovascular risk indicator. US categories: under 120 normal, 120-129 elevated, 130-139 stage 1 high blood pressure, 140+ stage 2. Japan diagnoses high blood pressure from 140 at a clinic (135 at home).', high: 'Hypertension, stress, salt sensitivity, kidney disease, certain medications. Often "silent" until complications appear.' },
+      jp: { what: '上の血圧 — 心臓収縮時の動脈圧。', why: '心血管リスクの主要指標。日本の診断基準は診察室で 140 以上（家庭では 135 以上）。米国の区分では 120 未満が正常、130〜139 が高血圧ステージ 1、140 以上がステージ 2 です。', high: '高血圧・ストレス・食塩感受性・腎疾患・薬剤性。合併症が出るまで「沈黙の疾患」と呼ばれます。' },
     },
     'Diastolic BP': {
-      en: { what: 'The lower blood pressure number — pressure during heart relaxation.', why: 'Reflects baseline vascular resistance. Target <80; ≥80 stage 1; ≥90 stage 2 hypertension.', high: 'Often rises before systolic in younger people. Associated with peripheral resistance, kidney issues.' },
-      jp: { what: '下の血圧 — 心臓拡張期の動脈圧。', why: 'ベースの血管抵抗を反映。目標 <80、≥80 I 度、≥90 II 度。', high: '若年では収縮期より先に上昇することが多い。末梢血管抵抗・腎疾患と関連。' },
+      en: { what: 'The lower blood pressure number — pressure during heart relaxation.', why: 'Reflects baseline vascular resistance. US categories: under 80 normal, 80-89 stage 1, 90+ stage 2. Japan diagnoses high blood pressure from 90 at a clinic (85 at home).', high: 'Often rises before systolic in younger people. Associated with peripheral resistance, kidney issues.' },
+      jp: { what: '下の血圧 — 心臓拡張期の動脈圧。', why: 'ベースの血管抵抗を反映。日本の診断基準は診察室で 90 以上（家庭では 85 以上）。米国の区分では 80 未満が正常、80〜89 がステージ 1、90 以上がステージ 2 です。', high: '若年では収縮期より先に上昇することが多い。末梢血管抵抗・腎疾患と関連。' },
     },
     'Body Temperature': {
       en: { what: 'Core body temperature.', why: 'Normal: 36.1-37.2°C (97-99°F). Fever defined as ≥38°C (100.4°F) typically.', high: 'Infection, inflammation, heat exposure, certain medications (serotonin syndrome, malignant hyperthermia).', low: 'Cold exposure, hypothyroidism, sepsis (paradoxically), elderly.' },
@@ -1923,16 +1964,16 @@
       jp: { what: 'β-リポタンパクは主に LDL + IDL で構成される動脈硬化性粒子です。', why: '古典的な日本の検査で、LDL と類似の領域をカバー。日本の健診では LDL と並列で報告されることが多い。', high: 'LDL 高値と同じ要因 — 飽和脂肪酸摂取・遺伝・甲状腺機能低下症。' },
     },
     'Lipoprotein(a)': {
-      en: { what: 'Lp(a) is a genetically determined LDL-like particle that carries an extra apolipoprotein(a) attached.', why: 'Independent cardiovascular risk factor — high Lp(a) increases heart attack and stroke risk regardless of LDL. Largely determined by genetics; diet/lifestyle have little impact.', high: 'Higher cardiovascular risk; consider in patients with premature heart disease or strong family history. Few specific treatments available currently.' },
-      jp: { what: 'Lp(a) は遺伝的に決定される LDL 様粒子で、追加のアポリポタンパク(a)が結合しています。', why: 'LDL とは独立した心血管リスク因子 — Lp(a) 高値は LDL に関わらず心筋梗塞・脳卒中リスクを高める。主に遺伝で決まり、食事・運動の影響は小さい。', high: '心血管リスク上昇。若年発症や家族歴の強い患者で考慮。現時点で特異的治療は限定的。' },
+      en: { what: 'Lp(a) is a genetically determined LDL-like particle that carries an extra apolipoprotein(a) attached.', why: 'Independent cardiovascular risk factor — high Lp(a) increases heart attack and stroke risk regardless of LDL. Largely determined by genetics; diet/lifestyle have little impact.', high: 'Higher heart and stroke risk, from about 50 mg/dL (125 nmol/L). US guidance from 2026 suggests every adult measure it once. If it is high, doctors usually lower other risks, such as LDL, more firmly.' },
+      jp: { what: 'Lp(a) は遺伝的に決定される LDL 様粒子で、追加のアポリポタンパク(a)が結合しています。', why: 'LDL とは独立した心血管リスク因子 — Lp(a) 高値は LDL に関わらず心筋梗塞・脳卒中リスクを高める。主に遺伝で決まり、食事・運動の影響は小さい。', high: '約 50 mg/dL（125 nmol/L）以上で心臓病・脳卒中のリスクが高まります。2026 年の米国指針は成人が一度は測ることを勧めています。高い場合は LDL など他のリスクをより積極的に下げるのが一般的です。' },
     },
     'Apolipoprotein A1': {
       en: { what: 'ApoA1 is the main protein component of HDL particles.', why: 'Better marker of "good cholesterol" capacity than HDL alone — measures the number of protective particles, not just their cholesterol content.', low: 'Cardiovascular risk; tracks with low HDL.' },
       jp: { what: 'ApoA1 は HDL の主要タンパク成分です。', why: 'HDL 単独より「善玉」粒子の数をより正確に評価できる指標。', low: '心血管リスク上昇。HDL 低値と並行。' },
     },
     'Apolipoprotein B': {
-      en: { what: 'ApoB is the main protein on LDL, IDL, VLDL, and Lp(a) — one ApoB per atherogenic particle.', why: 'Direct count of atherogenic particles. Many cardiologists consider ApoB superior to LDL-C for cardiovascular risk assessment.', high: 'Strong predictor of heart attack and stroke risk. Optimal: <90 mg/dL; high-risk targets <80.' },
-      jp: { what: 'ApoB は LDL・IDL・VLDL・Lp(a) の主要タンパクで、動脈硬化性粒子 1 個あたり 1 つの ApoB が結合しています。', why: '動脈硬化性粒子数の直接的指標。心血管リスク評価において LDL-C より優れているとする心臓専門医も多い。', high: '心筋梗塞・脳卒中リスクの強力な予測因子。理想:<90 mg/dL、高リスク者目標 <80。' },
+      en: { what: 'ApoB is the main protein on LDL, IDL, VLDL, and Lp(a) — one ApoB per atherogenic particle.', why: 'Direct count of atherogenic particles. Many cardiologists consider ApoB superior to LDL-C for cardiovascular risk assessment.', high: 'Strong predictor of heart attack and stroke risk. The goal depends on your overall risk, and is lower with heart or artery disease.' },
+      jp: { what: 'ApoB は LDL・IDL・VLDL・Lp(a) の主要タンパクで、動脈硬化性粒子 1 個あたり 1 つの ApoB が結合しています。', why: '動脈硬化性粒子数の直接的指標。心血管リスク評価において LDL-C より優れているとする心臓専門医も多い。', high: '心筋梗塞・脳卒中リスクの強力な予測因子。目標値は全体のリスクで変わり、心臓や動脈の病気がある方ほど低くなります。' },
     },
     // ─── Glycemic extras
     'Random Glucose': {
@@ -1940,8 +1981,8 @@
       jp: { what: '食事に関係なく任意の時点で測定した血糖値。', why: '簡易スクリーニング — 食事の影響で診断には曖昧。≥200 mg/dL + 症状で糖尿病診断可。', high: '食後・糖尿病・ストレス・薬剤性。' },
     },
     'Postprandial Glucose': {
-      en: { what: 'Blood glucose measured 1-2 hours after eating.', why: 'Captures the post-meal spike that fasting glucose misses. ≥200 mg/dL at 2 hours is diabetic-range; 140-199 prediabetic.', high: 'Diabetes, prediabetes, insulin resistance, certain medications.' },
-      jp: { what: '食後 1〜2 時間の血糖値。', why: '空腹時血糖では捉えられない食後血糖上昇を評価。2 時間値 ≥200 で糖尿病範囲、140-199 で境界型。', high: '糖尿病・境界型糖尿病・インスリン抵抗性・薬剤性。' },
+      en: { what: 'Blood glucose measured 1-2 hours after eating.', why: 'Captures the post-meal spike that fasting glucose misses. The diabetes cutoffs (200+ mg/dL, with 140-199 prediabetes) apply 2 hours after a 75 g glucose drink at a clinic. After a normal meal, a high value is a reason to get tested, not a diagnosis.', high: 'Diabetes, prediabetes, insulin resistance, certain medications.' },
+      jp: { what: '食後 1〜2 時間の血糖値。', why: '空腹時血糖では捉えられない食後血糖上昇を評価。200 以上で糖尿病型、140〜199 で境界型という基準は、75g ブドウ糖負荷試験の 2 時間値のものです。通常の食後の高値は診断ではなく、検査を受ける目安です。', high: '糖尿病・境界型糖尿病・インスリン抵抗性・薬剤性。' },
     },
     // ─── CBC indices + differentials
     'MCV': {
@@ -2975,6 +3016,8 @@
   //   'due'      — last_done past interval but < 1 year past
   //   'upcoming' — within 90 days of being due
   //   'current'  — well within interval
+  //   'ask'      — not routine for everyone this age, or past the upper
+  //                age: shown for information, never as something overdue
   function computeScreeningsDue() {
     const age = computeAge();
     const sex = computeUserSex();
@@ -2995,12 +3038,20 @@
       // When age is null, we err on the side of showing (with banner).
       if (age != null && age < lib.start_age) continue;
       const user = userByLibId[lib.id];
+      // Past the upper age: drop it, unless the user has been tracking it.
+      const pastAge = age != null && lib.end_age != null && age > lib.end_age;
+      if (pastAge && !(user && user.last_done)) continue;
+      const askFirst = lib.ask_first === true || (!!sex && lib.ask_first === sex);
       if (user && user.disabled) continue;
       const lastDone = user && user.last_done ? user.last_done : null;
-      const interval = (user && user.interval_years) || lib.interval_years;
+      const saved = user && user.interval_years;
+      const stale = saved && !user.interval_custom && saved === OLD_DEFAULT_INTERVALS[lib.id];
+      const interval = (saved && !stale) ? saved : lib.interval_years;
       let status, overdueDays = null;
-      if (!lastDone) {
-        status = 'never';
+      if (pastAge) {
+        status = 'ask';
+      } else if (!lastDone) {
+        status = askFirst ? 'ask' : 'never';
       } else {
         const daysSinceLast = daysSince(lastDone);
         const daysInterval = interval * 365;
@@ -3014,6 +3065,8 @@
         library_id: lib.id,
         label_en: lib.label_en,
         label_jp: lib.label_jp,
+        note_en: lib.note_en,
+        note_jp: lib.note_jp,
         sex_applicable: lib.sex_applicable,
         start_age: lib.start_age,
         last_done: lastDone,
@@ -3022,8 +3075,8 @@
         status,
       });
     }
-    // Sort: critical first, then due, then upcoming, then never, then current.
-    const rank = { critical: 0, due: 1, upcoming: 2, never: 3, current: 4 };
+    // Sort: critical first, then due, upcoming, never, ask, current.
+    const rank = { critical: 0, due: 1, upcoming: 2, never: 3, ask: 4, current: 5 };
     out.sort((x, y) => rank[x.status] - rank[y.status]);
     return out;
   }
@@ -4903,18 +4956,20 @@
         const statusColor = s.status === 'critical' ? 'var(--tb-error)'
                           : s.status === 'due' ? 'var(--tb-warn)'
                           : s.status === 'upcoming' ? 'var(--tb-track-tax)'
+                          : s.status === 'never' || s.status === 'ask' ? 'var(--tb-text-soft)'
                           : 'var(--tb-success)';
+        const oneTime = s.interval_years >= 999;
         const statusBadge = el('span', {
           style: {
             padding: '1px 8px', borderRadius: 'var(--tb-radius-pill)',
             background: statusColor + '22', color: statusColor,
             fontSize: '10px', fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
           },
-        }, t('ht.care.screenings.status.' + s.status));
+        }, t('ht.care.screenings.status.' + (oneTime && s.status === 'current' ? 'done' : s.status)));
         tb2.appendChild(el('tr', null,
           thTd(sLabel),
           thTd(s.last_done || '—', false, 'right'),
-          thTd(s.interval_years + 'y', false, 'right'),
+          thTd(oneTime ? t('ht.care.screenings.once') : t('ht.care.screenings.years', { n: s.interval_years }), false, 'right'),
           thTd(statusBadge, false, 'center'),
           thTd(el('button', {
             class: 'tb-btn tb-btn--ghost',
@@ -4923,6 +4978,13 @@
             onclick: () => openScreeningEditModal(s),
           }, '✎'), false, 'right'),
         ));
+        // Its own full-width row, so it reads on a phone.
+        const noteCell = thTd(lang === 'ja' ? s.note_jp : s.note_en);
+        noteCell.colSpan = 5;
+        noteCell.className = 'tb-field-help';
+        noteCell.style.paddingTop = '0';
+        [...tb2.lastChild.children].forEach((c) => { c.style.borderBottom = 'none'; });
+        tb2.appendChild(el('tr', null, noteCell));
       }
       tbl.appendChild(tb2);
       screeningsCard.appendChild(tbl);
@@ -5131,9 +5193,9 @@
     const yearEnd = (new Date().getFullYear()) + '-12-31';
     const lang = TB.i18n.getLang();
     for (const s of (screenings || [])) {
-      // Only flag actually-overdue items. "Upcoming" and "current" are
-      // not yet goal-worthy — would just clutter the list.
-      if (s.status !== 'critical' && s.status !== 'due' && s.status !== 'never') continue;
+      // Only flag actually-overdue items. No date recorded isn't overdue:
+      // the test may well have been done.
+      if (s.status !== 'critical' && s.status !== 'due') continue;
       const label = lang === 'ja' ? s.label_jp : s.label_en;
       const text = TB.i18n.t('ht.care.auto.scheduleScreening', { name: label });
       const key = text.toLowerCase().trim();
@@ -5201,7 +5263,7 @@
     const cp = getCarePlan();
     let userEntry = (cp.preventive_screenings_due || []).find((u) => u.library_id === screening.library_id);
     if (!userEntry) {
-      userEntry = { library_id: screening.library_id, last_done: screening.last_done, interval_years: screening.interval_years };
+      userEntry = { library_id: screening.library_id, last_done: screening.last_done };
       cp.preventive_screenings_due = cp.preventive_screenings_due || [];
       cp.preventive_screenings_due.push(userEntry);
     }
@@ -5222,14 +5284,16 @@
     modal.appendChild(field(t('ht.care.screenings.lastDone'), lastInput));
 
     const intervalInput = el('input', {
-      type: 'number', class: 'tb-input', step: 1, min: 1, max: 100,
-      value: userEntry.interval_years || screening.interval_years,
+      type: 'number', class: 'tb-input', step: 1, min: 1, max: 999,
+      value: screening.interval_years,
       onchange: (e) => {
         const v = parseInt(e.target.value, 10);
-        if (isFinite(v) && v > 0) userEntry.interval_years = v;
+        if (isFinite(v) && v > 0) { userEntry.interval_years = v; userEntry.interval_custom = true; }
       },
     });
-    modal.appendChild(field(t('ht.care.screenings.interval'), intervalInput, t('ht.care.screenings.interval.help')));
+    if (screening.interval_years < 999) {
+      modal.appendChild(field(t('ht.care.screenings.interval'), intervalInput, t('ht.care.screenings.interval.help')));
+    }
 
     const notesInput = el('textarea', {
       class: 'tb-textarea', rows: 2,

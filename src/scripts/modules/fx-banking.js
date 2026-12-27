@@ -478,7 +478,7 @@
     if (TB.utils && TB.utils.FX_FALLBACK && TB.utils.FX_FALLBACK.JPY) {
       return { rate: TB.utils.FX_FALLBACK.JPY, source: 'Fallback (built-in)', asOf: null, fetchedAt: null, isFresh: false };
     }
-    return { rate: 150, source: 'Default', asOf: null, fetchedAt: null, isFresh: false };
+    return { rate: TB.utils.FX_FALLBACK.USDJPY, source: 'Default', asOf: null, fetchedAt: null, isFresh: false };
   }
 
   // Live mid-market USD/JPY (informational — what Google / Yahoo

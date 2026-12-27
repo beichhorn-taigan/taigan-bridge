@@ -2,6 +2,40 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.1.1] — 2026-12-27 — Health, property and insurance facts checked
+
+### Fixed
+
+- **Preventive screenings** now follow the official US ages and intervals:
+  mammograms every 2 years at 40-74 (was yearly with no upper age), PSA as a
+  personal choice at 55-69 (was yearly from 50), and lung CT only for heavy
+  smokers (was everyone from 50). Each row says who it is for. The app no longer
+  suggests scheduling a test that isn't advised for you, or one past its upper age,
+  and a test with no date is no longer called overdue.
+- **The check-up reminder** no longer says a US panel recommends yearly
+  physicals from 30. It doesn't.
+- **Lab notes** on LDL, PSA, kidney function, vitamin D, blood pressure, BMI and
+  after-meal glucose corrected, with Japanese cutoffs where they differ.
+- **National Health Insurance:** the yearly cap is for the household, not each
+  person: ¥1.13M in FY2026. Clinic shares by age and the new yearly limit on
+  medical costs added.
+- **Property taxes:** Japanese property tax on your own home is not deductible in
+  the US. For US property, Japan credits the US tax, not the other way round. A
+  US citizen's home in Japan does count for US estate tax.
+- **Who pays Japanese tax on US rent** depends on nationality and years lived in
+  Japan, not on a permanent-resident visa.
+- **The home-loan credit** now uses the year you moved in, includes used homes, and
+  runs 10 or 13 years as the rules say.
+- TRICARE Young Adult prices for 2027, the VA Foreign Medical Program rules, and
+  long-term care insurance shares and premiums.
+- Real Estate reminders are now in Japanese too. Yen conversions without a live
+  rate use the same rate everywhere.
+
+### Added
+
+- A reminder to register property inherited before April 2024. The deadline is
+  March 31, 2027.
+
 ## [1.1.0] — 2026-12-27 — Ready for 2027, and easier on a phone
 
 ### Fixed

@@ -53,13 +53,13 @@
     'hc.genMedicareDecisionApproaching.body': 'Initial Enrollment Period: 7 months around your 65th birthday. Part B in Japan is paid in full (${{partBBase}}/mo) but doesn\'t cover care abroad. The late-enrollment penalty (10% of premium per 12mo delayed, FOR LIFE) makes this asymmetric. Document your decision in Healthcare → Medicare.',
 
     'hc.genLtcEnrollmentReminder.title': '介護保険 enrollment at age 40 — automatic',
-    'hc.genLtcEnrollmentReminder.body': 'Age 40 is when 介護保険 (long-term care insurance) becomes mandatory in Japan. Premium auto-deducted via NHI/SHI based on income. Document the monthly amount in Healthcare → 介護保険 so it shows in your healthcare budget aggregation.',
+    'hc.genLtcEnrollmentReminder.body': 'From 40, 介護保険 (long-term care insurance) is mandatory in Japan. Until 64 the premium is added to your health insurance premium; you don\'t need to apply. Record the monthly amount in Healthcare → 介護保険 so your health budget is complete.',
 
     'hc.genAdvanceDirectiveMissing.title': 'Advance directive not in Document Vault',
     'hc.genAdvanceDirectiveMissing.body': 'An advance directive (生前指示書 / リビング・ウィル) documents your medical wishes if you can\'t communicate. Especially important for cross-border families: US and JP medical teams may have different defaults. File one in BOTH languages if you split time. Add to Healthcare → End-of-life + scan to Document Vault.',
 
     'hc.genDependentTricareGap.title': 'TRICARE coverage ends at 21 — {{name}} is {{age}}',
-    'hc.genDependentTricareGap.body': 'TRICARE dependent coverage normally ends at age 21 (or 23 if full-time student). Plan replacement coverage: TRICARE Young Adult ($299-$719/mo), private plan, NHI, employer SHI. Decide before the 21st birthday — gap = full out-of-pocket.',
+    'hc.genDependentTricareGap.body': 'TRICARE for a child normally ends at 21, or at 23 for a full-time college student (or at graduation, if sooner). Options: TRICARE Young Adult until 26 ($394 a month for Select or $893 for Prime in 2027), an employer plan, NHI, or a private plan. Decide before the birthday, or care is at full price.',
   });
 
   TB.i18n.extend('ja', {
@@ -73,13 +73,13 @@
     'hc.genMedicareDecisionApproaching.body': '当初加入期間(Initial Enrollment Period):65歳の誕生日を挟む7ヶ月間。日本在住でも Part B の保険料(月額${{partBBase}})は全額発生しますが、海外での受診はカバーされません。加入遅延ペナルティ(12ヶ月遅れるごとに保険料の10%、生涯にわたり加算)により、この判断は非対称的なリスクを伴います。Healthcare → Medicare で判断内容を記録してください。',
 
     'hc.genLtcEnrollmentReminder.title': '介護保険加入(40歳)— 自動加入',
-    'hc.genLtcEnrollmentReminder.body': '40歳になると日本では介護保険(長期介護保険)への加入が義務となります。保険料は所得に応じて NHI/社会保険から自動天引きされます。月額を Healthcare → 介護保険 に記録すると、医療費予算の集計に反映されます。',
+    'hc.genLtcEnrollmentReminder.body': '日本では 40 歳から介護保険への加入が義務になります。64 歳までは医療保険料に上乗せされ、手続きは不要です。月額を Healthcare → 介護保険 に記録すると、医療費の予算に反映されます。',
 
     'hc.genAdvanceDirectiveMissing.title': '事前指示書がドキュメント保管庫に未登録です',
     'hc.genAdvanceDirectiveMissing.body': '事前指示書(生前指示書 / リビング・ウィル)は、意思疎通ができなくなった場合の医療上の希望を記録するものです。国境をまたぐ家族には特に重要です:米国と日本の医療チームでは前提となる対応が異なる場合があります。日米を行き来する場合は両方の言語で作成してください。Healthcare → 終末期 に追加し、ドキュメント保管庫にもスキャンを保存してください。',
 
     'hc.genDependentTricareGap.title': 'TRICARE の扶養家族カバレッジは21歳で終了します — {{name}}は{{age}}歳',
-    'hc.genDependentTricareGap.body': 'TRICARE の扶養家族カバレッジは通常21歳で終了します(フルタイム学生の場合は23歳)。代替カバレッジを計画してください:TRICARE Young Adult(月額$299〜$719)、民間保険、NHI、雇用主の社会保険など。21歳の誕生日までに決定を — 空白期間は全額自己負担になります。',
+    'hc.genDependentTricareGap.body': '子どもの TRICARE は通常 21 歳で終了します（フルタイムの大学生は 23 歳または卒業のどちらか早い方）。選択肢は、26 歳までの TRICARE Young Adult（2027 年は月 $394 の Select、$893 の Prime）、雇用主の保険、NHI、民間保険など。誕生日までに決めないと医療費は全額自己負担になります。',
   });
 
   // ====================================================================
@@ -1367,7 +1367,7 @@
     // Synthesize: pull LTC from ltc.monthly_premium_jpy, Medicare B from
     // medicare.part_b_premium_monthly_usd if available.
     const fxJpyPerUsd = (TB.assets && typeof TB.assets.toUsd === 'function')
-      ? 1 / TB.assets.toUsd(1, 'JPY') : 150;
+      ? 1 / TB.assets.toUsd(1, 'JPY') : TB.utils.FX_FALLBACK.USDJPY;
 
     const items = [];
     const priv = getPrivate();
