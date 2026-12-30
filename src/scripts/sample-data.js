@@ -1131,7 +1131,7 @@
             person_name: HH.primary.name_en, issuing_authority: '入国管理局',
             issue_date: isoDateYearsAgo(4), expiry_date: isoDateMonthsAhead(36),
             reference_number_last4: '1004', storage_location: 'Carry — wallet',
-            notes: 'PR — renewable card every 7 years.',
+            notes: 'PR has no expiry date, but the card does. This one lasts 7 years. A card issued to an adult since June 14, 2026 lasts until the 10th birthday after that.',
             created_at: now, updated_at: now },
           { id: uuid('doc'), category: 'estate', type: 'will',
             title: 'US Will (executed)',

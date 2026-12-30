@@ -2,6 +2,15 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.1.2] — 2026-12-30 — Permanent resident card renewal
+
+### Fixed
+
+- **Sample data:** the note on the demo couple's permanent resident card said the
+  card renews every 7 years. That is still right for a card issued before June 14,
+  2026, like theirs. One issued to an adult since then lasts until the 10th
+  birthday after that. Only the demo is affected; your own data is not changed.
+
 ## [1.1.1] — 2026-12-27 — Health, property and insurance facts checked
 
 ### Fixed

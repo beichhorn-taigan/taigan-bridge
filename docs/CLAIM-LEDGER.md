@@ -216,6 +216,13 @@ Not confirmed on an official page: how often adults should have an eye exam (the
 app says so), and how long VA takes to repay a claim (no figure given).
 Recheck in April 2027: the NHI cap, 不動産取得税, 高額療養費 from August 2027.
 
+### 2026-12-30 — permanent resident card (v1.1.2)
+
+| Claim | Value | Source |
+|---|---|---|
+| Permanent resident's card, issued to June 13, 2026 | 7 years | moj.go.jp/isa/tokutei.html; watched fact `jp-pr-card-validity` |
+| … issued since June 14, 2026 | to the 10th birthday after issue (5th if under 18) | same page |
+
 ## Source notes
 
 **Preferred T1 sources:** irs.gov · fincen.gov · fiscaldata.treasury.gov (API) ·
