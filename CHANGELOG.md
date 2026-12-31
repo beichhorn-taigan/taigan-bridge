@@ -2,6 +2,16 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.1.3] — 2026-12-31 — Leaving-Japan pension refund
+
+### Fixed
+
+- **Pension refund (脱退一時金):** the app said you could claim it when leaving
+  Japan "within 5 years". The deadline is two years after you give up your address
+  in Japan. Five years is only the most it pays for. The note now also says who can
+  claim, and that you can't if your US credits bring you to 10 years. English and
+  Japanese. Your own data is not changed.
+
 ## [1.1.2] — 2026-12-30 — Permanent resident card renewal
 
 ### Fixed

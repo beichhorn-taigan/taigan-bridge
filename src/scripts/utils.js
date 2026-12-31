@@ -857,7 +857,7 @@
     { kanji: '設定',     furigana: 'せってい', en: 'settings / configuration' },
     { kanji: '経過',     furigana: 'けいか', en: 'elapsed (e.g., days since key was set)' },
     { kanji: '拒否',     furigana: 'きょひ', en: 'reject / deny' },
-    { kanji: '脱退一時金', furigana: 'だったいいちじきん', en: 'JP pension lump-sum withdrawal (within 5y of leaving Japan)' },
+    { kanji: '脱退一時金', furigana: 'だったいいちじきん', en: 'JP pension lump-sum withdrawal (claim within 2 years of leaving Japan)' },
     { kanji: '年金事務所', furigana: 'ねんきんじむしょ', en: 'JP pension office (Japan Pension Service local branch)' },
     { kanji: '加入証明', furigana: 'かにゅうしょうめい', en: 'coverage certificate (totalization treaty)' },
     { kanji: '任意加入', furigana: 'にんいかにゅう', en: 'voluntary JP pension enrollment (typically ages 60-65)' },
