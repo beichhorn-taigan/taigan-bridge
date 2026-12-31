@@ -223,6 +223,14 @@ Recheck in April 2027: the NHI cap, 不動産取得税, 高額療養費 from Aug
 | Permanent resident's card, issued to June 13, 2026 | 7 years | moj.go.jp/isa/tokutei.html; watched fact `jp-pr-card-validity` |
 | … issued since June 14, 2026 | to the 10th birthday after issue (5th if under 18) | same page |
 
+### 2026-12-31 — leaving-Japan pension refund (v1.1.3)
+
+| Claim | Value | Source |
+|---|---|---|
+| Deadline to claim 脱退一時金 | 2 years after you no longer have an address in Japan | nenkin.go.jp/shinsei/jukyu/sonota-kyufu/20150406.files/A.pdf |
+| Most months it pays for | 60 | same form; watched fact `dattai-ichijikin-cap` |
+| US credits that bring you to 120 months | the refund can't be claimed | same form; watched fact `dattai-blocked-by-totalization` |
+
 ## Source notes
 
 **Preferred T1 sources:** irs.gov · fincen.gov · fiscaldata.treasury.gov (API) ·
