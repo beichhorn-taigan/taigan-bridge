@@ -98,12 +98,15 @@
     if (!root || !window.MutationObserver) return;
     let cameFrom = null;
     let current = null;
+    let reading = false;
+    let footerClick = false;
     const visible = (e) => e.getClientRects().length > 0;
     const sync = () => {
       const open = root.lastElementChild;
       if (open === current) return;
       if (!current) cameFrom = lastFocus;
       current = open;
+      reading = !!open && (footerClick || open.matches(READING));
       if (!open) {
         if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
         cameFrom = null;
@@ -125,12 +128,15 @@
     // By the time a window is in the page, the button that opened it may have lost focus.
     let lastFocus = null;
     document.addEventListener('focusin', (e) => { if (!root.contains(e.target)) lastFocus = e.target; });
+    document.addEventListener('click', (e) => {
+      footerClick = !!e.target.closest('.tb-footer a');
+      if (footerClick) setTimeout(() => { footerClick = false; }, 0); // only the window this click opens
+    }, true);
     new MutationObserver(sync).observe(root, { childList: true });
     document.addEventListener('keydown', (e) => {
       // Search opens on top of everything and handles its own keys.
       if (!current || !current.isConnected || document.querySelector('.tb-search-backdrop')) return;
       if (e.key === 'Escape') {
-        const reading = current.matches(READING) || (cameFrom && cameFrom.closest('.tb-footer, footer'));
         if (!e.defaultPrevented && reading && !current.querySelector('input, select, textarea')) current.click();
         return;
       }
