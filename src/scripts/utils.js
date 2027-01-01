@@ -256,9 +256,9 @@
 
   async function fetchCurrentTreasuryRates() {
     const url = TREASURY_RATES_API +
-      '?fields=country_currency_desc,exchange_rate,record_date' +
-      '&sort=-record_date' +
-      '&page[size]=200';
+      '?fields=country_currency_desc,exchange_rate,record_date,effective_date' +
+      '&sort=-record_date,-effective_date' + // a mid-quarter correction comes first
+      '&page[size]=300';
     const res = await fetch(url, { method: 'GET' });
     if (!res.ok) throw new Error('Treasury API ' + res.status);
     const json = await res.json();

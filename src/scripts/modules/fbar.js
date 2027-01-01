@@ -591,6 +591,7 @@
     'DJIBOUTI-FRANC': 'DJF',
     'CONGO-FRANC': 'CDF',
     'CONGO, DEMOCRATIC REPUBLIC-FRANC': 'CDF',
+    'DEMOCRATIC REPUBLIC OF CONGO-CONGOLESE FRANC': 'CDF',
     'NIGERIA-NAIRA': 'NGN',
     'GHANA-CEDI': 'GHS',
     'GAMBIA-DALASI': 'GMD',
@@ -623,7 +624,11 @@
     if (!desc) return null;
     const upper = String(desc).toUpperCase().trim();
     if (TREASURY_CURRENCY_MAP[upper]) return TREASURY_CURRENCY_MAP[upper];
-    // Fuzzy: split on "-" and check if either half matches.
+    // Countries that use a shared or foreign currency, which the match by country
+    // below would give their neighbor's or former one: Guinea Bissau isn't Guinea.
+    if (/CFA FRANC/.test(upper)) return /^(CAMEROON|CENTRAL AFRICAN|CHAD|CONGO|EQUATORIAL GUINEA|GABON)/.test(upper) ? 'XAF' : 'XOF';
+    if (/^EL SALVADOR-DOL|^ZIMBABWE-GOLD/.test(upper)) return null;
+    // Fuzzy: the country alone, for a currency Treasury has worded differently.
     for (const [k, v] of Object.entries(TREASURY_CURRENCY_MAP)) {
       if (upper.startsWith(k.split('-')[0])) return v;
     }
@@ -633,9 +638,9 @@
   async function fetchTreasuryYearEnd(year) {
     const dateStr = year + '-12-31';
     const url = TREASURY_API +
-      '?fields=country_currency_desc,exchange_rate,record_date' +
+      '?fields=country_currency_desc,exchange_rate,record_date,effective_date' +
       '&filter=record_date:eq:' + dateStr +
-      '&page[size]=200';
+      '&page[size]=300';
     const res = await fetch(url, { method: 'GET' });
     if (!res.ok) {
       throw new Error('Treasury API ' + res.status + ' for ' + dateStr);
@@ -648,6 +653,9 @@
       if (!cur) continue;
       const r = parseFloat(row.exchange_rate);
       if (!isFinite(r) || r <= 0) continue;
+      // Treasury adds corrections from January and February to the same list. The
+      // form wants the rate on December 31, so that row wins.
+      if (out[cur] && row.effective_date !== dateStr) continue;
       out[cur] = r;
     }
     return out;
@@ -6867,6 +6875,7 @@ ${inner}
   // Expose pure functions for tests / AI sanitizer integration.
   window.TB.fbar = {
     descToCurrency,
+    fetchTreasuryYearEnd,
     thresholdStatus,
     aggregateForYear,
     summarizeFbarForAi,

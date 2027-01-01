@@ -361,7 +361,7 @@ code, pre, kbd {
 }
 .tb-update-banner__cta:hover {
   transform: translateY(-1px);
-  background: var(--tb-accent-deep, #2a4f74);
+  background: var(--tb-accent);
   text-decoration: none;
 }
 .tb-update-banner__dismiss {

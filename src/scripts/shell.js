@@ -87,9 +87,11 @@
   // ----- Pop-up windows -------------------------------------------------
   // Every module builds its own window inside #tb-modal-root. Whichever one
   // opens, a screen reader hears that it's a window and what it's called, Tab
-  // stays inside it, and focus goes back where it came from. Escape closes it
-  // when it is only for reading. One with boxes to fill in stays open: what's in
-  // them, typed or read from a document by the AI, would be gone.
+  // stays inside it, and focus goes back where it came from. Escape closes
+  // the ones that are only for reading, named here: the pages behind the footer
+  // links and the glossary. Any other window may hold something typed, or read
+  // from a document by the AI, that closing would lose.
+  const READING = '.tb-glossary-modal';
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
   function watchWindows() {
     const root = document.getElementById('tb-modal-root');
@@ -128,7 +130,8 @@
       // Search opens on top of everything and handles its own keys.
       if (!current || !current.isConnected || document.querySelector('.tb-search-backdrop')) return;
       if (e.key === 'Escape') {
-        if (!e.defaultPrevented && !current.querySelector('input, select, textarea')) current.click();
+        const reading = current.matches(READING) || (cameFrom && cameFrom.closest('.tb-footer, footer'));
+        if (!e.defaultPrevented && reading && !current.querySelector('input, select, textarea')) current.click();
         return;
       }
       if (e.key !== 'Tab') return;

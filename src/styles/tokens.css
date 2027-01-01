@@ -57,6 +57,8 @@
   --tb-font-mono: 'JetBrains Mono', 'Consolas', 'Menlo', monospace;
 
   --tb-fs-12: 0.75rem;
+  --tb-fs-13: 0.8125rem;
+  --tb-text-muted: var(--tb-text-soft);
   --tb-fs-14: 0.875rem;
   --tb-fs-16: 1rem;
   --tb-fs-18: 1.125rem;

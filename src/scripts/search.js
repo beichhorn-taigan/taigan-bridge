@@ -609,6 +609,7 @@
 
   let _open = false;
   let _root = null;
+  let _cameFrom = null;
   let _input = null;
   let _resultsHost = null;
   let _index = null;
@@ -622,6 +623,7 @@
       return;
     }
     _open = true;
+    _cameFrom = document.activeElement;
     _index = buildIndex();
     _activeIdx = 0;
     _currentResults = [];
@@ -637,6 +639,8 @@
     _root = _input = _resultsHost = null;
     _index = null;
     _currentResults = [];
+    if (_cameFrom && _cameFrom.isConnected) _cameFrom.focus({ preventScroll: true });
+    _cameFrom = null;
   }
 
   function selectActive() {
@@ -684,6 +688,8 @@
       else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
       else if (e.key === 'Enter') { e.preventDefault(); selectActive(); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
+      // The arrows move through the results; Tab would land on the page behind.
+      else if (e.key === 'Tab') e.preventDefault();
     });
     header.appendChild(_input);
     header.appendChild(el('kbd', { class: 'tb-search-kbd' }, 'Esc'));
