@@ -87,21 +87,21 @@
   // ----- Pop-up windows -------------------------------------------------
   // Every module builds its own window inside #tb-modal-root. Whichever one
   // opens, a screen reader hears that it's a window and what it's called, Tab
-  // stays inside it, Escape closes it, and focus goes back where it came from.
+  // stays inside it, and focus goes back where it came from. Escape closes it
+  // when it is only for reading. One with boxes to fill in stays open: what's in
+  // them, typed or read from a document by the AI, would be gone.
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
   function watchWindows() {
     const root = document.getElementById('tb-modal-root');
     if (!root || !window.MutationObserver) return;
     let cameFrom = null;
     let current = null;
-    let typed = false;
     const visible = (e) => e.getClientRects().length > 0;
     const sync = () => {
       const open = root.lastElementChild;
       if (open === current) return;
       if (!current) cameFrom = lastFocus;
       current = open;
-      typed = false;
       if (!open) {
         if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
         cameFrom = null;
@@ -123,12 +123,14 @@
     // By the time a window is in the page, the button that opened it may have lost focus.
     let lastFocus = null;
     document.addEventListener('focusin', (e) => { if (!root.contains(e.target)) lastFocus = e.target; });
-    root.addEventListener('input', () => { typed = true; });
     new MutationObserver(sync).observe(root, { childList: true });
     document.addEventListener('keydown', (e) => {
-      if (!current || !current.isConnected) return;
-      // Escape is the same as a click outside, except that it never throws away typing.
-      if (e.key === 'Escape' && !e.defaultPrevented && !typed) { current.click(); return; }
+      // Search opens on top of everything and handles its own keys.
+      if (!current || !current.isConnected || document.querySelector('.tb-search-backdrop')) return;
+      if (e.key === 'Escape') {
+        if (!e.defaultPrevented && !current.querySelector('input, select, textarea')) current.click();
+        return;
+      }
       if (e.key !== 'Tab') return;
       const all = Array.from(current.querySelectorAll(FOCUSABLE)).filter(visible);
       if (!all.length) return;

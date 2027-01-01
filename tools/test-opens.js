@@ -37,6 +37,7 @@ addEventListener('unhandledrejection', (e) => __errors.push('promise: ' + e.reas
 const DRIVE = `<script>addEventListener('load', async () => {
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const done = [];
+  const tabs = new Set();
   const say = (r) => { const p = document.createElement('pre'); p.id = 'result'; p.textContent = JSON.stringify(r); document.body.replaceChildren(p); };
   try {
     await wait(50);
@@ -48,8 +49,10 @@ const DRIVE = `<script>addEventListener('load', async () => {
       for (const view of ['dashboard', 'about', ...Object.keys(TB.modules)]) {
         window.dispatchEvent(new PopStateEvent('popstate', { state: { tbView: view } }));
         await wait(5);
-        // Its tabs too; a label with no text shows its code name.
+        // Its tabs too (.tb-tabs: FBAR, SOFA, projections, health); a label with no text shows its code name.
         for (let i = 0; i < 20; i++) {
+          const box = document.querySelector('#tb-view input[type="checkbox"]');
+          if (view === 'sofa-roth' && i === 0 && box && !document.querySelector('#tb-view .tb-tabs')) { box.click(); await wait(5); }
           const ok = [...document.querySelectorAll('button')].find((b) => /^(I understand|理解)/.test(b.textContent.trim()));
           if (ok) { ok.click(); await wait(5); }
           const walk = document.createTreeWalker(document.getElementById('tb-view'), NodeFilter.SHOW_TEXT);
@@ -57,13 +60,14 @@ const DRIVE = `<script>addEventListener('load', async () => {
           const tab = document.querySelectorAll('#tb-view .tb-tabs button')[i];
           if (!tab) break;
           tab.click();
+          tabs.add(view + i);
           await wait(5);
         }
         done.push([lang + ' ' + view, document.getElementById('tb-view').textContent.length]);
       }
     }
-    say({ setup, done, errors: __errors });
-  } catch (e) { say({ setup: 0, done, errors: __errors.concat(String(e)) }); }
+    say({ setup, done, tabs: tabs.size, errors: __errors });
+  } catch (e) { say({ setup: 0, done, tabs: 0, errors: __errors.concat(String(e)) }); }
 });</script>`;
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tb-open-'));
@@ -82,8 +86,8 @@ if (!m) { console.error('The app never finished opening.', (run.stderr || '').sl
 const r = JSON.parse(m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
 const blank = r.done.filter(([, n]) => n < 40).map(([v]) => v);
 console.log('  first-run setup: ' + (r.setup > 40 ? 'shown' : 'BLANK'));
-console.log('  screens opened: ' + r.done.length + (blank.length ? ', blank: ' + blank.join(', ') : ''));
+console.log('  screens opened: ' + r.done.length + ', tabs: ' + r.tabs + (blank.length ? ', blank: ' + blank.join(', ') : ''));
 for (const e of new Set(r.errors)) console.log('  ✗ ' + e);
-const ok = r.setup > 40 && r.done.length >= 50 && !blank.length && !r.errors.length;
+const ok = r.setup > 40 && r.done.length >= 50 && r.tabs >= 20 && !blank.length && !r.errors.length;
 console.log(ok ? 'All passed' : 'FAILED');
 process.exit(ok ? 0 : 1);

@@ -11,8 +11,14 @@ Your own data is not changed.
 - **FBAR printing works.** "Print" on the yearly summary and on Form 114a always
   answered "Pop-up blocked", whatever your browser settings. Both now open.
 - **Exchange rates for less common currencies** (Norwegian and Swedish krone,
-  Mexican peso and others) are filled in again. The service they came from had
-  started to need a key, so those currencies silently had no rate.
+  Mexican peso and others) are filled in again. They now come from the US Treasury's
+  own list. The service used before had started to need a key, so they silently had
+  no rate.
+- **AI permission window:** pressing Enter on Cancel sent the request. It now
+  cancels. The window's keyboard shortcuts also stayed active after it was closed
+  with the mouse, and could close the next window you opened.
+- **Escape** after reading License, What's new or Tips could close a later form and
+  lose what you had typed in it.
 - **Tokyo medical phone line** in Contacts: the name and number were wrong. It is
   now the Tokyo government's Himawari line, 03-5285-8181, with its hours and languages.
 - **VA Manila:** the note called its number toll-free from Japan. It is an
@@ -30,7 +36,7 @@ Your own data is not changed.
 - **Easier to read and use:** stronger text contrast in the light and dark themes,
   bigger checkboxes and sliders, underlined links, and a clear outline on
   whatever the keyboard is on. Pop-up windows are announced to screen readers,
-  keep the Tab key inside, and close with Escape unless you have typed something.
+  and keep the Tab key inside. Escape closes the ones that are only for reading.
 - **One less outside contact:** the font is now inside the file, so opening the app
   no longer contacts Google.
 - **Credit** for the exchange-rate sources and the font on the About page, and for

@@ -6866,6 +6866,7 @@ ${inner}
 
   // Expose pure functions for tests / AI sanitizer integration.
   window.TB.fbar = {
+    descToCurrency,
     thresholdStatus,
     aggregateForYear,
     summarizeFbarForAi,

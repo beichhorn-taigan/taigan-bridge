@@ -250,7 +250,8 @@
   function descToIso(desc) {
     if (!desc) return null;
     const upper = String(desc).toUpperCase().trim();
-    return TREASURY_DESC_TO_ISO[upper] || null;
+    // The FBAR module knows Treasury's name for every currency it offers.
+    return TREASURY_DESC_TO_ISO[upper] || (TB.fbar && TB.fbar.descToCurrency && TB.fbar.descToCurrency(desc)) || null;
   }
 
   async function fetchCurrentTreasuryRates() {
@@ -270,16 +271,16 @@
       const iso = descToIso(row.country_currency_desc);
       if (!iso) continue;
       const r = parseFloat(row.exchange_rate);
-      if (!isFinite(r) || r <= 0) continue;
+      if (!isFinite(r) || r <= 0 || out[iso]) continue;
       out[iso] = r;
     }
     return { rates: out, asOf };
   }
 
-  // Currencies Treasury doesn't publish (NOK, SEK, MXN…) come from the same
-  // daily market-rate services as the live USD/JPY figure. (This used to call
+  // A currency Treasury's latest quarter doesn't list comes from the same daily
+  // market-rate services as the live USD/JPY figure. (This used to call
   // exchangerate.host, which now needs a key and answered every request with a
-  // web page, so these currencies silently had no rate.)
+  // web page.)
   async function fetchMarketRates() {
     for (const src of LIVE_FX_SOURCES) {
       try {

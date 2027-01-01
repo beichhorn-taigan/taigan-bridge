@@ -348,8 +348,8 @@ code, pre, kbd {
   flex-wrap: wrap;
 }
 .tb-update-banner__cta {
-  background: var(--tb-accent, #356390);
-  color: #fff !important;
+  background: var(--tb-accent);
+  color: var(--tb-on-fill) !important;
   padding: 6px 14px;
   border-radius: 999px;
   text-decoration: none !important;
@@ -514,7 +514,7 @@ code, pre, kbd {
 /* Big enough to hit with a thumb. */
 .tb-main input[type="checkbox"], .tb-main input[type="radio"],
 .tb-modal input[type="checkbox"], .tb-modal input[type="radio"] { width: 20px; height: 20px; margin-block: 2px; flex: none; vertical-align: middle; }
-.tb-main a[href="#"]:not(.tb-btn) { padding-block: 4px; }
+.tb-main a:not(.tb-btn) { padding-block: 4px; }
 .tb-footer .tb-build-meta {
   font-family: var(--tb-font-mono);
   letter-spacing: 0.04em;

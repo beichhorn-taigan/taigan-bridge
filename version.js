@@ -13,7 +13,7 @@
   "schema": 1,
   "stable": "1.2.0",
   "date": "2027-01-01",
-  "buildHash": "322fe52f",
+  "buildHash": "cdc8333c",
   "url": "https://github.com/beichhorn-taigan/taigan-bridge/releases/latest",
   "notes": null,
   "beta": null
