@@ -27,8 +27,7 @@ npm run build    # produces dist/taigan-bridge.html
    treatment, with a `data-source` attribute.
 4. Inlines `<img src="*.svg">` references as `data:image/svg+xml`
    URLs so the file has zero external dependencies after build
-   (Google Fonts is the only remaining network reference, and is
-   loaded via CSS `@import` from `tokens.css`).
+   (the font is a data URL in `tokens.css`).
 5. Generates an 8-character build hash (`<base36 timestamp> +
    <random hex>`) and stamps it into:
    - `<meta name="tb-build-hash">`

@@ -159,7 +159,7 @@
         ]},
         { label_en: 'Future', label_jp: '将来', items: [
           { title: 'Reserve retirement at age 60', body: 'Earn retirement points throughout your career; collect monthly pension at age 60 (or earlier — 90 days less for each 90 days of qualifying active duty post-2008).',
-            ref: { label: 'Reserve retirement points', url: 'https://www.militaryonesource.mil/financial-legal/personal-finance/saving-investing/reserve-component-retirement-system/' } },
+            ref: { label: 'Reserve retirement points', url: 'https://militarypay.defense.gov/Pay/Retirement/Reserve/' } },
           { title: 'TRICARE Retired Reserve (TRR)', body: 'Bridge coverage from end-of-service to age 60 for "gray area" reservists who completed 20+ years.' },
         ]},
         { label_en: 'Protection', label_jp: '保護', items: [
@@ -461,7 +461,7 @@
     if (s.retired) {
       dl.appendChild(el('dt', null, t('veteran.field.status')));
       dl.appendChild(el('dd', null,
-        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: '#fff' } },
+        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)' } },
           t('veteran.status.retired'))));
     }
     card.appendChild(dl);
@@ -618,7 +618,7 @@
           el('div', null,
             el('span', null, c.name || '(unnamed)'),
             c.service_connected ? el('span', {
-              class: 'tb-badge', style: { marginLeft: '8px', fontSize: 'var(--tb-fs-12)', background: 'var(--tb-success)', color: '#fff', borderColor: 'transparent' } },
+              class: 'tb-badge', style: { marginLeft: '8px', fontSize: 'var(--tb-fs-12)', background: 'var(--tb-success)', color: 'var(--tb-on-fill)', borderColor: 'transparent' } },
               'SC') : null,
           ),
           el('span', { style: { fontFamily: 'var(--tb-font-mono)', fontWeight: '600' } },
@@ -633,8 +633,8 @@
       style: { marginTop: 'var(--tb-sp-3)', fontSize: 'var(--tb-fs-12)', color: 'var(--tb-text-soft)' },
     },
       t('veteran.disability.reference') + ' ',
-      el('a', { href: 'https://www.va.gov/manila-regional-benefit-office/', target: '_blank', rel: 'noopener noreferrer',
-        style: { color: 'var(--tb-navy)' } }, 'va.gov/manila-regional-benefit-office'),
+      el('a', { href: 'https://www.va.gov/va-regional-benefit-office-at-us-embassy-in-manila/', target: '_blank', rel: 'noopener noreferrer',
+        style: { color: 'var(--tb-navy)' } }, 'VA Manila'),
     ));
 
     return card;
@@ -878,7 +878,7 @@
     if (e.transferred) {
       dl.appendChild(el('dt', null, t('veteran.education.transferred')));
       dl.appendChild(el('dd', null,
-        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: '#fff' } },
+        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)' } },
           t('veteran.yes'))));
     }
     card.appendChild(dl);
@@ -1117,7 +1117,7 @@
     card.appendChild(resource(
       t('veteran.jp_resources.manila.title'),
       t('veteran.jp_resources.manila.body'),
-      'https://www.va.gov/manila-regional-benefit-office/',
+      'https://www.va.gov/va-regional-benefit-office-at-us-embassy-in-manila/',
     ));
 
     // FMP — only for vets with VA-rated SC conditions.

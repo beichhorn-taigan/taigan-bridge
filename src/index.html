@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- (c) 2026 Benjamin Eichhorn, TaiganJP. All rights reserved. Free for personal use under the license:
+     https://github.com/beichhorn-taigan/taigan-bridge/blob/main/LICENSE.md -->
 <html lang="en">
 <head>
   <!-- Content-Security-Policy. KEEP IN SYNC: when a new external origin is added,
@@ -8,18 +10,52 @@
        scripts/styles as same-origin files) also loads — it's harmless/unused in the inlined
        single-file build and opaque (thus inert) under file://. Images are 'self'/data:/blob:
        (inlined assets, the dev favicon, and user-upload previews); the connect-src hosts are
-       the ONLY outbound endpoints. Google Fonts needs fonts.googleapis.com (the @import
-       stylesheet) + fonts.gstatic.com (the font files) — if the @import is later self-hosted,
-       those two entries can be dropped. default-src 'none' denies all else; no 'unsafe-eval'
+       the ONLY outbound endpoints. The font is inlined, so no font host is allowed.
+       The hosted demo's copy also allows its page counter: tools/inject-demo-analytics.js
+       adds that host there, and only there. default-src 'none' denies all else; no 'unsafe-eval'
        (no eval/new Function anywhere in the app). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.fiscaldata.treasury.gov https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://open.er-api.com https://api.exchangerate.host; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; connect-src 'self' https://api.anthropic.com https://api.fiscaldata.treasury.gov https://cdn.jsdelivr.net https://latest.currency-api.pages.dev https://open.er-api.com; base-uri 'none'; form-action 'none'">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Taigan Bridge — financial planning organizer for Americans living in Japan. SOFA, FBAR, retirement, estate. Single-file, browser-only, BYO Claude API key.">
   <meta name="tb-version" content="0.1.0">
   <meta name="tb-build-hash" content="DEVBUILD">
   <meta name="tb-build-date" content="dev">
+  <meta name="author" content="Benjamin Eichhorn, TaiganJP">
+  <meta name="copyright" content="© 2026 Benjamin Eichhorn, TaiganJP">
   <title>Taigan Bridge | 対岸</title>
+  <link rel="canonical" href="https://taiganjp.com/tools/taigan-bridge/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TaiganJP">
+  <meta property="og:title" content="Taigan Bridge | 対岸">
+  <meta property="og:description" content="Free planner for Americans living in Japan: SOFA, FBAR, retirement, estate and health records in one file that stays on your own computer.">
+  <meta property="og:url" content="https://taiganjp.com/tools/taigan-bridge/">
+  <meta property="og:image" content="https://taiganjp.com/og/tool-taigan-bridge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Taigan Bridge, a free tool by Benjamin Eichhorn, TaiganJP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://taiganjp.com/og/tool-taigan-bridge.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Taigan Bridge",
+    "url": "https://taiganjp.com/tools/taigan-bridge/",
+    "description": "Free planner for Americans living in Japan: SOFA, FBAR, retirement, estate and health records in one file that stays on your own computer.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any (web browser)",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "@id": "https://taiganjp.com/about/#person", "name": "Benjamin Eichhorn", "url": "https://taiganjp.com/about/" },
+    "publisher": { "@type": "Organization", "name": "TaiganJP", "url": "https://taiganjp.com/" },
+    "copyrightHolder": { "@id": "https://taiganjp.com/about/#person" },
+    "copyrightYear": 2026,
+    "copyrightNotice": "© 2026 Benjamin Eichhorn, TaiganJP",
+    "creditText": "Benjamin Eichhorn, TaiganJP",
+    "license": "https://github.com/beichhorn-taigan/taigan-bridge/blob/main/LICENSE.md"
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
@@ -47,11 +83,34 @@
   <link rel="stylesheet" href="styles/tracks.css">
 </head>
 <body>
+  <!-- The demo notice is in the page from the start, so it doesn't push everything
+       down when it appears. The downloaded file removes it before anything is drawn. -->
+  <div class="tb-hosted-banner" role="note" hidden>
+    <strong>🌐 <span data-i18n="hostedDemo.banner.label">Live demo</span></strong>
+    <span class="tb-hosted-banner__body" data-i18n="hostedDemo.banner.body">This is the hosted preview of Taigan Bridge. Don't enter your own financial data here — your changes won't follow you to other devices, and the app isn't designed to be used on a copy you don't own.</span>
+    <a class="tb-hosted-banner__cta" href="https://taiganjp.com/downloads/taigan-bridge">⬇ <span data-i18n="hostedDemo.banner.cta">Download for your own data</span></a>
+    <a class="tb-hosted-banner__alt" href="https://github.com/beichhorn-taigan/taigan-bridge/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="hostedDemo.banner.github">All versions on GitHub</a>
+  </div>
+  <script>
+    // Opened from disk or the local dev server: the real app. Anywhere else: the demo.
+    // hosted-demo.js and update-check.js read this same answer.
+    (function () {
+      function isHostedDemo() {
+        var p = location.protocol, h = location.hostname.toLowerCase();
+        if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || /\.localhost$/.test(h)) return false;
+        return p === 'http:' || p === 'https:';
+      }
+      window.TB = window.TB || {};
+      window.TB.hostedDemo = { isHostedDemo: isHostedDemo };
+      var banner = document.querySelector('.tb-hosted-banner');
+      if (isHostedDemo()) banner.hidden = false; else banner.remove();
+    })();
+  </script>
   <div class="tb-app">
     <div class="tb-disclaimer-banner">
       <span data-i18n="banner.disclaimer">Organizational tool only. Not financial, tax, legal, or medical advice.</span>
       <!-- Live USD/JPY indicator. Populated by boot script after the
-           Frankfurter (ECB mid-market) rate fetch resolves. Stays
+           market-rate fetch resolves (sources: LIVE_FX_SOURCES in utils.js). Stays
            hidden until a rate is available so we don't render
            "USD/JPY ¥…" with a missing value. Hover for tooltip
            explaining the difference vs. the Treasury rate used for
@@ -64,7 +123,7 @@
     </div>
 
     <header class="tb-header" role="banner">
-      <a class="tb-brand" href="#dashboard" aria-label="Taigan Bridge 対岸">
+      <a class="tb-brand" href="#dashboard">
         <!-- Inlined so the SVG can resolve CSS custom properties and
              swap colors with the active theme. The external file at
              assets/logo.svg is the canonical version (used by the
@@ -104,7 +163,7 @@
         <span class="tb-brand-name">
           <span class="tb-brand-name__en">
             <span class="tb-brand-name__title">Taigan</span>
-            <span class="tb-brand-name__sub">B&#8202;R&#8202;I&#8202;D&#8202;G&#8202;E</span>
+            <span class="tb-brand-name__sub">Bridge</span>
           </span>
           <span class="tb-brand-name__jp" lang="ja" aria-hidden="true">対岸</span>
         </span>
@@ -113,7 +172,7 @@
         <button class="tb-btn tb-btn--ghost tb-icon-btn tb-search-trigger" id="tb-search-button" type="button"
                 title="Search modules, sections, records, glossary (⌘K / Ctrl+K)"
                 aria-label="Open search">
-          <span class="tb-icon-slot" data-ui-icon="ui-search"></span><span class="tb-search-trigger__hint"><kbd class="tb-search-kbd" id="tb-search-kbd">⌘K</kbd></span>
+          <span class="tb-icon-slot" data-ui-icon="ui-search"></span><span class="tb-search-trigger__hint" aria-hidden="true"><kbd class="tb-search-kbd" id="tb-search-kbd" data-keys="⌘K"></kbd></span>
         </button>
         <div class="tb-nav-more" id="tb-nav-more">
         <button class="tb-btn tb-btn--ghost" data-view="dashboard" data-i18n="nav.dashboard">Dashboard</button>
@@ -142,7 +201,7 @@
 
     <footer class="tb-footer">
       <div>
-        <span data-i18n="footer.copyright">© 2026 Benjamin Eichhorn. Free for personal use.</span>
+        <span data-i18n="footer.copyright">© 2026 Benjamin Eichhorn, TaiganJP. Free for personal use.</span>
       </div>
       <div class="tb-build-meta">
         v<span data-version>0.1.0</span> ·
@@ -883,7 +942,7 @@
              '<p><strong>Taigan</strong> (対岸) means <em>"the opposite shore."</em> ' +
              'Taigan Bridge is the bridge between two shores — a tool for keeping ' +
              'your life on both sides of the Pacific in order.</p>' +
-             '<p>Built by Benjamin Eichhorn. Free for personal use. ' +
+             '<p>© 2026 Benjamin Eichhorn, TaiganJP. Free for personal use. ' +
              'Not financial, tax, or legal advice.</p>' +
              '<p>Version <span data-version></span> · ' +
              'Build <span data-build-hash></span> · ' +
@@ -1103,7 +1162,7 @@
       const searchBtn = document.getElementById('tb-search-button');
       const searchKbd = document.getElementById('tb-search-kbd');
       if (searchBtn && TB.search) {
-        if (searchKbd) searchKbd.textContent = TB.search.shortcutLabel();
+        if (searchKbd) searchKbd.dataset.keys = TB.search.shortcutLabel();
         function syncSearchTooltip() {
           const label = TB.i18n.t('search.tooltip', { kbd: TB.search.shortcutLabel() });
           searchBtn.title = label;

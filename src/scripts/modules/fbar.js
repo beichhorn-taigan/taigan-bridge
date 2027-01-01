@@ -4792,13 +4792,13 @@
     if (status.status === 'at_or_over') {
       return el('span', {
         class: 'tb-badge',
-        style: { background: 'var(--tb-warn)', color: '#fff', borderColor: 'transparent' },
+        style: { background: 'var(--tb-warn)', color: 'var(--tb-on-fill)', borderColor: 'transparent' },
       }, t('fbar.threshold.required.headline'));
     }
     if (status.status === 'under') {
       return el('span', {
         class: 'tb-badge',
-        style: { background: 'var(--tb-success)', color: '#fff', borderColor: 'transparent' },
+        style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)', borderColor: 'transparent' },
       }, t('fbar.threshold.under.headline'));
     }
     if (status.status === 'insufficient_data') {
@@ -5035,7 +5035,7 @@
       isFiled
         ? el('span', {
             class: 'tb-pill',
-            style: { background: 'var(--tb-ok)', color: 'white', padding: '4px 12px', borderRadius: '999px', fontSize: 'var(--tb-fs-13)', fontWeight: '600' },
+            style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)', padding: '4px 12px', borderRadius: '999px', fontSize: 'var(--tb-fs-13)', fontWeight: '600' },
           }, t('fbar.filing.status.filed', { date: record.filed_on }))
         : el('span', {
             class: 'tb-pill',
@@ -6049,7 +6049,7 @@
     const filer = findFiler(filerId);
     if (!filer) { alert('Filer not found.'); return; }
     const html = buildForm114aHtml(filer, year, mode, preparer);
-    const win = window.open('', '_blank', 'noopener');
+    const win = window.open('', '_blank');
     if (!win) {
       alert('Pop-up blocked. Allow pop-ups for this site to open the printable form.');
       return;
@@ -6744,7 +6744,7 @@ ${inner}
       return;
     }
     const html = buildPrintSummaryHtml(printState.filerId, printState.year, true);
-    const win = window.open('', '_blank', 'noopener');
+    const win = window.open('', '_blank');
     if (!win) {
       alert('Pop-up blocked. Allow pop-ups for this site to print the summary.');
       return;

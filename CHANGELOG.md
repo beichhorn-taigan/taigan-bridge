@@ -2,6 +2,42 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.2.0] — 2027-01-01 — Full review: printing, phone layout, accessibility
+
+Your own data is not changed.
+
+### Fixed
+
+- **FBAR printing works.** "Print" on the yearly summary and on Form 114a always
+  answered "Pop-up blocked", whatever your browser settings. Both now open.
+- **Exchange rates for less common currencies** (Norwegian and Swedish krone,
+  Mexican peso and others) are filled in again. The service they came from had
+  started to need a key, so those currencies silently had no rate.
+- **Tokyo medical phone line** in Contacts: the name and number were wrong. It is
+  now the Tokyo government's Himawari line, 03-5285-8181, with its hours and languages.
+- **VA Manila:** the note called its number toll-free from Japan. It is an
+  international call.
+- **13 links to pages that had moved** (VA Manila, milConnect, the Ministries of
+  Justice and Health, reserve retirement, and five banks). SBI Sumishin Net Bank is
+  now listed under its new name, docomo SMTB Net Bank.
+- **Phones:** four FBAR tabs and Lab Results no longer make the whole page slide
+  sideways. Wide tables slide inside their own box.
+- **The page no longer jumps** while it loads.
+- The sample household's FBAR accounts showed a code name instead of "Bank".
+
+### Improved
+
+- **Easier to read and use:** stronger text contrast in the light and dark themes,
+  bigger checkboxes and sliders, underlined links, and a clear outline on
+  whatever the keyboard is on. Pop-up windows are announced to screen readers,
+  keep the Tab key inside, and close with Escape unless you have typed something.
+- **One less outside contact:** the font is now inside the file, so opening the app
+  no longer contacts Google.
+- **Credit** for the exchange-rate sources and the font on the About page, and for
+  the author in the page's data and share preview.
+- The hosted demo's page counter was blocked by the app's own security policy. It is
+  now allowed there, and only there. The file you download still has no analytics.
+
 ## [1.1.3] — 2026-12-31 — Leaving-Japan pension refund
 
 ### Fixed

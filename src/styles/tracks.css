@@ -27,7 +27,7 @@
 
 [data-track] .tb-badge--track {
   background: var(--tb-track, var(--tb-navy));
-  color: #fff;
+  color: var(--tb-on-fill);
   border-color: transparent;
 }
 

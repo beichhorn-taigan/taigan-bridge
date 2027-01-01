@@ -1746,7 +1746,7 @@
       'https://www.nta.go.jp/english/taxes/individual/12011.htm'));
     card.appendChild(resource(t('estate.resources.koseki_info.title'),
       t('estate.resources.koseki_info.body'),
-      'https://www.moj.go.jp/MINJI/minji13.html'));
+      'https://www.moj.go.jp/MINJI/minji04_00082.html'));
     card.appendChild(resource(t('estate.resources.ssa_survivors.title'),
       t('estate.resources.ssa_survivors.body'),
       'https://www.ssa.gov/benefits/survivors/'));

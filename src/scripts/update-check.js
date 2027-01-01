@@ -1,14 +1,7 @@
 /* Taigan Bridge — update-check.js
  *
  * Lets a downloaded copy of Taigan Bridge learn that a newer release
- * is available without making the kind of fetch() call that file://
- * pages can't perform.
- *
- *   Constraint:  most users open this app as a file:// download, where
- *                Chrome/Edge block all cross-origin fetch/XHR. We can
- *                therefore NOT call api.github.com directly from the
- *                runtime — it works on the dev server and from the
- *                hosted demo, but silently fails for ~90% of real users.
+ * is available.
  *
  *   Approach:    we fetch() a static, pure-JSON version.json (built to
  *                the repo root, committed + tagged each release) served
@@ -20,17 +13,14 @@
  *                release / CDN — or a MITM — could run arbitrary code
  *                (REVIEW.md C6). fetch()+JSON.parse is inert data, and
  *                the payload is STRICTLY validated before any field is
- *                used. The forthcoming CSP allows connect-src to
+ *                used. The CSP allows connect-src to
  *                jsdelivr.net but blocks remote script-src, which is
  *                exactly this design.
  *
- *                Trade-off: on file:// the browser blocks cross-origin
- *                fetch, so the check simply CANNOT run there. That is
- *                acceptable — we fail silently (no check, no error, no
- *                remote code) rather than reintroduce script injection.
- *                Dev server and hosted demo (same-origin/CORS-ok) still
- *                check normally. Bonus: jsDelivr's public hit stats give
- *                a coarse, anonymous active-install count.
+ *                A file:// page may fetch from a host that allows any
+ *                origin. jsDelivr does, so the check works in a downloaded
+ *                copy too (checked in Chrome, 2027-01-01). If it can't
+ *                connect, the automatic check stays silent.
  *
  * Privacy:
  *   - Off by default until the user answers a one-time consent
@@ -173,9 +163,8 @@
   // ─── Network: fetch version.json ───────────────────────────────────
   // Returns a promise that resolves with a VALIDATED, sanitized payload
   // object, or rejects with an Error. Uses fetch()+res.json() — inert
-  // data, no remote code execution. On file:// the browser blocks
-  // cross-origin fetch; that rejection is caught by callers and the
-  // check is skipped silently (see runAutoCheck / checkNow).
+  // data, no remote code execution. Callers handle a failed request
+  // (see runAutoCheck / checkNow).
   function loadPayload() {
     // Cache-buster so we never read a stale CDN copy. The hosted file
     // is tiny so always-fresh fetches are trivial.

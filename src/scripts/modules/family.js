@@ -910,7 +910,7 @@
           choiceDate ? el('div', { class: 'tb-field-help', style: { fontFamily: 'var(--tb-font-mono)' } },
             t('family.nationality_choice.deadline') + ': ' + choiceDate) : null,
         ),
-        el('span', { class: 'tb-badge', style: { background: color, color: '#fff' } }, badge),
+        el('span', { class: 'tb-badge', style: { background: color, color: 'var(--tb-on-fill)' } }, badge),
       ));
       // Body text
       if (made === 'us' || made === 'jp' || made === 'kept_both') {

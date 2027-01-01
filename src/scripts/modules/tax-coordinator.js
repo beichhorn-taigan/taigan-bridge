@@ -999,7 +999,7 @@
           borderLeft: '4px solid ' + color,
           background: 'var(--tb-bg)', borderRadius: 'var(--tb-radius-1)',
           gap: 'var(--tb-sp-3)', flexWrap: 'wrap',
-          opacity: d.spouseHandles ? '0.7' : '1',
+
         },
       });
       const titleNode = el('div', {

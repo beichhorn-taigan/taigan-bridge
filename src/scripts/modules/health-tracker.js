@@ -5073,7 +5073,6 @@
           borderLeft: isAuto ? '2px dashed var(--tb-border)' : 'none',
           borderRadius: 'var(--tb-radius-1)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--tb-sp-3)',
-          opacity: isAuto ? '0.85' : '1',
         },
       }, rowBody);
       // Auto-derived items can't be deleted from the list — they
@@ -8755,8 +8754,8 @@
     const typeStyle = {
       medical:      { icon: '🏥', accent: 'var(--tb-track-health)' },
       combined:     { icon: '🏥', accent: 'var(--tb-track-health)' },
-      dental:       { icon: '🦷', accent: '#a87fbf' },
-      vision:       { icon: '👁', accent: '#7798c4' },
+      dental:       { icon: '🦷', accent: 'var(--tb-track-consult)' },
+      vision:       { icon: '👁', accent: 'var(--tb-track-tax)' },
       prescription: { icon: '💊', accent: 'var(--tb-track-ai)' },
       other:        { icon: '📋', accent: 'var(--tb-text-soft)' },
     };
@@ -8784,7 +8783,7 @@
     summary.appendChild(el('span', { style: { flex: '1', minWidth: '200px' } }, title));
     summary.appendChild(el('span', {
       style: { fontSize: '10px', padding: '1px 8px', borderRadius: 'var(--tb-radius-pill)',
-        background: style.accent + '22', color: style.accent, fontWeight: '700',
+        background: 'color-mix(in srgb, ' + style.accent + ' 13%, transparent)', color: style.accent, fontWeight: '700',
         letterSpacing: '0.04em', textTransform: 'uppercase' },
     }, t('ht.notes.cards.type.' + (c.card_type || 'other'))));
     if (c.expiry_date) {
@@ -8953,7 +8952,7 @@
       pillRow.appendChild(el('span', {
         style: {
           fontSize: '11px', padding: '2px 10px', borderRadius: 'var(--tb-radius-pill)',
-          background: cardStyle.accent + '22', color: cardStyle.accent,
+          background: 'color-mix(in srgb, ' + cardStyle.accent + ' 13%, transparent)', color: cardStyle.accent,
           fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
         },
       }, c.network_type));
@@ -8984,7 +8983,7 @@
       pillRow.appendChild(el('span', {
         style: {
           fontSize: '11px', padding: '2px 10px', borderRadius: 'var(--tb-radius-pill)',
-          background: 'var(--tb-success)22', color: 'var(--tb-success)',
+          background: 'rgba(47, 111, 78, 0.14)', color: 'var(--tb-success)',
           fontWeight: '700', letterSpacing: '0.04em', textTransform: 'uppercase',
         },
       }, t('ht.notes.cards.status.openEnded')));

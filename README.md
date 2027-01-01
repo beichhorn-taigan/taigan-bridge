@@ -3,7 +3,7 @@
 **Financial, tax, estate, and health planning for Americans on the
 opposite shore.**
 
-[![Version](https://img.shields.io/badge/version-1.1.3-0E2A4F)](https://github.com/beichhorn-taigan/taigan-bridge/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-0E2A4F)](https://github.com/beichhorn-taigan/taigan-bridge/releases)
 [![License](https://img.shields.io/badge/license-Personal%20Use-B7472A)](LICENSE.md)
 [![Built for](https://img.shields.io/badge/built%20for-Americans%20in%20Japan-D86948)](#)
 [![Bilingual](https://img.shields.io/badge/bilingual-EN%20%2F%20JP-2F6F4E)](#)
@@ -157,7 +157,7 @@ your situation:
   log + follow-up reminders.
 - **FX & Cross-Border Banking** — live mid-market USD/JPY +
   Treasury rate, bidirectional transfer-cost calculator across
-  Wise / Revolut / SBI Sumishin / Sony Bank / Schwab International
+  Wise / Revolut / docomo SMTB (formerly SBI Sumishin) / Sony Bank / Schwab International
   / etc., with FBAR threshold callouts.
 - **Action Center** — the "what should I do today?" surface
   aggregating time-sensitive items from every module.
@@ -183,9 +183,9 @@ your situation:
   tracking; any ad-blocker blocks it entirely. The snippet is injected
   only into the hosted copy at deploy time and is **never** present in
   the file you download.
-- **What it fetches when it opens.** The app's font from Google Fonts,
-  and today's USD/JPY rate from public rate services (jsDelivr,
-  Cloudflare Pages or open.er-api.com). These requests carry nothing you
+- **What it fetches when it opens.** Today's USD/JPY rate, from public
+  rate services (jsDelivr, Cloudflare Pages or open.er-api.com). The font
+  is inside the file. These requests carry nothing you
   have entered. Like any web request, they do show those services your
   IP address. The app still works without a connection.
 - **What it fetches only when you ask.** Opening the FBAR module gets the

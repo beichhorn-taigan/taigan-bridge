@@ -78,7 +78,67 @@
       const name = nameFor(i);
       if (name) i.setAttribute('aria-label', name);
     });
+    // A table that slides sideways on a phone has to be reachable by keyboard too.
+    host.querySelectorAll('table:not([tabindex])').forEach((table) => {
+      if (table.scrollWidth > table.clientWidth + 1 && getComputedStyle(table).overflowX === 'auto') table.setAttribute('tabindex', '0');
+    });
   }
+
+  // ----- Pop-up windows -------------------------------------------------
+  // Every module builds its own window inside #tb-modal-root. Whichever one
+  // opens, a screen reader hears that it's a window and what it's called, Tab
+  // stays inside it, Escape closes it, and focus goes back where it came from.
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
+  function watchWindows() {
+    const root = document.getElementById('tb-modal-root');
+    if (!root || !window.MutationObserver) return;
+    let cameFrom = null;
+    let current = null;
+    let typed = false;
+    const visible = (e) => e.getClientRects().length > 0;
+    const sync = () => {
+      const open = root.lastElementChild;
+      if (open === current) return;
+      if (!current) cameFrom = lastFocus;
+      current = open;
+      typed = false;
+      if (!open) {
+        if (cameFrom && cameFrom.isConnected) cameFrom.focus({ preventScroll: true });
+        cameFrom = null;
+        return;
+      }
+      const box = open.querySelector('[role="dialog"]') || open.querySelector('.tb-modal') || open;
+      if (!open.matches('[role="dialog"]')) {
+        box.setAttribute('role', 'dialog');
+        box.setAttribute('aria-modal', 'true');
+      }
+      const title = box.querySelector('h1, h2, h3');
+      if (title && !box.getAttribute('aria-label') && !box.getAttribute('aria-labelledby')) box.setAttribute('aria-label', textOf(title));
+      labelInputs(box);
+      if (!open.contains(document.activeElement)) {
+        box.setAttribute('tabindex', '-1');
+        box.focus({ preventScroll: true });
+      }
+    };
+    // By the time a window is in the page, the button that opened it may have lost focus.
+    let lastFocus = null;
+    document.addEventListener('focusin', (e) => { if (!root.contains(e.target)) lastFocus = e.target; });
+    root.addEventListener('input', () => { typed = true; });
+    new MutationObserver(sync).observe(root, { childList: true });
+    document.addEventListener('keydown', (e) => {
+      if (!current || !current.isConnected) return;
+      // Escape is the same as a click outside, except that it never throws away typing.
+      if (e.key === 'Escape' && !e.defaultPrevented && !typed) { current.click(); return; }
+      if (e.key !== 'Tab') return;
+      const all = Array.from(current.querySelectorAll(FOCUSABLE)).filter(visible);
+      if (!all.length) return;
+      const at = document.activeElement;
+      const inside = current.contains(at) && all.includes(at);
+      if (e.shiftKey && (!inside || at === all[0])) { e.preventDefault(); all[all.length - 1].focus(); }
+      else if (!e.shiftKey && (!current.contains(at) || at === all[all.length - 1])) { e.preventDefault(); all[0].focus(); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchWindows); else watchWindows();
 
   // ----- Bar under the header ------------------------------------------
   let onHome = null;

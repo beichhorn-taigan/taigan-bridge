@@ -532,12 +532,12 @@
 
     if (r.permanent_residency) {
       row(t('resident.field.pr_status'),
-        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: '#fff' } },
+        el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)' } },
           '✓ ' + t('resident.pr.granted')),
         isFromOnboarding('permanent_residency'));
     } else if (r.pr_application_filed) {
       row(t('resident.field.pr_status'),
-        el('span', { class: 'tb-badge', style: { background: 'var(--tb-warn)', color: '#fff' } },
+        el('span', { class: 'tb-badge', style: { background: 'var(--tb-warn)', color: 'var(--tb-on-fill)' } },
           t('resident.pr.pending', { date: r.pr_application_filed })));
     }
     card.appendChild(dl);

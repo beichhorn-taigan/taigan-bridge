@@ -373,7 +373,7 @@
                     fontSize: '10px', fontWeight: '700',
                     letterSpacing: '0.08em', textTransform: 'uppercase',
                     padding: '2px 8px', borderRadius: '999px',
-                    background: 'var(--tb-warn, #B97A1A)', color: '#fff',
+                    background: 'var(--tb-warn)', color: 'var(--tb-on-fill)',
                   },
                 }, t('overlay.tip.comingSoon.badge')),
               ),

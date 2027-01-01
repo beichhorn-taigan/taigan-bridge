@@ -949,7 +949,7 @@
       related: ['DD-214', 'FMP', 'TRICARE', 'GI Bill'],
       refs: [
         { label: 'VA.gov main', url: 'https://www.va.gov/' },
-        { label: 'VA Manila RO', url: 'https://www.va.gov/manila-regional-benefit-office/' },
+        { label: 'VA Manila RO', url: 'https://www.va.gov/va-regional-benefit-office-at-us-embassy-in-manila/' },
       ],
     },
     'DD-214': {
@@ -1340,6 +1340,9 @@
         if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'RT' ||
             tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' ||
             tag === 'A' || tag === 'OPTION') return;
+        // A heading you click to open, or a card that is itself a button, can't
+        // hold a second button: keyboards and screen readers couldn't reach it.
+        if (tag === 'SUMMARY' || node.getAttribute('role') === 'button') return;
         if (node.classList && node.classList.contains('tb-glossary-modal')) return;
         const children = Array.from(node.childNodes);
         for (let i = 0; i < children.length; i++) processNode(children[i]);

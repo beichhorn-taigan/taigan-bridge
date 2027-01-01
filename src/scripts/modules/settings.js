@@ -872,7 +872,7 @@
         style: { position: 'relative', display: 'inline-block', width: '44px', height: '24px' },
       },
         el('input', {
-          type: 'checkbox', checked,
+          type: 'checkbox', checked, 'aria-label': title,
           style: { opacity: 0, width: 0, height: 0 },
           onchange: (e) => onChange(e.target.checked),
         }),
@@ -1267,7 +1267,7 @@
       },
         el('div', { class: 'tb-card-meta' },
           t('settings.ai.usage.allTime', {
-            cost: '$' + (all.cost_usd || 0).toFixed(2),
+            cost: '$' + (Number(all.cost_usd) || 0).toFixed(2),
             tokens: formatTokens((all.input_tokens || 0) + (all.output_tokens || 0)),
           }),
         ),
@@ -1310,16 +1310,16 @@
       el('div', {
         style: {
           flex: '0 0 200px',
-          background: 'var(--tb-ink)', color: '#fff',
+          background: 'var(--tb-ink)', color: 'var(--tb-bg-elev)',
           padding: 'var(--tb-sp-4)',
           borderRadius: 'var(--tb-radius-2)',
           textAlign: 'center',
         },
       },
         el('div', {
-          style: { fontSize: 'var(--tb-fs-28)', fontWeight: 700, color: 'var(--tb-success)', fontFamily: 'var(--tb-font-mono)' },
+          style: { fontSize: 'var(--tb-fs-28)', fontWeight: 700, fontFamily: 'var(--tb-font-mono)' },
         }, '$' + remaining.toFixed(2)),
-        el('div', { style: { fontSize: 'var(--tb-fs-12)', color: '#aab', marginTop: 'var(--tb-sp-1)' } },
+        el('div', { style: { fontSize: 'var(--tb-fs-12)', marginTop: 'var(--tb-sp-1)' } },
           t('settings.ai.credits.remaining'),
         ),
       ),
