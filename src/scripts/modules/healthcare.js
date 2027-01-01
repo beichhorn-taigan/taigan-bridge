@@ -1588,12 +1588,12 @@
       {
         key: 'mhlw',
         applies: () => isJpResident(),
-        url: 'https://www.mhlw.go.jp/english/',
+        url: 'https://www.mhlw.go.jp/',
       },
       {
         key: 'ltc',
         applies: () => isJpResident() && (age == null || age >= 35),
-        url: 'https://www.mhlw.go.jp/english/policy/care-welfare/care-welfare-elderly/index.html',
+        url: 'https://www.mhlw.go.jp/content/12300000/000614772.pdf',
       },
       {
         key: 'cigna_intl',

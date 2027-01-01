@@ -2,6 +2,56 @@
 
 All notable changes to Taigan Bridge will be documented in this file.
 
+## [1.2.0] — 2027-01-01 — Full review: printing, phone layout, accessibility
+
+Your own data is not changed.
+
+### Fixed
+
+- **FBAR printing works.** "Print" on the yearly summary and on Form 114a always
+  answered "Pop-up blocked", whatever your browser settings. Both now open.
+- **Exchange rates for less common currencies** (Norwegian and Swedish krone,
+  Mexican peso and others) are filled in again. They now come from the US Treasury's
+  own list. The service used before had started to need a key, so they silently had
+  no rate.
+- **FBAR year-end rates:** when Treasury corrected a rate in January or February, the
+  app used the corrected one. It now uses the December 31 rate. This affects
+  currencies that moved sharply, such as the Turkish lira and Russian ruble for 2021
+  and the Argentine peso for 2022. Yen, euro, pound, won and Philippine peso were
+  right. Guinea's franc could also get the rate of the CFA franc.
+  Balances you haven't set by hand update the next time rates are refreshed.
+- **AI permission window:** pressing Enter on Cancel sent the request. It now
+  cancels. The window's keyboard shortcuts also stayed active after it was closed
+  with the mouse, and could close the next window you opened.
+- **Escape** after reading License, What's new or Tips could close a later form and
+  lose what you had typed in it.
+- **Search:** pressing Tab moved you to the page behind, and Escape then did nothing.
+- **Tokyo medical phone line** in Contacts: the name and number were wrong. It is
+  now the Tokyo government's Himawari line, 03-5285-8181, with its hours and languages.
+- **VA Manila:** the note called its number toll-free from Japan. It is an
+  international call.
+- **13 links to pages that had moved** (VA Manila, milConnect, the Ministries of
+  Justice and Health, reserve retirement, and five banks). SBI Sumishin Net Bank is
+  now listed under its new name, docomo SMTB Net Bank.
+- **Phones:** four FBAR tabs and Lab Results no longer make the whole page slide
+  sideways. Wide tables slide inside their own box.
+- **The page no longer jumps** while it loads.
+- The sample household's FBAR accounts showed a code name instead of "Bank".
+
+### Improved
+
+- **Easier to read and use:** stronger text contrast in the light and dark themes,
+  bigger checkboxes and sliders, underlined links, and a clear outline on
+  whatever the keyboard is on. Pop-up windows are announced to screen readers,
+  and keep the Tab key inside. Escape closes the glossary and the pages behind the footer links; a
+  window that could hold your work stays open.
+- **One less outside contact:** the font is now inside the file, so opening the app
+  no longer contacts Google.
+- **Credit** for the exchange-rate sources and the font on the About page, and for
+  the author in the page's data and share preview.
+- The hosted demo's page counter was blocked by the app's own security policy. It is
+  now allowed there, and only there. The file you download still has no analytics.
+
 ## [1.1.3] — 2026-12-31 — Leaving-Japan pension refund
 
 ### Fixed

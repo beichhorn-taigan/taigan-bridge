@@ -931,7 +931,7 @@
       },
         el('span', null, p.icon + ' ' + t(p.title_key)),
         p.recommended
-          ? el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: '#fff', fontSize: '10px', padding: '1px 6px' } },
+          ? el('span', { class: 'tb-badge', style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)', fontSize: '10px', padding: '1px 6px' } },
               t('decum.vesting.path.most_relevant'))
           : null,
       ));

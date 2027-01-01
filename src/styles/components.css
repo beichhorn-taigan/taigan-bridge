@@ -94,7 +94,7 @@ p.tb-card-meta {
 
 .tb-btn--danger {
   --bg: var(--tb-error);
-  --fg: #fff;
+  --fg: var(--tb-on-fill);
 }
 .tb-btn--danger:hover { background: var(--tb-error); filter: brightness(0.92); }
 
@@ -145,9 +145,9 @@ p.tb-card-meta {
 .tb-input:focus,
 .tb-select:focus,
 .tb-textarea:focus {
-  outline: none;
+  outline: 2px solid var(--tb-navy);
+  outline-offset: 1px;
   border-color: var(--tb-navy);
-  box-shadow: 0 0 0 3px rgba(14, 42, 79, 0.15);
 }
 
 .tb-textarea { min-height: 120px; resize: vertical; }
@@ -260,6 +260,8 @@ p.tb-card-meta {
 .tb-modal h2 { font-size: var(--tb-fs-18); margin-top: var(--tb-sp-5); }
 
 .tb-modal-close {
+  min-width: 32px;
+  min-height: 32px;
   position: sticky;
   top: 0;
   float: right;
@@ -795,7 +797,9 @@ h1 .tb-icon, h2 .tb-icon, h3 .tb-icon {
      -moz-appearance: none;
           appearance: none;
   width: 100%;
-  height: 8px;
+  height: 24px;
+  padding: 8px 0; /* an 8px track inside a 24px target */
+  box-sizing: border-box;
   background: linear-gradient(
     to right,
     var(--tb-accent) 0%,
@@ -803,6 +807,7 @@ h1 .tb-icon, h2 .tb-icon, h3 .tb-icon {
     var(--tb-border) calc(var(--tb-slider-pct, 0) * 1%),
     var(--tb-border) 100%
   );
+  background-clip: content-box !important;
   border-radius: 999px;
   outline: none;
   cursor: pointer;
@@ -885,12 +890,13 @@ button.tb-glossary-term {
   display: inline;
   background: none;
   border: 0;
-  padding: 0;
-  margin: 0;
+  padding: 4px 0; /* taller to tap… */
+  margin: -4px 0; /* …without pushing the lines of text apart */
   font: inherit;
   color: inherit;
   cursor: help;
-  border-bottom: 1px dotted var(--tb-navy);
+  text-decoration: underline dotted 1px var(--tb-navy);
+  text-underline-offset: 3px;
   transition: color var(--tb-motion-fast) var(--tb-ease),
               background var(--tb-motion-fast) var(--tb-ease);
 }
@@ -898,8 +904,11 @@ button.tb-glossary-term:hover,
 button.tb-glossary-term:focus-visible {
   color: var(--tb-navy);
   background: rgba(14, 42, 79, 0.06);
-  outline: none;
 }
+button.tb-glossary-term:focus-visible { outline: 2px solid var(--tb-navy); outline-offset: 2px; }
+
+/* The real checkbox behind a switch is invisible, so the switch shows focus. */
+.tb-toggle:focus-within { outline: 2px solid var(--tb-navy); outline-offset: 3px; border-radius: 24px; }
 button.tb-glossary-term:hover::after,
 button.tb-glossary-term:focus-visible::after {
   content: 'ⓘ';
@@ -908,9 +917,6 @@ button.tb-glossary-term:focus-visible::after {
   margin-left: 1px;
   color: var(--tb-navy);
   opacity: 0.8;
-}
-:root[data-theme="dark"] button.tb-glossary-term {
-  border-bottom-color: var(--tb-navy);
 }
 :root[data-theme="dark"] button.tb-glossary-term:hover,
 :root[data-theme="dark"] button.tb-glossary-term:focus-visible {
@@ -974,3 +980,6 @@ ruby.tb-jp rt {
   .tb-dl { grid-template-columns: 1fr; gap: 0 0; }
   .tb-dl dt { margin-top: var(--tb-sp-2); }
 }
+
+/* Drawn by CSS: it is a hint for the eye, not part of the button's name. */
+#tb-search-kbd::before { content: attr(data-keys); }

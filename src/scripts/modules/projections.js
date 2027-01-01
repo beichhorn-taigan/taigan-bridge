@@ -2295,11 +2295,11 @@
       const chip = el('button', {
         type: 'button',
         style: {
-          padding: '2px 6px',
+          padding: '4px 6px', minHeight: '24px',
           fontSize: 'var(--tb-fs-12)',
           fontFamily: 'var(--tb-font-mono)',
           background: inRange ? 'var(--tb-navy)' : 'transparent',
-          color: inRange ? '#fff' : 'var(--tb-text-soft)',
+          color: inRange ? 'var(--tb-on-fill)' : 'var(--tb-text-soft)',
           border: '1px solid ' + (inRange ? 'var(--tb-navy)' : 'var(--tb-border)'),
           borderRadius: '3px', cursor: 'pointer',
         },
@@ -2369,7 +2369,7 @@
         style: {
           padding: '1px 8px', borderRadius: '3px', fontSize: '10px',
           background: row.phase === 'accum' ? 'var(--tb-success)' : 'var(--tb-warn)',
-          color: '#fff',
+          color: 'var(--tb-on-fill)',
         },
       }, t('proj.phase.' + row.phase)),
       row.jp_taxed ? el('span', {
@@ -3157,7 +3157,7 @@
             style: {
               padding: '1px 6px', borderRadius: '3px', fontSize: '10px',
               background: r.phase === 'accum' ? 'var(--tb-success)' : 'var(--tb-warn)',
-              color: '#fff',
+              color: 'var(--tb-on-fill)',
             },
           }, t('proj.phase.' + r.phase))),
         el('td', { style: tdR }, pairCell(r.salary, r.year)),

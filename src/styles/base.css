@@ -60,7 +60,7 @@ code, pre, kbd {
   font-size: 0.95em;
 }
 
-::selection { background: var(--tb-navy); color: #fff; }
+::selection { background: var(--tb-navy); color: var(--tb-on-fill); }
 
 /* --- Layout primitives --------------------------------------------- */
 
@@ -150,7 +150,7 @@ code, pre, kbd {
   font-family: var(--tb-font-en);
   font-weight: 500;
   font-size: 0.6875rem;         /* 11px — small caps tag under "Taigan" */
-  letter-spacing: 0.32em;
+  letter-spacing: 0.72em;
   text-transform: uppercase;
   color: var(--tb-text-soft);
   line-height: 1;
@@ -261,6 +261,7 @@ code, pre, kbd {
   flex-wrap: wrap;
   border-bottom: 3px solid #6E2A18;
 }
+.tb-hosted-banner[hidden] { display: none; }
 .tb-hosted-banner strong {
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -347,8 +348,8 @@ code, pre, kbd {
   flex-wrap: wrap;
 }
 .tb-update-banner__cta {
-  background: var(--tb-accent, #356390);
-  color: #fff !important;
+  background: var(--tb-accent);
+  color: var(--tb-on-fill) !important;
   padding: 6px 14px;
   border-radius: 999px;
   text-decoration: none !important;
@@ -360,7 +361,7 @@ code, pre, kbd {
 }
 .tb-update-banner__cta:hover {
   transform: translateY(-1px);
-  background: var(--tb-accent-deep, #2a4f74);
+  background: var(--tb-accent);
   text-decoration: none;
 }
 .tb-update-banner__dismiss {
@@ -470,7 +471,6 @@ code, pre, kbd {
   font-family: var(--tb-font-mono);
   font-size: var(--tb-fs-12);
   letter-spacing: 0.04em;
-  opacity: 0.85;
   cursor: help;
 }
 .tb-live-fx[hidden] { display: none !important; }
@@ -479,14 +479,12 @@ code, pre, kbd {
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.08em;
-  opacity: 0.7;
 }
 .tb-live-fx__rate {
   font-weight: 700;
 }
 .tb-live-fx__source {
   font-size: 10px;
-  opacity: 0.6;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -497,6 +495,8 @@ code, pre, kbd {
     position: static;
     transform: none;
   }
+  /* Keep the line's space while the rate loads, so the page doesn't jump. */
+  .tb-live-fx[hidden] { display: inline-flex !important; visibility: hidden; }
 }
 
 .tb-footer {
@@ -509,6 +509,12 @@ code, pre, kbd {
 }
 
 .tb-footer a { color: var(--tb-text-soft); }
+/* A link inside a sentence has to look like one without relying on color. */
+.tb-main a:not(.tb-btn), .tb-modal a:not(.tb-btn) { text-decoration: underline; }
+/* Big enough to hit with a thumb. */
+.tb-main input[type="checkbox"], .tb-main input[type="radio"],
+.tb-modal input[type="checkbox"], .tb-modal input[type="radio"] { width: 20px; height: 20px; margin-block: 2px; flex: none; vertical-align: middle; }
+.tb-main a:not(.tb-btn) { padding-block: 4px; }
 .tb-footer .tb-build-meta {
   font-family: var(--tb-font-mono);
   letter-spacing: 0.04em;
@@ -605,6 +611,9 @@ code, pre, kbd {
   .tb-main [style*="1fr)"] > * { min-width: 0; overflow-wrap: anywhere; }
   /* Modals open above both banners, so their titles aren't hidden. */
   #tb-modal-root .tb-modal-backdrop { z-index: 100000; padding: var(--tb-sp-2); }
+  /* A wide table slides inside its own box; the page stays put. */
+  .tb-main table:not([style*="overflow"] table) { display: block; max-width: 100%; overflow-x: auto; }
+  .tb-main [style*="min-width: 160px"] { min-width: 0 !important; }
   /* These rows set their columns inline, which beats a stylesheet, so the
      overrides need !important. Without them the whole page scrolls sideways. */
   .tb-main a { overflow-wrap: anywhere; }
@@ -692,7 +701,7 @@ code, pre, kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 200px;
+  min-height: 100vh; /* the footer starts below the screen instead of jumping there */
   color: var(--tb-text-soft);
   font-size: var(--tb-fs-14);
   letter-spacing: 0.04em;

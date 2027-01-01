@@ -8,11 +8,9 @@
  *
  * Two behaviors when hosted:
  *
- *   1. Sticky "LIVE DEMO" banner pinned to the very top of every
- *      page, in a distinctive orange-red, with a prominent "Download"
- *      button linking to GitHub Releases. The banner sits ABOVE the
- *      disclaimer banner so it's the first thing the user sees and
- *      the most visually dominant element on the page.
+ *   1. A "LIVE DEMO" notice at the very top of every page, with a
+ *      "Download" button. It is written in src/index.html so that it
+ *      is there from the first paint; this file only translates it.
  *
  *   2. Force-load a sample profile on first visit (when localStorage
  *      has no Taigan Bridge state OR has user-entered onboarding
@@ -20,9 +18,8 @@
  *      a populated, exploration-ready state and can't accidentally
  *      start entering their own info into the hosted version.
  *
- * Detection: any non-file:// origin is treated as hosted. Localhost
- * and 127.0.0.1 are EXCLUDED so the dev server (npm run dev) doesn't
- * trigger the banner during local development.
+ * Detection: see isHostedDemo() in src/index.html. Any http(s) address
+ * other than localhost counts as hosted.
  *
  * The script is a no-op when the page is opened via file:// (the
  * downloaded, intended-for-real-use mode).
@@ -30,22 +27,9 @@
 (function () {
   'use strict';
 
-  // ─── Detection ─────────────────────────────────────────────────────
-  function isHostedDemo() {
-    const loc = window.location || {};
-    const protocol = String(loc.protocol || '').toLowerCase();
-    // file:// downloads are the "real use" mode — skip everything.
-    if (protocol === 'file:') return false;
-    const host = String(loc.hostname || '').toLowerCase();
-    // Local dev server (http-server on localhost:4747) should behave
-    // like a normal install for the developer's testing experience.
-    if (host === 'localhost' || host === '127.0.0.1' || host === '::1' ||
-        host.endsWith('.localhost')) return false;
-    // Everything else served over http(s) is treated as hosted demo.
-    return protocol === 'http:' || protocol === 'https:';
-  }
-
-  if (!isHostedDemo()) return;
+  // The page itself answers this, in the small script right after <body>,
+  // because the notice has to be drawn before this file has loaded.
+  if (!window.TB || !TB.hostedDemo || !TB.hostedDemo.isHostedDemo()) return;
 
   // ─── Force-load demo state if user has nothing useful loaded ───────
   // Runs BEFORE the banner is painted so the page lands in the
@@ -89,40 +73,10 @@
     }
   }
 
-  // ─── Banner ────────────────────────────────────────────────────────
-  // Pinned at the very top of <body>, above the disclaimer banner,
-  // above the integrity tamper banner, above everything. Non-
-  // dismissable (the whole point is to keep it visible). Includes a
-  // clear "Download for your own data" CTA pointing at Releases.
-  function paintHostedBanner() {
-    if (document.querySelector('.tb-hosted-banner')) return;
-    const t = (TB.i18n && TB.i18n.t) ? TB.i18n.t : ((k) => k);
-    // Primary CTA: one-click direct download from taiganjp.com (no GitHub
-    // account or Releases-page navigation needed). Secondary link: GitHub
-    // Releases for users who want version history or checksums.
-    const DIRECT_DOWNLOAD_URL = 'https://taiganjp.com/downloads/taigan-bridge';
-    const RELEASES_URL = 'https://github.com/beichhorn-taigan/taigan-bridge/releases/latest';
-    const banner = document.createElement('div');
-    banner.className = 'tb-hosted-banner';
-    banner.setAttribute('role', 'status');
-    banner.innerHTML =
-      '<strong>🌐 ' + t('hostedDemo.banner.label') + '</strong>' +
-      '<span class="tb-hosted-banner__body">' + t('hostedDemo.banner.body') + '</span>' +
-      '<a class="tb-hosted-banner__cta" href="' + DIRECT_DOWNLOAD_URL + '">' +
-        '⬇ ' + t('hostedDemo.banner.cta') + '</a>' +
-      '<a class="tb-hosted-banner__alt" href="' + RELEASES_URL +
-        '" target="_blank" rel="noopener noreferrer">' +
-        t('hostedDemo.banner.github') + '</a>';
-    if (document.body.firstChild) {
-      document.body.insertBefore(banner, document.body.firstChild);
-    } else {
-      document.body.appendChild(banner);
-    }
-  }
-
   function boot() {
     try { ensureDemoLoaded(); } catch (_) { /* never block the page */ }
-    try { paintHostedBanner(); } catch (_) { /* never block the page */ }
+    // The notice is in the page already, in English: show it in the saved language.
+    try { TB.i18n.applyDom(document.querySelector('.tb-hosted-banner')); } catch (_) { /* English stays */ }
   }
 
   if (document.readyState === 'loading') {
@@ -131,7 +85,4 @@
     boot();
   }
 
-  // Expose for debugging
-  window.TB = window.TB || {};
-  window.TB.hostedDemo = { isHostedDemo };
 })();

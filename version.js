@@ -11,9 +11,9 @@
   try {
     window.__TB_UPDATE_PAYLOAD__ = {
   "schema": 1,
-  "stable": "1.1.3",
-  "date": "2026-12-31",
-  "buildHash": "f04d5f9d",
+  "stable": "1.2.0",
+  "date": "2027-01-01",
+  "buildHash": "f9a0c0ab",
   "url": "https://github.com/beichhorn-taigan/taigan-bridge/releases/latest",
   "notes": null,
   "beta": null

@@ -591,6 +591,7 @@
     'DJIBOUTI-FRANC': 'DJF',
     'CONGO-FRANC': 'CDF',
     'CONGO, DEMOCRATIC REPUBLIC-FRANC': 'CDF',
+    'DEMOCRATIC REPUBLIC OF CONGO-CONGOLESE FRANC': 'CDF',
     'NIGERIA-NAIRA': 'NGN',
     'GHANA-CEDI': 'GHS',
     'GAMBIA-DALASI': 'GMD',
@@ -623,7 +624,11 @@
     if (!desc) return null;
     const upper = String(desc).toUpperCase().trim();
     if (TREASURY_CURRENCY_MAP[upper]) return TREASURY_CURRENCY_MAP[upper];
-    // Fuzzy: split on "-" and check if either half matches.
+    // Countries that use a shared or foreign currency, which the match by country
+    // below would give their neighbor's or former one: Guinea Bissau isn't Guinea.
+    if (/CFA FRANC/.test(upper)) return /^(CAMEROON|CENTRAL AFRICAN|CHAD|CONGO|EQUATORIAL GUINEA|GABON)/.test(upper) ? 'XAF' : 'XOF';
+    if (/^EL SALVADOR-DOL|^ZIMBABWE-GOLD/.test(upper)) return null;
+    // Fuzzy: the country alone, for a currency Treasury has worded differently.
     for (const [k, v] of Object.entries(TREASURY_CURRENCY_MAP)) {
       if (upper.startsWith(k.split('-')[0])) return v;
     }
@@ -633,9 +638,9 @@
   async function fetchTreasuryYearEnd(year) {
     const dateStr = year + '-12-31';
     const url = TREASURY_API +
-      '?fields=country_currency_desc,exchange_rate,record_date' +
+      '?fields=country_currency_desc,exchange_rate,record_date,effective_date' +
       '&filter=record_date:eq:' + dateStr +
-      '&page[size]=200';
+      '&page[size]=300';
     const res = await fetch(url, { method: 'GET' });
     if (!res.ok) {
       throw new Error('Treasury API ' + res.status + ' for ' + dateStr);
@@ -648,6 +653,9 @@
       if (!cur) continue;
       const r = parseFloat(row.exchange_rate);
       if (!isFinite(r) || r <= 0) continue;
+      // Treasury adds corrections from January and February to the same list. The
+      // form wants the rate on December 31, so that row wins.
+      if (out[cur] && row.effective_date !== dateStr) continue;
       out[cur] = r;
     }
     return out;
@@ -4792,13 +4800,13 @@
     if (status.status === 'at_or_over') {
       return el('span', {
         class: 'tb-badge',
-        style: { background: 'var(--tb-warn)', color: '#fff', borderColor: 'transparent' },
+        style: { background: 'var(--tb-warn)', color: 'var(--tb-on-fill)', borderColor: 'transparent' },
       }, t('fbar.threshold.required.headline'));
     }
     if (status.status === 'under') {
       return el('span', {
         class: 'tb-badge',
-        style: { background: 'var(--tb-success)', color: '#fff', borderColor: 'transparent' },
+        style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)', borderColor: 'transparent' },
       }, t('fbar.threshold.under.headline'));
     }
     if (status.status === 'insufficient_data') {
@@ -5035,7 +5043,7 @@
       isFiled
         ? el('span', {
             class: 'tb-pill',
-            style: { background: 'var(--tb-ok)', color: 'white', padding: '4px 12px', borderRadius: '999px', fontSize: 'var(--tb-fs-13)', fontWeight: '600' },
+            style: { background: 'var(--tb-success)', color: 'var(--tb-on-fill)', padding: '4px 12px', borderRadius: '999px', fontSize: 'var(--tb-fs-13)', fontWeight: '600' },
           }, t('fbar.filing.status.filed', { date: record.filed_on }))
         : el('span', {
             class: 'tb-pill',
@@ -6049,7 +6057,7 @@
     const filer = findFiler(filerId);
     if (!filer) { alert('Filer not found.'); return; }
     const html = buildForm114aHtml(filer, year, mode, preparer);
-    const win = window.open('', '_blank', 'noopener');
+    const win = window.open('', '_blank');
     if (!win) {
       alert('Pop-up blocked. Allow pop-ups for this site to open the printable form.');
       return;
@@ -6744,7 +6752,7 @@ ${inner}
       return;
     }
     const html = buildPrintSummaryHtml(printState.filerId, printState.year, true);
-    const win = window.open('', '_blank', 'noopener');
+    const win = window.open('', '_blank');
     if (!win) {
       alert('Pop-up blocked. Allow pop-ups for this site to print the summary.');
       return;
@@ -6866,6 +6874,8 @@ ${inner}
 
   // Expose pure functions for tests / AI sanitizer integration.
   window.TB.fbar = {
+    descToCurrency,
+    fetchTreasuryYearEnd,
     thresholdStatus,
     aggregateForYear,
     summarizeFbarForAi,

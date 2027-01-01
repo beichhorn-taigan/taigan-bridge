@@ -101,7 +101,7 @@
       typical_fee_pct: 0,
       fixed_fee_usd: 0,
       speed: 'instant-to-1d',
-      pricing_url: 'https://moneykit.net/visitor/fx/fx05.html',
+      pricing_url: 'https://sonybank.jp/',
       pros: ['JP online bank with USD account', 'Instant FX between USD ↔ JPY balances', 'Reasonable for ongoing residents'],
       cons: ['Monthly FX-trade caps for promotional rate', 'JP bank account required (not for SOFA-only users)'],
     },
@@ -114,20 +114,20 @@
       typical_fee_pct: 0,
       fixed_fee_usd: 0,
       speed: 'instant-to-1d',
-      pricing_url: 'https://www.sbishinseibank.co.jp/english/retail/foreign_currency/',
+      pricing_url: 'https://www.sbishinseibank.co.jp/english/powerflex/fee_list.html',
       pros: ['English banking interface', 'USD account', 'Foreign-friendly account opening'],
       cons: ['Spread less competitive than Wise/Sony', 'ATM withdrawal limits abroad'],
     },
     {
       id: 'sbi_sumishin',
-      name: 'SBI Sumishin Net Bank',
+      name: 'docomo SMTB Net Bank (formerly SBI Sumishin)',
       type: 'jp_bank',
       direction: 'both',
       typical_spread_bps: 15,                // very competitive
       typical_fee_pct: 0,
       fixed_fee_usd: 0,
       speed: 'instant-to-1d',
-      pricing_url: 'https://www.netbk.co.jp/contents/service/foreign_currency/',
+      pricing_url: 'https://www.netbk.co.jp/contents/lineup/gaika/',
       pros: ['Among the best JP-bank FX spreads', 'Strong online interface', 'JP residency required'],
       cons: ['JP-only signup; mostly Japanese interface'],
     },
@@ -140,7 +140,7 @@
       typical_fee_pct: 0,
       fixed_fee_usd: 25,                     // outgoing wire
       speed: '1-3d',
-      pricing_url: 'https://www.schwab.com/legal/schwab-pricing-guide',
+      pricing_url: 'https://www.schwab.com/legal/schwab-pricing-guide-for-individual-investors',
       pros: ['Best for moving large amounts at once ($100K+)', 'Treasury-direct holding remains', 'Schwab debit card refunds ATM fees worldwide'],
       cons: ['Wire fee + spread combo', 'Slower than fintech', 'Schwab brokerage account required'],
     },
@@ -179,7 +179,7 @@
       typical_fee_pct: 0,
       fixed_fee_usd: 30,                     // ¥4,500 typical lifting/recv fee
       speed: '1-3d',
-      pricing_url: 'https://www.bk.mufg.jp/global/global_e/fees/index.html',
+      pricing_url: 'https://www.bk.mufg.jp/tesuuryou/gaitame.html',
       pros: ['Universal availability', 'Necessary if your JP employer pays in JPY only via megabank'],
       cons: ['Worst-of-class spread', 'Lifting fees + receiving fees stack', 'Only consider for must-use cases'],
     },
@@ -416,7 +416,7 @@
 
   // Reads the freshest available USD/JPY rate. Source priority:
   //   1. settings.fx.current_rates  — written by TB.utils.refreshCurrentFx
-  //                                    (Treasury + exchangerate.host
+  //                                    (Treasury + daily market-rate
   //                                    fallback). Most recent if user
   //                                    has clicked Refresh recently.
   //   2. settings.fx.treasury_rates — older year-keyed Treasury cache
@@ -440,7 +440,7 @@
         (Date.now() - new Date(fetchedAt).getTime()) < 7 * 86400000;
       return {
         rate: settings.current_rates.JPY,
-        source: settings.current_fallback_used ? 'Treasury + exchangerate.host' : 'Treasury (live)',
+        source: settings.current_fallback_used ? 'Treasury + market rates' : 'Treasury (live)',
         asOf: settings.current_as_of,
         fetchedAt: fetchedAt,
         isFresh: !!isFresh,
@@ -1009,7 +1009,7 @@
             padding: '4px 14px', fontSize: 'var(--tb-fs-12)',
             borderRadius: 'var(--tb-radius-pill)',
             background: active ? 'var(--tb-track-fx)' : 'transparent',
-            color: active ? '#fff' : 'var(--tb-text)',
+            color: active ? 'var(--tb-on-fill)' : 'var(--tb-text)',
             fontWeight: active ? '700' : '500',
           },
           onclick: () => {
@@ -1782,7 +1782,7 @@
     card.appendChild(resource(t('fx.resources.wise.title'), t('fx.resources.wise.body'), 'https://wise.com/jp/compare/'));
     card.appendChild(resource(t('fx.resources.treasury.title'), t('fx.resources.treasury.body'),
       'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange'));
-    card.appendChild(resource(t('fx.resources.sony.title'), t('fx.resources.sony.body'), 'https://moneykit.net/'));
+    card.appendChild(resource(t('fx.resources.sony.title'), t('fx.resources.sony.body'), 'https://sonybank.jp/'));
     card.appendChild(resource(t('fx.resources.schwab.title'), t('fx.resources.schwab.body'), 'https://international.schwab.com/'));
     return card;
   }

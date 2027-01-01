@@ -250,14 +250,15 @@
   function descToIso(desc) {
     if (!desc) return null;
     const upper = String(desc).toUpperCase().trim();
-    return TREASURY_DESC_TO_ISO[upper] || null;
+    // The FBAR module knows Treasury's name for every currency it offers.
+    return TREASURY_DESC_TO_ISO[upper] || (TB.fbar && TB.fbar.descToCurrency && TB.fbar.descToCurrency(desc)) || null;
   }
 
   async function fetchCurrentTreasuryRates() {
     const url = TREASURY_RATES_API +
-      '?fields=country_currency_desc,exchange_rate,record_date' +
-      '&sort=-record_date' +
-      '&page[size]=200';
+      '?fields=country_currency_desc,exchange_rate,record_date,effective_date' +
+      '&sort=-record_date,-effective_date' + // a mid-quarter correction comes first
+      '&page[size]=300';
     const res = await fetch(url, { method: 'GET' });
     if (!res.ok) throw new Error('Treasury API ' + res.status);
     const json = await res.json();
@@ -270,28 +271,31 @@
       const iso = descToIso(row.country_currency_desc);
       if (!iso) continue;
       const r = parseFloat(row.exchange_rate);
-      if (!isFinite(r) || r <= 0) continue;
+      if (!isFinite(r) || r <= 0 || out[iso]) continue;
       out[iso] = r;
     }
     return { rates: out, asOf };
   }
 
-  // exchangerate.host fallback. Open / no-key API. Returns
-  // { USD: 1, JPY: x, EUR: y, … } for the requested base USD.
-  // Used to fill currencies Treasury doesn't publish (Phase 5).
-  async function fetchExchangerateHost(symbols) {
-    const url = 'https://api.exchangerate.host/latest?base=USD' +
-      (symbols && symbols.length ? '&symbols=' + symbols.join(',') : '');
-    const res = await fetch(url, { method: 'GET' });
-    if (!res.ok) throw new Error('exchangerate.host ' + res.status);
-    const json = await res.json();
-    if (!json || !json.rates) throw new Error('exchangerate.host: no rates field');
-    const out = { USD: 1 };
-    for (const [k, v] of Object.entries(json.rates)) {
-      const r = parseFloat(v);
-      if (isFinite(r) && r > 0) out[k] = r;
+  // A currency Treasury's latest quarter doesn't list comes from the same daily
+  // market-rate services as the live USD/JPY figure. (This used to call
+  // exchangerate.host, which now needs a key and answered every request with a
+  // web page.)
+  async function fetchMarketRates() {
+    for (const src of LIVE_FX_SOURCES) {
+      try {
+        const res = await fetch(src.url, { method: 'GET' });
+        if (!res.ok) continue;
+        const json = await res.json();
+        const out = {};
+        for (const [k, v] of Object.entries((json && (json.usd || json.rates)) || {})) {
+          const r = Number(v);
+          if (isFinite(r) && r > 0) out[k.toUpperCase()] = r;
+        }
+        if (out.JPY) return out;
+      } catch (e) { /* try the next one */ }
     }
-    return { rates: out, asOf: json.date || null };
+    throw new Error('no market-rate service answered');
   }
 
   // Fetch + persist. Returns { rates, asOf, fetchedAt } on success or
@@ -299,7 +303,7 @@
   // listener (Assets summary card, etc.) sees the new rates.
   //
   // Strategy: Treasury first (preferred — official, quarterly, the
-  // same source FBAR uses). Then exchangerate.host to fill in any
+  // same source FBAR uses). Then a daily market rate to fill in any
   // currencies the user has accounts in that Treasury didn't return
   // (e.g., NOK, SEK, MXN — not in Treasury's published list).
   async function refreshCurrentFx() {
@@ -320,14 +324,13 @@
       let fallbackUsed = false;
       if (neededExtras.length > 0) {
         try {
-          const ex = await fetchExchangerateHost(neededExtras);
+          const market = await fetchMarketRates();
           for (const c of neededExtras) {
-            if (ex.rates[c] && !rates[c]) rates[c] = ex.rates[c];
+            if (market[c] && !rates[c]) { rates[c] = market[c]; fallbackUsed = true; }
           }
-          fallbackUsed = true;
         } catch (e) {
           // Non-fatal — Treasury rates still got persisted.
-          console.warn('[fx] exchangerate.host fallback failed:', e);
+          console.warn('[fx] market-rate fallback failed:', e);
         }
       }
 
@@ -469,9 +472,10 @@
   // triggering a fetch. Used by the disclaimer-banner widget.
   function getLiveJpyRate() {
     const fx = (window.TB && TB.state && TB.state.get('settings.fx')) || {};
-    if (!fx.live_jpy) return null;
+    const rate = Number(fx.live_jpy); // a hand-edited backup can hold text here
+    if (!isFinite(rate) || rate <= 0) return null;
     return {
-      rate: fx.live_jpy,
+      rate,
       asOf: fx.live_as_of || null,
       fetchedAt: fx.live_fetched_at || null,
       source: fx.live_source || null,
@@ -1088,7 +1092,7 @@
     localIsoDate, todayIso, parseLocalDate, endOfLocalDay, daysUntil, isPastDeadline,
     downloadFile, readFileAsText, sha256, el,
     annotateJpTerms,
-    fetchCurrentTreasuryRates, fetchExchangerateHost, refreshCurrentFx,
+    fetchCurrentTreasuryRates, fetchMarketRates, refreshCurrentFx,
     refreshLiveFx, getLiveJpyRate,
     buildSlider, attachFileDrop,
     FX_FALLBACK,

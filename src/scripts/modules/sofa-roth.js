@@ -545,10 +545,13 @@
     ];
 
     const tabBar = el('div', {
+      class: 'tb-tabs',
       style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--tb-sp-2)', marginBottom: 'var(--tb-sp-3)' },
     },
       ...tabs.map(tab => el('button', {
+        type: 'button',
         class: 'tb-btn ' + (activeTab === tab.id ? '' : 'tb-btn--secondary'),
+        'aria-pressed': String(activeTab === tab.id),
         onclick: () => { activeTab = tab.id; renderActiveTab(); render(host); },
       }, tab.label)),
     );

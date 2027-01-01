@@ -98,12 +98,8 @@
     backdrop.appendChild(modal);
     function close() { root.innerHTML = ''; }
     backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); });
-    document.addEventListener('keydown', function escClose(e) {
-      if (e.key === 'Escape') {
-        close();
-        document.removeEventListener('keydown', escClose);
-      }
-    });
+    // Escape: see watchWindows() in shell.js. A listener here outlived its own
+    // window and closed the next one, with whatever had been typed in it.
 
     // Header row — title + close button
     modal.appendChild(el('div', {
@@ -373,7 +369,7 @@
                     fontSize: '10px', fontWeight: '700',
                     letterSpacing: '0.08em', textTransform: 'uppercase',
                     padding: '2px 8px', borderRadius: '999px',
-                    background: 'var(--tb-warn, #B97A1A)', color: '#fff',
+                    background: 'var(--tb-warn)', color: 'var(--tb-on-fill)',
                   },
                 }, t('overlay.tip.comingSoon.badge')),
               ),

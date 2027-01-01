@@ -37,6 +37,7 @@ const fs = require('fs');
 
 const DEMO_HOST = 'taiganjp.com';
 const GC_ENDPOINT = 'https://taiganjp.goatcounter.com/count';
+const GC_HOST = new URL(GC_ENDPOINT).origin;
 const MARKER = 'data-goatcounter'; // presence => already injected
 
 const SNIPPET = [
@@ -137,7 +138,19 @@ function main() {
     process.exit(1);
   }
 
-  const out = html.slice(0, idx) + SNIPPET + '\n' + html.slice(idx);
+  // The file's own policy blocks every host it doesn't name, including the
+  // counter: until v1.2.0 the demo's views were never counted. Name it here,
+  // in the hosted copy only.
+  let allowed = 0;
+  const body = (html.slice(0, idx) + SNIPPET + '\n' + html.slice(idx)).replace(
+    /<meta http-equiv="Content-Security-Policy" content="[^"]*">/,
+    (meta) => meta.replace(/(connect-src|img-src) [^;"]*/g, (d) => { allowed++; return d + ' ' + GC_HOST; }));
+  if (allowed !== 2) {
+    console.error('[inject-demo-analytics] the security policy in ' + target + ' is not what this expects — refusing to inject.');
+    process.exit(1);
+  }
+
+  const out = body;
   fs.writeFileSync(target, out, 'utf8');
   console.log('[inject-demo-analytics] injected GoatCounter snippet into ' + target);
 }

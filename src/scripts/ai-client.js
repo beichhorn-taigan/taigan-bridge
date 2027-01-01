@@ -395,11 +395,12 @@
       const backdrop = el('div', { class: 'tb-modal-backdrop' });
       const modal = el('div', { class: 'tb-modal', style: { maxWidth: '520px' } });
       backdrop.appendChild(modal);
-      function close(ok) { root.innerHTML = ''; resolve(ok); }
+      function close(ok) { document.removeEventListener('keydown', onKey); root.innerHTML = ''; resolve(ok); }
       backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(false); });
       function onKey(e) {
-        if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); close(false); }
-        else if (e.key === 'Enter') { document.removeEventListener('keydown', onKey); close(true); }
+        if (e.key === 'Escape') close(false);
+        // On a button, Enter presses that button: on Cancel it must not send.
+        else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button'))) close(true);
       }
       document.addEventListener('keydown', onKey);
 
